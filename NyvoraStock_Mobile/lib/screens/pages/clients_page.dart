@@ -19,13 +19,21 @@ class PageClients extends StatefulWidget {
   State<PageClients> createState() => _PageClientsState();
 }
 
+typedef _Vue = ({List<Widget> entete, int nombre, IndexedWidgetBuilder ligne});
+typedef _Achat = ({Client client, LigneClient ligne, String cle, DateTime date});
+
 class _PageClientsState extends State<PageClients> {
   bool _historique = false;
   String _q = '';
 
+  // Historique trié une seule fois par chargement des clients (et non à chaque frappe dans la recherche).
+  List<Client>? _achatsDe;
+  List<_Achat> _achats = const [];
+
   @override
   Widget build(BuildContext context) {
     final etat = AppScope.of(context);
+    final vue = _historique ? _vueHistorique(etat) : _vueListe(etat);
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: _historique
@@ -40,7 +48,7 @@ class _PageClientsState extends State<PageClients> {
             ),
       body: RefreshIndicator(
         onRefresh: etat.actualiser,
-        child: ListView(padding: const EdgeInsets.fromLTRB(16, 14, 16, 96), children: [
+        child: ListeParesseuse(padding: const EdgeInsets.fromLTRB(16, 14, 16, 96), entete: [
           SegmentedButton<bool>(
             segments: [
               ButtonSegment(value: false, label: Text(tr('Liste des clients'))),
@@ -54,22 +62,26 @@ class _PageClientsState extends State<PageClients> {
             }),
           ),
           const SizedBox(height: 16),
-          ...(_historique ? _vueHistorique(etat) : _vueListe(etat)),
-        ]),
+          ...vue.entete,
+        ], nombre: vue.nombre, ligne: vue.ligne),
       ),
     );
   }
 
-  List<Widget> _vueListe(AppState etat) {
+  _Vue _vueListe(AppState etat) {
     final ny = context.ny;
-    final liste = filtrer(etat.clients, _q, (c) => [c.nom]);
-    return [
-      PageEntete(titre: tr('Liste des clients'), sousTitre: '${etat.clients.length} ${tr('client(s)/entreprise(s) enregistré(s)')}'),
-      ChampRecherche(key: const ValueKey('q-clients'), indice: tr('Rechercher un client (nom)...'), onChanged: (v) => setState(() => _q = v)),
-      const SizedBox(height: 12),
-      if (liste.isEmpty) Vide(texte: tr('Aucun client ne correspond à la recherche.')),
-      for (final c in liste)
-        Padding(
+    final liste = filtrerParCle(etat.clients, _q, (c) => c.cleRecherche);
+    return (
+      entete: [
+        PageEntete(titre: tr('Liste des clients'), sousTitre: '${etat.clients.length} ${tr('client(s)/entreprise(s) enregistré(s)')}'),
+        ChampRecherche(key: const ValueKey('q-clients'), indice: tr('Rechercher un client (nom)...'), onChanged: (v) => setState(() => _q = v)),
+        const SizedBox(height: 12),
+        if (liste.isEmpty) Vide(texte: tr('Aucun client ne correspond à la recherche.')),
+      ],
+      nombre: liste.length,
+      ligne: (_, i) {
+        final c = liste[i];
+        return Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Material(
             color: ny.card,
@@ -100,51 +112,60 @@ class _PageClientsState extends State<PageClients> {
               ),
             ),
           ),
-        ),
-    ];
+        );
+      },
+    );
   }
 
-  List<Widget> _vueHistorique(AppState etat) {
+  List<_Achat> _achatsTries(List<Client> clients) {
+    if (identical(clients, _achatsDe)) return _achats;
+    _achatsDe = clients;
+    return _achats = [
+      for (final c in clients)
+        for (final l in c.lignes) (client: c, ligne: l, cle: normaliserTexte('${c.nom} ${l.nom}'), date: lireDateHeure(l.dateHeure) ?? DateTime(0)),
+    ]..sort((a, b) => b.date.compareTo(a.date));
+  }
+
+  _Vue _vueHistorique(AppState etat) {
     final ny = context.ny;
-    final lignes = <(Client, LigneClient)>[
-      for (final c in etat.clients)
-        for (final l in c.lignes) (c, l),
-    ];
     final mots = motsDeRecherche(_q);
-    final filtrees = mots.isEmpty ? lignes : lignes.where((x) => correspondTousLesMots([x.$1.nom, x.$2.nom], mots)).toList();
-    filtrees.sort((a, b) => (lireDateHeure(b.$2.dateHeure) ?? DateTime(0)).compareTo(lireDateHeure(a.$2.dateHeure) ?? DateTime(0)));
-    return [
-      PageEntete(
-        titre: tr('Historique des achats'),
-        sousTitre: enAnglais ? '${filtrees.length} product(s) taken, across all clients.' : '${filtrees.length} produit(s) pris, tous clients confondus.',
-      ),
-      ChampRecherche(key: const ValueKey('q-hist'), indice: tr('Rechercher un client ou un produit...'), onChanged: (v) => setState(() => _q = v)),
-      const SizedBox(height: 12),
-      if (filtrees.isEmpty)
-        Vide(texte: tr('Aucun achat enregistré pour le moment.'))
-      else
-        Panel(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          child: Column(children: [
-            for (var i = 0; i < filtrees.length; i++)
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                decoration: BoxDecoration(border: i == filtrees.length - 1 ? null : Border(bottom: BorderSide(color: ny.borderSoft))),
-                child: Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('${filtrees[i].$2.nom} × ${filtrees[i].$2.quantite}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
-                      Text('${filtrees[i].$1.nom} · ${filtrees[i].$2.dateHeure.isEmpty ? '—' : filtrees[i].$2.dateHeure}',
-                          style: TextStyle(color: ny.muted, fontSize: 11.5)),
-                      Text('${fmtFCFA(filtrees[i].$2.montant)} · ${tr('Payé')} ${fmtFCFA(filtrees[i].$2.montantPaye)}', style: TextStyle(color: ny.muted, fontSize: 11.5)),
-                    ]),
-                  ),
-                  PillSolde(reste: filtrees[i].$2.reste),
+    final toutes = _achatsTries(etat.clients);
+    final filtrees = mots.isEmpty ? toutes : toutes.where((a) => mots.every(a.cle.contains)).toList();
+    return (
+      entete: [
+        PageEntete(
+          titre: tr('Historique des achats'),
+          sousTitre: enAnglais ? '${filtrees.length} product(s) taken, across all clients.' : '${filtrees.length} produit(s) pris, tous clients confondus.',
+        ),
+        ChampRecherche(key: const ValueKey('q-hist'), indice: tr('Rechercher un client ou un produit...'), onChanged: (v) => setState(() => _q = v)),
+        const SizedBox(height: 12),
+        if (filtrees.isEmpty) Vide(texte: tr('Aucun achat enregistré pour le moment.')),
+      ],
+      nombre: filtrees.length,
+      ligne: (_, i) {
+        final a = filtrees[i];
+        final dernier = i == filtrees.length - 1;
+        return LignePanneau(
+          premier: i == 0,
+          dernier: dernier,
+          marge: 4,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(border: dernier ? null : Border(bottom: BorderSide(color: ny.borderSoft))),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('${a.ligne.nom} × ${a.ligne.quantite}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                  Text('${a.client.nom} · ${a.ligne.dateHeure.isEmpty ? '—' : a.ligne.dateHeure}', style: TextStyle(color: ny.muted, fontSize: 11.5)),
+                  Text('${fmtFCFA(a.ligne.montant)} · ${tr('Payé')} ${fmtFCFA(a.ligne.montantPaye)}', style: TextStyle(color: ny.muted, fontSize: 11.5)),
                 ]),
               ),
-          ]),
-        ),
-    ];
+              PillSolde(reste: a.ligne.reste),
+            ]),
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -222,7 +243,7 @@ Future<void> ouvrirFormulaireClient(BuildContext context, Client? c) {
               }
               if (ctx.mounted) Navigator.pop(ctx);
               toast(tr(c == null ? 'Client ajouté avec succès' : 'Client mis à jour.'));
-              await etat.chargerTout();
+              etat.apresEcriture();
             } on ApiException catch (e) {
               toast(e.message, erreur: true);
             }
@@ -428,7 +449,7 @@ class _EcranClientState extends State<EcranClient> {
       _montant.text = '0';
       _produit?.clear();
       toast(tr('Produit ajouté au compte du client.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }
@@ -447,7 +468,7 @@ class _EcranClientState extends State<EcranClient> {
       await etat.api.post('/api/clients/${c.id}/paiement', {'produitNom': c.lignes[i].nom, 'montant': montant, 'index': i});
       _paiement.text = '0';
       toast(tr('Paiement enregistré.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }
@@ -482,7 +503,7 @@ class _EcranClientState extends State<EcranClient> {
             });
             if (ctx.mounted) Navigator.pop(ctx);
             toast(tr('Ligne modifiée.'));
-            await etat.chargerTout();
+            etat.apresEcriture();
           } on ApiException catch (e) {
             toast(e.message, erreur: true);
           }
@@ -497,7 +518,7 @@ class _EcranClientState extends State<EcranClient> {
     try {
       await etat.api.delete('/api/clients/${c.id}/produits/$i');
       toast(tr('Ligne supprimée.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }
@@ -510,7 +531,7 @@ class _EcranClientState extends State<EcranClient> {
       await etat.api.delete('/api/clients/${c.id}');
       toast(tr('Client supprimé.'));
       if (mounted) Navigator.pop(context);
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }

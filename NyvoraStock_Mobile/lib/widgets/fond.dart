@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import '../core/theme.dart';
 
 /// Fond de l'écran de connexion et du démarrage : dégradé marine, quadrillage et halos (classe .login-bg).
+/// Halos fixes par défaut : les animer redessine tout l'écran 60 fois par seconde pendant la saisie.
 class FondMarine extends StatefulWidget {
-  const FondMarine({super.key, required this.child, this.anime = true});
+  const FondMarine({super.key, required this.child, this.anime = false});
   final Widget child;
   final bool anime;
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo NyvoraStock de l'ecran de lancement (memes traces que NyLogo, chevron du milieu clair sur fond marine).
+     Toile 288 dp : format de l'icone d'ecran de demarrage Android 12+, logo inscrit dans le cercle central de 192 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:translateX="69"
+        android:translateY="86.5">
+        <path
+            android:fillColor="#5B93DB"
+            android:pathData="M60,6 L112,50 L90,50 L60,24 L30,50 L8,50 Z" />
+        <path
+            android:fillColor="#7FB2E8"
+            android:pathData="M60,32 L112,76 L90,76 L60,50 L30,76 L8,76 Z" />
+        <path
+            android:fillColor="#17B6A7"
+            android:pathData="M60,58 L92,86 L78,86 L60,70 L42,86 L28,86 Z" />
+    </group>
+</vector>

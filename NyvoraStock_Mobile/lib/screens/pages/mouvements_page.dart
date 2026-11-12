@@ -193,8 +193,8 @@ class _PageMouvementsState extends State<PageMouvements> {
         _tiersEdite = false;
         _tiers.text = widget.entree ? p.fournisseur : '';
       });
-      await etat.chargerTout();
-      await _chargerDebut();
+      etat.apresEcriture();
+      unawaited(_chargerDebut());
     } on ApiException catch (e) {
       if (widget.entree && !forcer && RegExp('surstockage|maximum autorisé', caseSensitive: false).hasMatch(e.message)) {
         if (mounted &&
@@ -215,13 +215,14 @@ class _PageMouvementsState extends State<PageMouvements> {
     final p = _produit(etat);
     final entree = widget.entree;
     final filtres = _q.isNotEmpty || _categorie.isNotEmpty || _date != null;
+    final avecLignes = !_chargement && _erreur == null && _items.isNotEmpty;
 
     return RefreshIndicator(
       onRefresh: () async {
         await etat.actualiser();
         await _chargerDebut();
       },
-      child: ListView(controller: _defilement, padding: const EdgeInsets.fromLTRB(16, 14, 16, 30), children: [
+      child: ListeParesseuse(controller: _defilement, padding: const EdgeInsets.fromLTRB(16, 14, 16, 30), entete: [
         SegmentedButton<bool>(
           segments: [
             ButtonSegment(value: true, label: Text(tr('Entrée')), icon: const NyIcon('arrowIn', taille: 16)),
@@ -294,16 +295,20 @@ class _PageMouvementsState extends State<PageMouvements> {
             ),
           ]),
         ),
-        Panel(
-          titre: tr(entree ? 'Historique des entrées' : 'Historique des sorties'),
-          action: _chargement || _erreur != null
-              ? null
-              : Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(color: ny.blue100, borderRadius: BorderRadius.circular(20)),
-                  child: Text(fmtNombre(_total), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: ny.lien)),
-                ),
+        LignePanneau(
+          premier: true,
+          dernier: !avecLignes,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            TitrePanneau(
+              tr(entree ? 'Historique des entrées' : 'Historique des sorties'),
+              action: _chargement || _erreur != null
+                  ? null
+                  : Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(color: ny.blue100, borderRadius: BorderRadius.circular(20)),
+                      child: Text(fmtNombre(_total), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: ny.lien)),
+                    ),
+            ),
             ChampRecherche(
               indice: tr('Nom, produit, catégorie, client/fournisseur...'),
               valeurInitiale: _q,
@@ -378,9 +383,14 @@ class _PageMouvementsState extends State<PageMouvements> {
                 texte: filtres
                     ? tr('Aucun mouvement ne correspond à cette recherche.')
                     : tr(entree ? 'Aucune entrée enregistrée pour le moment.' : 'Aucune sortie enregistrée pour le moment.'),
-              )
-            else ...[
-              for (var i = 0; i < _items.length; i++) LigneMouvement(m: _items[i], etat: etat, dernier: i == _items.length - 1),
+              ),
+          ]),
+        ),
+      ], nombre: avecLignes ? _items.length : 0, ligne: (_, i) => LignePanneau(child: LigneMouvement(m: _items[i], etat: etat, dernier: i == _items.length - 1)), pied: [
+        if (avecLignes)
+          LignePanneau(
+            dernier: true,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (_chargementSuite) const Padding(padding: EdgeInsets.all(12), child: Center(child: NySpinner())),
               Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -392,9 +402,8 @@ class _PageMouvementsState extends State<PageMouvements> {
                   style: TextStyle(color: ny.muted, fontSize: 12),
                 ),
               ),
-            ],
-          ]),
-        ),
+            ]),
+          ),
       ]),
     );
   }

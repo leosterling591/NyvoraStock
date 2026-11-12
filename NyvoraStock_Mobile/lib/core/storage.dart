@@ -42,6 +42,9 @@ class Reglages {
   final File _fichier;
   final Map<String, dynamic> _v;
 
+  /// Dossier privé de l'application (réglages et copie locale des données).
+  Directory get dossier => _fichier.parent;
+
   String _s(String cle) => (_v[cle] ?? '').toString();
 
   Future<void> _ecrire(Map<String, Object?> changements) async {

@@ -114,45 +114,65 @@ class _PageRapportsState extends State<PageRapports> {
             ]),
           ]),
         );
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 30), children: [
-      PageEntete(titre: tr('Rapports'), sousTitre: tr('Générez un rapport instantané à partir des données actuelles.')),
-      if (_type != null) _rapport(etat),
-      carte(_TypeRapport.stock, 'Récapitulatif complet des produits, quantités et valorisations.'),
-      carte(_TypeRapport.hebdo, 'Entrées, sorties et alertes depuis le début de la semaine (lundi).'),
-      carte(_TypeRapport.mensuel, 'Entrées, sorties et alertes depuis le 1er du mois en cours.'),
-      carte(_TypeRapport.annuel, "Entrées, sorties et alertes depuis le 1er janvier de l'année en cours."),
-    ]);
+    final stock = _type == _TypeRapport.stock;
+    final produits = etat.produits;
+    return ListeParesseuse(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
+      entete: [
+        PageEntete(titre: tr('Rapports'), sousTitre: tr('Générez un rapport instantané à partir des données actuelles.')),
+        if (_type != null) stock ? _enteteStock(etat) : _rapport(etat),
+      ],
+      nombre: stock ? produits.length : 0,
+      ligne: (_, i) => _ligneStock(produits[i], dernier: i == produits.length - 1),
+      pied: [
+        carte(_TypeRapport.stock, 'Récapitulatif complet des produits, quantités et valorisations.'),
+        carte(_TypeRapport.hebdo, 'Entrées, sorties et alertes depuis le début de la semaine (lundi).'),
+        carte(_TypeRapport.mensuel, 'Entrées, sorties et alertes depuis le 1er du mois en cours.'),
+        carte(_TypeRapport.annuel, "Entrées, sorties et alertes depuis le 1er janvier de l'année en cours."),
+      ],
+    );
+  }
+
+  /// Rapport de stock : totaux, puis une ligne par produit (construite à l'affichage).
+  Widget _enteteStock(AppState etat) {
+    final ny = context.ny;
+    final valeurAchat = etat.produits.fold<double>(0, (s, p) => s + p.valeurAchat);
+    final valeurVente = etat.produits.fold<double>(0, (s, p) => s + p.valeurVente);
+    final unites = etat.produits.fold<int>(0, (s, p) => s + p.quantite);
+    return LignePanneau(
+      premier: true,
+      dernier: etat.produits.isEmpty,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TitrePanneau('${_titre(_TypeRapport.stock)} — ${tr('généré le')} $_genereLe'),
+        KvRow(label: tr('Produits référencés'), valeur: '${etat.produits.length}'),
+        KvRow(label: tr('Unités en stock'), valeur: fmtNombre(unites)),
+        KvRow(label: tr("Valeur au prix d'achat"), valeur: fmtFCFA(valeurAchat)),
+        KvRow(label: tr('Valeur au prix de vente'), valeur: fmtFCFA(valeurVente)),
+        KvRow(label: tr('Bénéfice potentiel'), valeur: fmtFCFA(valeurVente - valeurAchat), couleur: ny.sombre ? Ny.green500 : Ny.green600, dernier: true),
+        const SizedBox(height: 10),
+      ]),
+    );
+  }
+
+  Widget _ligneStock(Produit p, {required bool dernier}) {
+    final ny = context.ny;
+    return LignePanneau(
+      dernier: dernier,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(children: [
+          Expanded(child: Text(p.nom, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5))),
+          Text('${p.quantite}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+          SizedBox(width: 110, child: Text(fmtFCFA(p.valeurAchat), textAlign: TextAlign.right, style: TextStyle(fontSize: 12, color: ny.muted))),
+        ]),
+      ),
+    );
   }
 
   Widget _rapport(AppState etat) {
     final ny = context.ny;
     final t = _type!;
     final titre = '${_titre(t)} — ${tr('généré le')} $_genereLe';
-    if (t == _TypeRapport.stock) {
-      final valeurAchat = etat.produits.fold<double>(0, (s, p) => s + p.valeurAchat);
-      final valeurVente = etat.produits.fold<double>(0, (s, p) => s + p.valeurVente);
-      final unites = etat.produits.fold<int>(0, (s, p) => s + p.quantite);
-      return Panel(
-        titre: titre,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          KvRow(label: tr('Produits référencés'), valeur: '${etat.produits.length}'),
-          KvRow(label: tr('Unités en stock'), valeur: fmtNombre(unites)),
-          KvRow(label: tr("Valeur au prix d'achat"), valeur: fmtFCFA(valeurAchat)),
-          KvRow(label: tr('Valeur au prix de vente'), valeur: fmtFCFA(valeurVente)),
-          KvRow(label: tr('Bénéfice potentiel'), valeur: fmtFCFA(valeurVente - valeurAchat), couleur: ny.sombre ? Ny.green500 : Ny.green600, dernier: true),
-          const SizedBox(height: 10),
-          for (final p in etat.produits)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Row(children: [
-                Expanded(child: Text(p.nom, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5))),
-                Text('${p.quantite}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
-                SizedBox(width: 110, child: Text(fmtFCFA(p.valeurAchat), textAlign: TextAlign.right, style: TextStyle(fontSize: 12, color: ny.muted))),
-              ]),
-            ),
-        ]),
-      );
-    }
     if (_chargement) return Panel(titre: titre, child: BlocChargement(texte: tr('Chargement...')));
     final r = _resultat;
     if (r == null) return const SizedBox.shrink();

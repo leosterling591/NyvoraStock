@@ -1,31 +1,21 @@
-import 'dart:async';
+import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
 import '../widgets/fond.dart';
 
-const _accroches = [
-  'NyvoraStock, pour gérer votre stock au quotidien',
-  'Suivez vos ventes et vos achats en temps réel',
-  "Recevez une alerte dès qu'un produit vient à manquer",
-  'Vos données restent en sécurité, stockées en local',
-  'Des rapports clairs pour piloter votre activité',
-  'Recherche instantanée sur tous vos produits',
-];
+// Logo de l'écran de lancement Android (res/drawable/splash_logo.xml) : 1,25 dp par unité du tracé 120 x 100,
+// chevrons centrés à l'écran. La première image Flutter repart exactement de là, sans saut visible.
+const _largeurLogoLancement = 150.0;
+const _largeurLogoFinale = 104.0;
+const _remonteeLogo = 97.0;
 
-const _accrochesEn = [
-  'NyvoraStock, to manage your stock every day',
-  'Track your sales and purchases in real time',
-  'Get an alert as soon as a product runs low',
-  'Your data stays safe, stored locally',
-  'Clear reports to steer your business',
-  'Instant search across all your products',
-];
-
-/// Écran de démarrage : logo, accroches et barre de progression (sans spinner, comme le poste).
+/// Écran de démarrage : prend le relais du logo de lancement, puis dévoile le nom, l'accroche
+/// et la progression le temps que l'application se prépare (sans spinner, comme le poste).
 class EcranDemarrage extends StatefulWidget {
   const EcranDemarrage({super.key, required this.duree});
   final Duration duree;
@@ -34,103 +24,113 @@ class EcranDemarrage extends StatefulWidget {
   State<EcranDemarrage> createState() => _EcranDemarrageState();
 }
 
-class _EcranDemarrageState extends State<EcranDemarrage> with TickerProviderStateMixin {
-  late final AnimationController _progression = AnimationController(vsync: this, duration: widget.duree)..forward();
-  late final AnimationController _pulsation =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1300))..repeat(reverse: true);
-  late final Timer _rotation;
-  int _i = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _rotation = Timer.periodic(const Duration(milliseconds: 1600), (_) => setState(() => _i = (_i + 1) % _accroches.length));
-  }
+class _EcranDemarrageState extends State<EcranDemarrage> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: widget.duree)..forward();
+  late final _intro = CurvedAnimation(parent: _c, curve: const Interval(0, .55, curve: Curves.easeInOutCubic));
+  late final _textes = CurvedAnimation(parent: _c, curve: const Interval(.3, .8, curve: Curves.easeOut));
+  late final _progression = CurvedAnimation(parent: _c, curve: const Interval(.35, 1, curve: Curves.easeInOut));
 
   @override
   void dispose() {
-    _rotation.cancel();
+    _intro.dispose();
+    _textes.dispose();
     _progression.dispose();
-    _pulsation.dispose();
+    _c.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final accroches = enAnglais ? _accrochesEn : _accroches;
-    return Scaffold(
-      backgroundColor: Ny.navy900,
-      body: FondMarine(
-        child: SafeArea(
-          child: Stack(children: [
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  ScaleTransition(
-                    scale: Tween(begin: 1.0, end: 1.045).animate(CurvedAnimation(parent: _pulsation, curve: Curves.easeInOut)),
-                    child: const DecoratedBox(
-                      decoration: BoxDecoration(boxShadow: [BoxShadow(color: Color(0x59000000), blurRadius: 30, offset: Offset(0, 14))]),
-                      child: NyLogo(largeur: 104, chevronMilieu: Ny.logoMarine),
-                    ),
-                  ),
-                  const SizedBox(height: 22),
-                  const NomMarque(taille: 38),
-                  const SizedBox(height: 4),
-                  const Text('SMART INVENTORY',
-                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, letterSpacing: 3.6, color: Ny.tealClair)),
-                  const SizedBox(height: 18),
-                  SizedBox(
-                    height: 48,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 350),
-                      transitionBuilder: (c, a) => FadeTransition(
-                        opacity: a,
-                        child: SlideTransition(position: Tween(begin: const Offset(0, .12), end: Offset.zero).animate(a), child: c),
-                      ),
-                      child: Text(accroches[_i],
-                          key: ValueKey(_i),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Color(0xFFBBD7F2), fontSize: 16, fontWeight: FontWeight.w500, height: 1.35)),
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  SizedBox(
-                    width: 260,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: AnimatedBuilder(
-                        animation: _progression,
-                        builder: (_, _) => Stack(children: [
-                          Container(height: 6, color: Colors.white.withValues(alpha: .14)),
-                          FractionallySizedBox(
-                            widthFactor: _progression.value,
-                            child: Container(
-                              height: 6,
-                              decoration: const BoxDecoration(
-                                gradient: LinearGradient(colors: [Ny.blue400, Ny.blue500]),
-                                borderRadius: BorderRadius.all(Radius.circular(6)),
-                              ),
-                            ),
-                          ),
-                        ]),
-                      ),
-                    ),
-                  ),
-                ]),
+    final ecran = MediaQuery.sizeOf(context);
+    final basSysteme = MediaQuery.paddingOf(context).bottom;
+    // Le logo natif est centré sur tout l'écran : avant Android 15, la barre de navigation n'est pas dans la vue Flutter.
+    final affichage = View.of(context).display;
+    final hauteurAffichage = affichage.size.height / affichage.devicePixelRatio;
+    final ecart = hauteurAffichage - ecran.height;
+    final centre = ecart > 0 && ecart <= 64 ? hauteurAffichage / 2 : ecran.height / 2;
+    final hauteurFinale = _largeurLogoFinale * 100 / 120;
+    final hautTextes = centre - _remonteeLogo + hauteurFinale / 2 + 22;
+    final textes = Column(mainAxisSize: MainAxisSize.min, children: [
+      const NomMarque(taille: 36),
+      const SizedBox(height: 4),
+      const Text('SMART INVENTORY', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, letterSpacing: 3.6, color: Ny.tealClair)),
+      const SizedBox(height: 18),
+      // Largeur limitée : l'accroche se coupe en deux lignes équilibrées plutôt qu'un mot seul en dessous.
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 270),
+        child: Text(
+          enAnglais ? 'NyvoraStock, to manage your stock every day' : 'NyvoraStock, pour gérer votre stock au quotidien',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Color(0xFFBBD7F2), fontSize: 15.5, fontWeight: FontWeight.w500, height: 1.35),
+        ),
+      ),
+      const SizedBox(height: 28),
+      SizedBox(
+        width: 220,
+        height: 5,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Stack(fit: StackFit.expand, children: [
+            ColoredBox(color: Colors.white.withValues(alpha: .14)),
+            AnimatedBuilder(
+              animation: _progression,
+              builder: (_, _) => FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: _progression.value,
+                child: const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Ny.blue400, Ny.blue500]))),
               ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 22,
-              child: Text('NyvoraStock — v1.0',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white.withValues(alpha: .35), fontSize: 11.5, letterSpacing: .4)),
             ),
           ]),
         ),
       ),
+    ]);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Ny.navy900),
+      child: Material(
+        color: Ny.navy900,
+        child: Stack(fit: StackFit.expand, children: [
+          FadeTransition(opacity: _intro, child: const FondMarine(child: SizedBox.expand())),
+          AnimatedBuilder(
+            animation: _intro,
+            builder: (_, _) {
+              final t = _intro.value;
+              final largeur = lerpDouble(_largeurLogoLancement, _largeurLogoFinale, t)!;
+              final hauteur = largeur * 100 / 120;
+              // Les chevrons sont 4 unités au-dessus du centre du tracé : 5 dp de décalage au départ.
+              final centreLogo = lerpDouble(centre + 5, centre - _remonteeLogo, t)!;
+              return Positioned(
+                left: 0,
+                right: 0,
+                top: centreLogo - hauteur / 2,
+                child: Center(child: NyLogo(largeur: largeur, ombre: t)),
+              );
+            },
+          ),
+          AnimatedBuilder(
+            animation: _textes,
+            builder: (_, enfant) => Positioned(
+              left: 28,
+              right: 28,
+              top: hautTextes + 14 * (1 - _textes.value),
+              child: Opacity(opacity: _textes.value, child: enfant),
+            ),
+            child: textes,
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 22 + basSysteme,
+            child: FadeTransition(
+              opacity: _textes,
+              child: Text('NyvoraStock — v1.0',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white.withValues(alpha: .35), fontSize: 11.5, letterSpacing: .4)),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }
+

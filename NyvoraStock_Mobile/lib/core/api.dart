@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import 'i18n.dart';
 import 'storage.dart';
@@ -30,7 +32,8 @@ class ApiClient {
   ApiClient(this.reglages);
 
   final Reglages reglages;
-  final http.Client _http = http.Client();
+  // Connexion TCP limitée à 6 s : un serveur injoignable est signalé vite au lieu de bloquer 20 s.
+  final http.Client _http = IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 6));
   String? jeton;
 
   /// Appelé quand le serveur refuse la session (401) d'un utilisateur connecté.
@@ -60,6 +63,10 @@ class ApiClient {
 
   Future<dynamic> get(String chemin, {Map<String, Object?>? query, Duration delai = _delaiNormal}) =>
       _envoyer('GET', chemin, query: query, delai: delai);
+
+  /// GET dont on garde le JSON brut : comparaison avec la réponse précédente et copie locale.
+  Future<String> getTexte(String chemin, {Map<String, Object?>? query}) async =>
+      utf8.decode((await _brut('GET', chemin, query: query)).bodyBytes);
 
   Future<dynamic> post(String chemin, [Object? corps, Duration delai = _delaiNormal]) =>
       _envoyer('POST', chemin, corps: corps ?? const {}, delai: delai);
@@ -106,7 +113,11 @@ class ApiClient {
     final message = detail is String && detail.isNotEmpty ? detail : tr('Erreur serveur');
     final e = ApiException(message, statut: r.statusCode, code: donnees['code']?.toString(), donnees: donnees);
     if (r.statusCode == 401 && avecSession) {
-      surSessionExpiree?.call();
+      // Une seule déconnexion même si plusieurs requêtes parallèles reçoivent le 401.
+      if (jeton != null) {
+        jeton = null;
+        surSessionExpiree?.call();
+      }
       throw ApiException(tr('Session expirée. Merci de vous reconnecter.'), statut: 401);
     }
     if (r.statusCode == 402) surLicenceRefusee?.call(e);

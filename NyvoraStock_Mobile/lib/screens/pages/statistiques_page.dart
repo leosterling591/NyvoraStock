@@ -120,19 +120,21 @@ class _PulsationState extends State<_Pulsation> with SingleTickerProviderStateMi
   }
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: 14,
-        height: 14,
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (_, _) => Stack(alignment: Alignment.center, children: [
-            Container(
-              width: 6 + 8 * _c.value,
-              height: 6 + 8 * _c.value,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: Ny.green500.withValues(alpha: .5 * (1 - _c.value))),
-            ),
-            Container(width: 7, height: 7, decoration: const BoxDecoration(shape: BoxShape.circle, color: Ny.green500)),
-          ]),
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: SizedBox(
+          width: 14,
+          height: 14,
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (_, _) => Stack(alignment: Alignment.center, children: [
+              Container(
+                width: 6 + 8 * _c.value,
+                height: 6 + 8 * _c.value,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: Ny.green500.withValues(alpha: .5 * (1 - _c.value))),
+              ),
+              Container(width: 7, height: 7, decoration: const BoxDecoration(shape: BoxShape.circle, color: Ny.green500)),
+            ]),
+          ),
         ),
       );
 }
@@ -163,7 +165,8 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
       height: 26,
       margin: const EdgeInsets.only(top: 2),
       decoration: BoxDecoration(border: Border(top: BorderSide(color: Colors.white.withValues(alpha: .1)))),
-      child: ClipRect(
+      child: RepaintBoundary(
+        child: ClipRect(
         child: AnimatedBuilder(
           animation: _c,
           builder: (_, _) => OverflowBox(
@@ -174,6 +177,7 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
               child: Text('$texte$texte$texte', style: style, maxLines: 1, softWrap: false),
             ),
           ),
+        ),
         ),
       ),
     );

@@ -120,6 +120,8 @@ class _CoquilleState extends State<Coquille> {
           ],
         ),
         body: Column(children: [
+          // Données de la copie locale affichées pendant que le Poste Serveur répond.
+          if (etat.donneesAnciennes && !etat.serveurInjoignable) const LinearProgressIndicator(minHeight: 2),
           if (etat.serveurInjoignable)
             _BandeauHaut(
               icone: 'wifiOff',

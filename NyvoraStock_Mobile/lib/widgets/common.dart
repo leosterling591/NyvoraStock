@@ -13,22 +13,25 @@ import '../core/theme.dart';
 // Logo et nom de marque (mêmes tracés que le SVG de frontend.html)
 // ---------------------------------------------------------------
 class NyLogo extends StatelessWidget {
-  const NyLogo({super.key, this.largeur = 34, this.surFondSombre = true, this.chevronMilieu});
+  const NyLogo({super.key, this.largeur = 34, this.surFondSombre = true, this.chevronMilieu, this.ombre = 0});
 
   final double largeur;
   final bool surFondSombre;
   final Color? chevronMilieu;
+  /// Intensité (0 à 1) de l'ombre portée qui suit les chevrons (filter: drop-shadow du poste).
+  final double ombre;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
         size: Size(largeur, largeur * 100 / 120),
-        painter: _LogoPainter(chevronMilieu ?? (surFondSombre ? Ny.blueSky : Ny.logoMarine)),
+        painter: _LogoPainter(chevronMilieu ?? (surFondSombre ? Ny.blueSky : Ny.logoMarine), ombre),
       );
 }
 
 class _LogoPainter extends CustomPainter {
-  _LogoPainter(this.milieu);
+  _LogoPainter(this.milieu, this.ombre);
   final Color milieu;
+  final double ombre;
 
   static const _chevrons = [
     [60.0, 6.0, 112.0, 50.0, 90.0, 50.0, 60.0, 24.0, 30.0, 50.0, 8.0, 50.0],
@@ -40,19 +43,35 @@ class _LogoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final k = size.width / 120;
     final couleurs = [Ny.logoBleu, milieu, Ny.teal];
+    final chemins = <Path>[];
     for (var i = 0; i < 3; i++) {
       final p = _chevrons[i];
       final chemin = Path()..moveTo(p[0] * k, p[1] * k);
       for (var j = 2; j < p.length; j += 2) {
         chemin.lineTo(p[j] * k, p[j + 1] * k);
       }
-      chemin.close();
-      canvas.drawPath(chemin, Paint()..color = couleurs[i]..isAntiAlias = true);
+      chemins.add(chemin..close());
+    }
+    if (ombre > 0) {
+      // Un seul tracé pour les trois chevrons : l'ombre ne s'assombrit pas là où leurs flous se croisent.
+      final silhouette = Path();
+      for (final c in chemins) {
+        silhouette.addPath(c, const Offset(0, 14));
+      }
+      canvas.drawPath(
+        silhouette,
+        Paint()
+          ..color = Colors.black.withValues(alpha: .35 * ombre)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 15),
+      );
+    }
+    for (var i = 0; i < 3; i++) {
+      canvas.drawPath(chemins[i], Paint()..color = couleurs[i]..isAntiAlias = true);
     }
   }
 
   @override
-  bool shouldRepaint(_LogoPainter old) => old.milieu != milieu;
+  bool shouldRepaint(_LogoPainter old) => old.milieu != milieu || old.ombre != ombre;
 }
 
 class NomMarque extends StatelessWidget {
@@ -204,20 +223,90 @@ class Panel extends StatelessWidget {
       ),
       padding: padding ?? const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        if (titre != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(children: [
-              Container(width: 7, height: 7, decoration: BoxDecoration(color: couleurPoint ?? Ny.blue500, shape: BoxShape.circle)),
-              const SizedBox(width: 8),
-              Expanded(child: Text(titre!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5))),
-              ?action,
-            ]),
-          ),
+        if (titre != null) TitrePanneau(titre!, action: action, couleurPoint: couleurPoint),
         child,
       ]),
     );
   }
+}
+
+/// Titre d'un panneau : point de couleur, texte et action éventuelle.
+class TitrePanneau extends StatelessWidget {
+  const TitrePanneau(this.titre, {super.key, this.action, this.couleurPoint});
+  final String titre;
+  final Widget? action;
+  final Color? couleurPoint;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(children: [
+          Container(width: 7, height: 7, decoration: BoxDecoration(color: couleurPoint ?? Ny.blue500, shape: BoxShape.circle)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(titre, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5))),
+          ?action,
+        ]),
+      );
+}
+
+/// Morceau d'un [Panel] découpé en lignes (longues listes construites à l'affichage) : même cadre,
+/// coins arrondis sur le premier et le dernier morceau.
+class LignePanneau extends StatelessWidget {
+  const LignePanneau({super.key, this.premier = false, this.dernier = false, this.marge = 16, required this.child});
+  final bool premier, dernier;
+
+  /// Espace intérieur en haut du premier morceau et en bas du dernier.
+  final double marge;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final ny = context.ny;
+    const r = Radius.circular(Ny.radius);
+    final cote = BorderSide(color: ny.border);
+    return Container(
+      margin: EdgeInsets.only(bottom: dernier ? 14 : 0),
+      padding: EdgeInsets.fromLTRB(16, premier ? marge : 0, 16, dernier ? marge : 0),
+      decoration: BoxDecoration(
+        color: ny.card,
+        borderRadius: BorderRadius.vertical(top: premier ? r : Radius.zero, bottom: dernier ? r : Radius.zero),
+        border: Border(left: cote, right: cote, top: premier ? cote : BorderSide.none, bottom: dernier ? cote : BorderSide.none),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Liste défilante dont les [nombre] lignes ne sont construites qu'à l'affichage, entre un en-tête et
+/// un pied fixes : remplace ListView(children: [...]) quand la liste peut compter des centaines de lignes.
+class ListeParesseuse extends StatelessWidget {
+  const ListeParesseuse({
+    super.key,
+    this.entete = const [],
+    required this.nombre,
+    required this.ligne,
+    this.pied = const [],
+    this.padding,
+    this.controller,
+  });
+  final List<Widget> entete, pied;
+  final int nombre;
+  final IndexedWidgetBuilder ligne;
+  final EdgeInsetsGeometry? padding;
+  final ScrollController? controller;
+
+  @override
+  Widget build(BuildContext context) => ListView.builder(
+        controller: controller,
+        padding: padding,
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: entete.length + nombre + pied.length,
+        itemBuilder: (c, i) => i < entete.length
+            ? entete[i]
+            : i < entete.length + nombre
+                ? ligne(c, i - entete.length)
+                : pied[i - entete.length - nombre],
+      );
 }
 
 class KvRow extends StatelessWidget {

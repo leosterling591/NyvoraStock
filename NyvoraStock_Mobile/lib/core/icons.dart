@@ -63,6 +63,19 @@ const Map<String, String> _icones = {
   'info': '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>',
 };
 
+/// Prépare toutes les icônes pendant l'écran de démarrage : sans cela chacune est décodée à sa première
+/// apparition et s'affiche avec un temps de retard. Une à la fois pour ne pas saccader l'animation.
+Future<void> precacherIcones() async {
+  for (final source in _icones.values) {
+    try {
+      // loadBytes() range le résultat dans le cache partagé de flutter_svg (même clé que SvgPicture.string).
+      await SvgStringLoader(source).loadBytes(null);
+    } catch (_) {
+      // Icône non préparée : elle sera simplement décodée à sa première apparition.
+    }
+  }
+}
+
 /// Icône vectorielle de l'application, teintée dans la couleur demandée.
 class NyIcon extends StatelessWidget {
   const NyIcon(this.nom, {super.key, this.taille = 18, this.couleur});

@@ -31,7 +31,7 @@ class _PageAlertesState extends State<PageAlertes> {
     final nbActives = etat.alertes.where((a) => a.active).length;
     return RefreshIndicator(
       onRefresh: etat.actualiser,
-      child: ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 30), children: [
+      child: ListeParesseuse(padding: const EdgeInsets.fromLTRB(16, 18, 16, 30), entete: [
         PageEntete(
           titre: tr('Alertes'),
           sousTitre: enAnglais
@@ -40,52 +40,54 @@ class _PageAlertesState extends State<PageAlertes> {
         ),
         ChampRecherche(indice: tr('Rechercher un produit ou un message...'), onChanged: (v) => setState(() => _q = v)),
         const SizedBox(height: 12),
-        Panel(
-          titre: tr('Alertes actives'),
-          couleurPoint: Ny.red600,
-          child: actives.isEmpty
-              ? Vide(texte: tr('Aucune alerte de stock pour le moment.'), icone: 'check')
-              : Column(children: [
-                  for (var i = 0; i < actives.length; i++)
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(border: i == actives.length - 1 ? null : Border(bottom: BorderSide(color: ny.borderSoft))),
-                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Row(children: [
-                              Pill(libelleNiveau(actives[i].niveau), ton: tonNiveau(actives[i].niveau)),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(actives[i].produitNom,
-                                    overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                              ),
-                            ]),
-                            const SizedBox(height: 5),
-                            Text(actives[i].message, style: const TextStyle(fontSize: 12.5, height: 1.35)),
-                            const SizedBox(height: 3),
-                            Text(actives[i].dateHeure, style: TextStyle(fontSize: 11.5, color: ny.muted)),
-                          ]),
-                        ),
-                        const SizedBox(width: 8),
-                        BoutonNy(
-                          label: tr('Marquer résolue'),
-                          style: StyleBouton.contour,
-                          petit: true,
-                          onPressed: () async {
-                            try {
-                              await etat.api.post('/api/alertes/${actives[i].id}/resolve');
-                              toast(tr('Alerte marquée comme résolue.'));
-                              await etat.chargerTout();
-                            } on ApiException catch (e) {
-                              toast(e.message, erreur: true);
-                            }
-                          },
-                        ),
-                      ]),
-                    ),
-                ]),
+        LignePanneau(
+          premier: true,
+          dernier: actives.isEmpty,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            TitrePanneau(tr('Alertes actives'), couleurPoint: Ny.red600),
+            if (actives.isEmpty) Vide(texte: tr('Aucune alerte de stock pour le moment.'), icone: 'check'),
+          ]),
         ),
+      ], nombre: actives.length, ligne: (_, i) => LignePanneau(
+            dernier: i == actives.length - 1,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(border: i == actives.length - 1 ? null : Border(bottom: BorderSide(color: ny.borderSoft))),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Pill(libelleNiveau(actives[i].niveau), ton: tonNiveau(actives[i].niveau)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(actives[i].produitNom,
+                            overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                      ),
+                    ]),
+                    const SizedBox(height: 5),
+                    Text(actives[i].message, style: const TextStyle(fontSize: 12.5, height: 1.35)),
+                    const SizedBox(height: 3),
+                    Text(actives[i].dateHeure, style: TextStyle(fontSize: 11.5, color: ny.muted)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                BoutonNy(
+                  label: tr('Marquer résolue'),
+                  style: StyleBouton.contour,
+                  petit: true,
+                  onPressed: () async {
+                    try {
+                      await etat.api.post('/api/alertes/${actives[i].id}/resolve');
+                      toast(tr('Alerte marquée comme résolue.'));
+                      etat.apresEcriture();
+                    } on ApiException catch (e) {
+                      toast(e.message, erreur: true);
+                    }
+                  },
+                ),
+              ]),
+            ),
+          ), pied: [
         Panel(
           titre: tr('Historique résolu'),
           couleurPoint: const Color(0xFF8A96AA),

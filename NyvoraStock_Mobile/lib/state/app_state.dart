@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
@@ -6,6 +8,7 @@ import '../core/api.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
 import '../core/storage.dart';
+import 'donnees.dart';
 
 enum Phase { demarrage, configuration, licence, connexion, application }
 
@@ -57,9 +60,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool serveurInjoignable = false;
   String? erreurChargement;
 
-  /// Incrémenté à chaque rechargement : les écrans qui chargent leurs propres données s'y abonnent.
+  /// Données affichées depuis la copie locale, en attendant la première réponse du Poste Serveur.
+  bool donneesAnciennes = false;
+
+  /// Incrémenté à chaque changement côté serveur : les écrans qui chargent leurs propres données s'y abonnent.
   int versionDonnees = 0;
   int _versionSync = -1;
+
+  /// Version de synchronisation du serveur couverte par les données en mémoire.
+  int _versionChargee = -1;
 
   String route = 'dashboard';
   final FiltreProduits filtreProduits = FiltreProduits();
@@ -68,9 +77,24 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   int _generationSync = 0;
   Timer? _minuterieNotifications;
   Future<void>? _chargeEnCours;
-  bool _rechargerEnsuite = false;
+  Future<void>? _prochaineCharge;
+  bool _dernierChargementReussi = false;
+  bool _deconnexion = false;
 
-  List<Alerte> get alertesActives => alertes.where((a) => a.active).toList();
+  // JSON reçu par source : une réponse identique n'est ni redécodée ni réaffichée.
+  final Map<Source, String> _brut = {};
+  late final CacheDonnees _cache = CacheDonnees(Directory('${reglages.dossier.path}/cache_donnees'));
+  String get _proprietaireCache => '${reglages.adresseServeur}|$utilisateur';
+
+  List<Alerte>? _alertesActivesDe;
+  List<Alerte> _alertesActives = const [];
+  List<Alerte> get alertesActives {
+    if (!identical(_alertesActivesDe, alertes)) {
+      _alertesActivesDe = alertes;
+      _alertesActives = alertes.where((a) => a.active).toList();
+    }
+    return _alertesActives;
+  }
 
   int? get joursLicenceRestants {
     if (reglages.licenceIllimitee) return null;
@@ -93,23 +117,40 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     api.jeton = jeton;
     utilisateur = reglages.utilisateur;
     role = reglages.role;
+    // Aucune attente réseau ici : l'application s'ouvre avec la copie locale, le serveur répond ensuite
+    // (session expirée ou licence refusée : les rappels de l'ApiClient changent d'écran).
+    await _chargerCopieLocale();
+    _ouvrirApplication();
+    unawaited(_verifierSession());
+  }
+
+  Future<void> _chargerCopieLocale() async {
+    final copie = await _cache.lire(_proprietaireCache);
+    if (copie == null) return;
+    _appliquer(copie.$1, copie.$2);
+    donneesChargees = true;
+    donneesAnciennes = true;
+  }
+
+  Future<void> _verifierSession() async {
     try {
       final moi = await api.get('/api/auth/me');
-      if (moi is Map) {
-        utilisateur = '${moi['username'] ?? utilisateur}';
-        role = '${moi['role'] ?? role}';
-      }
-    } on ApiException catch (e) {
-      // 401 / 402 : les rappels de l'ApiClient ouvrent déjà la connexion ou la licence.
-      if (e.statut == 401 || e.statut == 402) return;
-      serveurInjoignable = e.reseau;
+      if (moi is! Map || phase != Phase.application) return;
+      final u = '${moi['username'] ?? utilisateur}', r = '${moi['role'] ?? role}';
+      if (u == utilisateur && r == role) return;
+      utilisateur = u;
+      role = r;
+      await reglages.definirSession(api.jeton, utilisateur: u, role: r);
+      notifyListeners();
+    } on ApiException {
+      // 401 / 402 : déjà traités par l'ApiClient ; serveur injoignable : bandeau de la boucle de synchronisation.
     } on FormatException {
-      // Réponse illisible : l'écran principal affichera l'erreur au chargement des données.
+      // Réponse illisible : sans effet, les données se chargent à part.
     }
-    if (phase == Phase.demarrage) _ouvrirApplication();
   }
 
   Future<void> enregistrerServeur(String adresse, String nomAppareil) async {
+    if (normaliserAdresse(adresse) != reglages.adresseServeur) await _oublierDonnees();
     await reglages.definirAdresseServeur(adresse);
     await reglages.definirNomAppareil(nomAppareil);
   }
@@ -143,18 +184,30 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> deconnecter({String? message, bool appelServeur = true}) async {
-    _generationSync++;
-    _minuterieNotifications?.cancel();
-    if (appelServeur && api.jeton != null) {
-      try {
-        await api.post('/api/auth/logout');
-      } catch (_) {}
+    if (_deconnexion) return;
+    _deconnexion = true;
+    try {
+      _generationSync++;
+      _minuterieNotifications?.cancel();
+      if (appelServeur && api.jeton != null) {
+        try {
+          await api.post('/api/auth/logout');
+        } catch (_) {}
+      }
+      api.jeton = null;
+      await reglages.definirSession(null);
+      messageConnexion = message;
+      await _oublierDonnees();
+      if (phase != Phase.licence) _changerPhase(Phase.connexion);
+    } finally {
+      _deconnexion = false;
     }
-    api.jeton = null;
-    await reglages.definirSession(null);
-    messageConnexion = message;
+  }
+
+  /// Efface les données en mémoire et leur copie locale (déconnexion, changement de serveur).
+  Future<void> _oublierDonnees() async {
     _viderDonnees();
-    if (phase != Phase.licence) _changerPhase(Phase.connexion);
+    await _cache.vider();
   }
 
   void _licenceRefusee(ApiException e) {
@@ -189,9 +242,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     clients = [];
     alertes = [];
     stats = const StatsTableauDeBord();
+    configEntreprise = {};
     notificationsNonLues = 0;
     donneesChargees = false;
+    donneesAnciennes = false;
     _versionSync = -1;
+    _versionChargee = -1;
+    _brut.clear();
   }
 
   // ---------------------------------------------------------------
@@ -225,65 +282,119 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // ---------------------------------------------------------------
   // Chargement des données (équivalent de loadAll())
   // ---------------------------------------------------------------
-  Future<void> chargerTout() async {
-    if (_chargeEnCours != null) {
-      _rechargerEnsuite = true;
-      return _chargeEnCours;
+
+  /// Recharge depuis le Poste Serveur. [versionCible] (synchronisation) : rien à faire si les données
+  /// la couvrent déjà, ce qui évite un second rechargement après une écriture faite sur ce téléphone.
+  Future<void> chargerTout({int? versionCible}) {
+    if (versionCible != null && _versionChargee >= versionCible) return Future.value();
+    final enCours = _chargeEnCours;
+    if (enCours != null) {
+      if (versionCible != null) return enCours.then((_) => chargerTout(versionCible: versionCible));
+      // Demandé pendant un chargement : un seul rechargement de plus, partagé par tous les demandeurs.
+      return _prochaineCharge ??= enCours.then((_) {
+        _prochaineCharge = null;
+        return chargerTout();
+      });
     }
-    final f = _charger();
+    final f = _charger().whenComplete(() => _chargeEnCours = null);
     _chargeEnCours = f;
-    try {
-      await f;
-    } finally {
-      _chargeEnCours = null;
-    }
-    if (_rechargerEnsuite) {
-      _rechargerEnsuite = false;
-      await chargerTout();
-    }
+    return f;
   }
+
+  /// Après un ajout, une modification ou une suppression : rechargement immédiat, sans faire attendre l'écran.
+  void apresEcriture() => unawaited(chargerTout());
 
   Future<void> _charger() async {
     if (api.jeton == null) return;
+    // Version lue avant les données : celles-ci la couvrent au moins.
+    int? version;
+    try {
+      final e = await api.get('/api/sync/etat', delai: const Duration(seconds: 10));
+      if (e is Map && e['version'] is num) version = (e['version'] as num).toInt();
+    } on ApiException catch (e) {
+      if (e.reseau) return _signalerInjoignable(e);
+    } on FormatException {
+      // Serveur qui ne renvoie pas de version : chargement quand même.
+    }
+    if (phase != Phase.application || api.jeton == null) return;
+
     final erreurs = <ApiException>[];
-    Future<dynamic> sur(String chemin, [Map<String, Object?>? query]) =>
-        api.get(chemin, query: query).catchError((Object e) {
+    Future<String?> texte(Source s) => api.getTexte(s.chemin, query: s.query).then<String?>((t) => t, onError: (Object e) {
           if (e is ApiException) erreurs.add(e);
           return null;
         });
-    final r = await Future.wait([
-      sur('/api/produits'),
-      sur('/api/categories'),
-      sur('/api/fournisseurs'),
-      sur('/api/dashboard'),
-      sur('/api/alertes'),
-      sur('/api/clients'),
-      sur('/api/config/entreprise', {'images': 'false'}),
-      sur('/api/notifications/unread-count'),
-    ]);
-    if (phase != Phase.application) return;
-    List<Map<String, dynamic>> liste(Object? v) =>
-        v is List ? v.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList() : const [];
-    if (r[0] is List) produits = liste(r[0]).map(Produit.fromJson).toList();
-    if (r[1] is List) categories = liste(r[1]).map(Categorie.fromJson).toList();
-    if (r[2] is List) fournisseurs = liste(r[2]).map(Fournisseur.fromJson).toList();
-    if (r[3] is Map) stats = StatsTableauDeBord.fromJson(Map<String, dynamic>.from(r[3] as Map));
-    if (r[4] is List) alertes = liste(r[4]).map(Alerte.fromJson).toList();
-    if (r[5] is List) clients = liste(r[5]).map(Client.fromJson).toList();
-    if (r[6] is Map) configEntreprise = Map<String, dynamic>.from(r[6] as Map);
-    if (r[7] is Map && (r[7] as Map)['count'] is num) notificationsNonLues = ((r[7] as Map)['count'] as num).toInt();
-    final toutEnEchec = erreurs.length == r.length;
-    serveurInjoignable = toutEnEchec && erreurs.every((e) => e.reseau);
-    erreurChargement = toutEnEchec ? erreurs.first.message : null;
-    if (!toutEnEchec) donneesChargees = true;
-    versionDonnees++;
+    final notifications = api.get('/api/notifications/unread-count').then<Object?>((r) => r, onError: (Object _) => null);
+    final textes = await Future.wait([for (final s in Source.values) texte(s)]);
+    if (phase != Phase.application || api.jeton == null) return;
+
+    final modifiees = <Source, String>{
+      for (var i = 0; i < Source.values.length; i++)
+        if (textes[i] != null && textes[i] != _brut[Source.values[i]]) Source.values[i]: textes[i]!,
+    };
+    var changement = false;
+    if (modifiees.isNotEmpty) {
+      try {
+        final d = await decoderSources(modifiees);
+        if (phase != Phase.application || api.jeton == null) return;
+        _appliquer(d, modifiees);
+        unawaited(_cache.ecrire(_proprietaireCache, modifiees));
+        changement = true;
+      } catch (_) {
+        // Réponse inattendue : données précédentes conservées, nouvel essai au prochain chargement.
+      }
+    }
+
+    final n = await notifications;
+    if (n is Map && n['count'] is num && (n['count'] as num).toInt() != notificationsNonLues) {
+      notificationsNonLues = (n['count'] as num).toInt();
+      changement = true;
+    }
+
+    final toutEnEchec = erreurs.length == Source.values.length;
+    _dernierChargementReussi = !toutEnEchec;
+    final injoignable = toutEnEchec && erreurs.every((e) => e.reseau);
+    final erreur = toutEnEchec && !donneesChargees ? erreurs.first.message : null;
+    if (injoignable != serveurInjoignable || erreur != erreurChargement) changement = true;
+    serveurInjoignable = injoignable;
+    erreurChargement = erreur;
+    if (!toutEnEchec) {
+      if (!donneesChargees || donneesAnciennes) changement = true;
+      donneesChargees = true;
+      donneesAnciennes = false;
+      // Les écrans qui chargent leurs propres listes (historique, journal...) se mettent à jour.
+      if (version == null ? modifiees.isNotEmpty : version != _versionChargee) {
+        versionDonnees++;
+        changement = true;
+      }
+      if (version != null) _versionChargee = math.max(_versionChargee, version);
+    }
+    if (changement) notifyListeners();
+  }
+
+  void _signalerInjoignable(ApiException e) {
+    _dernierChargementReussi = false;
+    final erreur = donneesChargees ? null : e.message;
+    if (serveurInjoignable && erreurChargement == erreur) return;
+    serveurInjoignable = true;
+    erreurChargement = erreur;
     notifyListeners();
+  }
+
+  void _appliquer(Decodage d, Map<Source, String> brut) {
+    if (d.produits != null) produits = d.produits!;
+    if (d.categories != null) categories = d.categories!;
+    if (d.fournisseurs != null) fournisseurs = d.fournisseurs!;
+    if (d.stats != null) stats = d.stats!;
+    if (d.alertes != null) alertes = d.alertes!;
+    if (d.clients != null) clients = d.clients!;
+    if (d.entreprise != null) configEntreprise = d.entreprise!;
+    _brut.addAll(brut);
   }
 
   /// Bouton "Actualiser" : recharge tout depuis le Poste Serveur.
   Future<bool> actualiser() async {
     await chargerTout();
-    return !serveurInjoignable && erreurChargement == null;
+    return _dernierChargementReussi;
   }
 
   Future<void> rafraichirNotifications() async {
@@ -317,7 +428,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       try {
         final dynamic r;
         if (_versionSync < 0 || ancienServeur) {
-          if (ancienServeur) await Future<void>.delayed(const Duration(seconds: 4));
+          if (ancienServeur) await Future<void>.delayed(const Duration(seconds: 2));
           r = await api.get('/api/sync/etat');
         } else {
           r = await api.get('/api/sync/attendre', query: {'version': _versionSync}, delai: const Duration(seconds: 35));
@@ -329,11 +440,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           serveurInjoignable = false;
           notifyListeners();
         }
-        if (_versionSync >= 0 && v != _versionSync || retourDeCoupure) {
-          _versionSync = v;
+        final changementServeur = _versionSync >= 0 && v != _versionSync;
+        _versionSync = v;
+        if (retourDeCoupure) {
           await chargerTout();
-        } else {
-          _versionSync = v;
+        } else if (changementServeur) {
+          await chargerTout(versionCible: v);
         }
       } on ApiException catch (e) {
         if (!_actif(generation)) return;

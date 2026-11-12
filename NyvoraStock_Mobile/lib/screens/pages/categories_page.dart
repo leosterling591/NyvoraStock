@@ -93,7 +93,7 @@ class _PageCategoriesState extends State<PageCategories> {
               }
               if (c.mounted) Navigator.pop(c);
               toast(tr(cat == null ? 'Catégorie ajoutée.' : 'Catégorie mise à jour.'));
-              await etat.chargerTout();
+              etat.apresEcriture();
             } on ApiException catch (e) {
               if (RegExp('existe déjà', caseSensitive: false).hasMatch(e.message)) majEtat(() => erreur = '⚠ ${e.message}');
               toast(e.message, erreur: true);
@@ -110,7 +110,7 @@ class _PageCategoriesState extends State<PageCategories> {
     try {
       await etat.api.delete('/api/categories/${cat.id}');
       toast(tr('Catégorie supprimée.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       if (!RegExp('produit', caseSensitive: false).hasMatch(e.message)) {
         toast(e.message, erreur: true);
@@ -126,7 +126,7 @@ class _PageCategoriesState extends State<PageCategories> {
         toast(n > 0
             ? (enAnglais ? 'Category and $n product(s) deleted.' : 'Catégorie et $n produit(s) supprimés.')
             : tr('Catégorie supprimée.'));
-        await etat.chargerTout();
+        etat.apresEcriture();
       } on ApiException catch (e2) {
         toast(e2.message, erreur: true);
       }

@@ -1,4 +1,5 @@
 import 'format.dart';
+import 'search.dart';
 
 String _s(Object? v) => v == null ? '' : '$v';
 int _i(Object? v) => v is num ? v.toInt() : int.tryParse('$v') ?? 0;
@@ -20,11 +21,15 @@ class Produit {
         quantiteMax = _i(j['quantiteMax']),
         dateAjout = _s(j['dateAjout']),
         dateMaj = _s(j['dateMaj']),
-        version = _i(j['version']);
+        version = _i(j['version']),
+        cleRecherche = normaliserTexte('${_s(j['nom'])} ${_s(j['categorie'])} ${_s(j['fournisseur'])}');
 
   final int id, quantite, quantiteMin, quantiteMax, version;
   final String nom, categorie, fournisseur, dateAjout, dateMaj;
   final double prixAchat, prixVente;
+
+  /// Nom, catégorie et fournisseur sans accents ni majuscules.
+  final String cleRecherche;
 
   NiveauStock get niveau => niveauStock(quantite, quantiteMin, quantiteMax);
   double get valeurAchat => prixAchat * quantite;
@@ -59,11 +64,15 @@ class Fournisseur {
         adresse = _s(j['adresse']),
         ville = _s(j['ville']),
         catalogue = _liste(j['produits']).map(LigneCatalogue.fromJson).toList(),
-        produitsLies = _liste(j['produitsLies']);
+        produitsLies = _liste(j['produitsLies']),
+        cleRecherche = normaliserTexte('${_s(j['nom'])} ${_s(j['ville'])} ${_s(j['telephone'])}');
   final int id;
   final String nom, telephone, email, adresse, ville;
   final List<LigneCatalogue> catalogue;
   final List<Map<String, dynamic>> produitsLies;
+
+  /// Nom, ville et téléphone sans accents ni majuscules.
+  final String cleRecherche;
 
   double get valeurCatalogue => catalogue.fold(0, (s, l) => s + l.prixUnitaire * l.quantite);
 }
@@ -96,14 +105,21 @@ class Client {
         telephone = _s(j['telephone']),
         email = _s(j['email']),
         web = _s(j['web']),
-        lignes = _liste(j['produits']).map(LigneClient.fromJson).toList();
+        lignes = _liste(j['produits']).map(LigneClient.fromJson).toList(),
+        cleRecherche = normaliserTexte(_s(j['nom']));
   final int id;
   final String nom, type, siege, boitePostale, rccm, niu, contribuable, telephone, email, web;
   final List<LigneClient> lignes;
 
-  double get totalDu => lignes.fold(0, (s, l) => s + l.montant);
-  double get totalPaye => lignes.fold(0, (s, l) => s + l.montantPaye);
+  /// Nom sans accents ni majuscules.
+  final String cleRecherche;
+
+  double get totalDu => _totaux.$1;
+  double get totalPaye => _totaux.$2;
   double get reste => totalDu - totalPaye;
+
+  // Calculés une seule fois : la liste des clients les affiche pour chaque fiche à chaque reconstruction.
+  late final (double, double) _totaux = lignes.fold((0.0, 0.0), (t, l) => (t.$1 + l.montant, t.$2 + l.montantPaye));
 
   Map<String, dynamic> versJson() => {
         'nom': nom, 'type': type, 'siege': siege, 'boitePostale': boitePostale, 'rccm': rccm,

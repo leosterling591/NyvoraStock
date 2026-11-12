@@ -194,7 +194,7 @@ class _EcranEntrepriseState extends State<_EcranEntreprise> {
     try {
       await etat.api.put('/api/config/entreprise', complet, const Duration(seconds: 40));
       toast(tr('Paramètres enregistrés.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
       if (mounted) Navigator.pop(context);
     } on ApiException catch (e) {
       toast(e.message, erreur: true);

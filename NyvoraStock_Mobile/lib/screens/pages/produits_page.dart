@@ -26,9 +26,9 @@ class _PageProduitsState extends State<PageProduits> {
     final etat = AppScope.of(context);
     final f = etat.filtreProduits;
     final mots = motsDeRecherche(f.q);
-    final liste = etat.produits
-        .where((p) => (mots.isEmpty || correspondTousLesMots([p.nom, p.categorie, p.fournisseur], mots)) && (f.categorie.isEmpty || p.categorie == f.categorie))
-        .toList();
+    final liste = mots.isEmpty && f.categorie.isEmpty
+        ? etat.produits
+        : etat.produits.where((p) => mots.every(p.cleRecherche.contains) && (f.categorie.isEmpty || p.categorie == f.categorie)).toList();
     final filtreActif = f.q.isNotEmpty || f.categorie.isNotEmpty;
     final compteur = enAnglais
         ? (filtreActif ? '${liste.length} product(s) found out of ${etat.produits.length} listed' : '${etat.produits.length} product(s) listed')
@@ -129,7 +129,7 @@ class _PageProduitsState extends State<PageProduits> {
             }
             setState(_selection.clear);
             if (ok > 0) toast(trf('{n} produit(s) supprimé(s).', {'n': ok}));
-            await etat.chargerTout();
+            etat.apresEcriture();
           },
         ),
       ]),
@@ -304,7 +304,7 @@ Future<void> ouvrirFormulaireProduit(BuildContext context, Produit? p) {
           }
           if (c.mounted) Navigator.pop(c);
           toast(tr(p == null ? 'Produit ajouté.' : 'Produit mis à jour.'));
-          await etat.chargerTout();
+          etat.apresEcriture();
         } on ApiException catch (e) {
           if (!forcer && _avertissementForcable.hasMatch(e.message)) {
             if (c.mounted &&
@@ -374,7 +374,7 @@ Future<void> supprimerProduit(BuildContext context, Produit p) async {
   try {
     await etat.api.delete('/api/produits/${p.id}');
     toast(tr('Produit supprimé.'));
-    await etat.chargerTout();
+    etat.apresEcriture();
   } on ApiException catch (e) {
     toast(e.message, erreur: true);
   }

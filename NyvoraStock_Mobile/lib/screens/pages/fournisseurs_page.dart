@@ -26,7 +26,7 @@ class _PageFournisseursState extends State<PageFournisseurs> {
   Widget build(BuildContext context) {
     final etat = AppScope.of(context);
     final ny = context.ny;
-    final liste = filtrer(etat.fournisseurs, _q, (f) => [f.nom, f.ville, f.telephone]);
+    final liste = filtrerParCle(etat.fournisseurs, _q, (f) => f.cleRecherche);
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
@@ -39,13 +39,14 @@ class _PageFournisseursState extends State<PageFournisseurs> {
       ),
       body: RefreshIndicator(
         onRefresh: etat.actualiser,
-        child: ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 96), children: [
+        child: ListeParesseuse(padding: const EdgeInsets.fromLTRB(16, 18, 16, 96), entete: [
           PageEntete(titre: tr('Gestion des fournisseurs'), sousTitre: '${etat.fournisseurs.length} ${tr('fournisseur(s)')}'),
           ChampRecherche(indice: tr('Rechercher un fournisseur (nom, ville, tél.)...'), onChanged: (v) => setState(() => _q = v)),
           const SizedBox(height: 12),
           if (liste.isEmpty) Vide(texte: tr('Aucun fournisseur ne correspond à la recherche.')),
-          for (final f in liste)
-            Padding(
+        ], nombre: liste.length, ligne: (_, i) {
+          final f = liste[i];
+          return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Material(
                 color: ny.card,
@@ -95,8 +96,8 @@ class _PageFournisseursState extends State<PageFournisseurs> {
                   ),
                 ),
               ),
-            ),
-        ]),
+            );
+        }),
       ),
     );
   }
@@ -107,7 +108,7 @@ class _PageFournisseursState extends State<PageFournisseurs> {
     try {
       await etat.api.delete('/api/fournisseurs/${f.id}');
       toast(tr('Fournisseur supprimé.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }
@@ -157,7 +158,7 @@ Future<void> ouvrirFormulaireFournisseur(BuildContext context, Fournisseur? f) {
             }
             if (c.mounted) Navigator.pop(c);
             toast(tr(f == null ? 'Fournisseur ajouté.' : 'Fournisseur mis à jour.'));
-            await etat.chargerTout();
+            etat.apresEcriture();
           } on ApiException catch (e) {
             if (RegExp('existe déjà', caseSensitive: false).hasMatch(e.message)) majEtat(() => erreur = '⚠ ${e.message}');
             toast(e.message, erreur: true);
@@ -319,7 +320,7 @@ class _EcranCatalogueState extends State<_EcranCatalogue> {
               }
               if (c.mounted) Navigator.pop(c);
               toast(tr(index == null ? 'Produit ajouté au catalogue.' : 'Ligne modifiée.'));
-              await etat.chargerTout();
+              etat.apresEcriture();
             } on ApiException catch (e) {
               toast(e.message, erreur: true);
             }
@@ -337,7 +338,7 @@ class _EcranCatalogueState extends State<_EcranCatalogue> {
     try {
       await etat.api.delete('/api/fournisseurs/${f.id}/produits/$index');
       toast(tr('Produit retiré du catalogue.'));
-      await etat.chargerTout();
+      etat.apresEcriture();
     } on ApiException catch (e) {
       toast(e.message, erreur: true);
     }

@@ -1,9 +1,14 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nyvorastock/core/csv.dart';
 import 'package:nyvorastock/core/format.dart';
+import 'package:nyvorastock/core/models.dart';
 import 'package:nyvorastock/core/search.dart';
 import 'package:nyvorastock/core/storage.dart';
 import 'package:nyvorastock/screens/licence_screen.dart';
+import 'package:nyvorastock/state/donnees.dart';
 import 'package:nyvorastock/widgets/charts.dart';
 
 void main() {
@@ -52,5 +57,57 @@ void main() {
       ['x"y', 3],
       [null, 'é'],
     ]), '\uFEFFA,B\r\n"x""y","3"\r\n"","é"');
+  });
+
+  test('normalisation rapide identique à la version lettre par lettre', () {
+    expect(normaliserTexte('Riz BASMATI 5kg'), 'riz basmati 5kg');
+    expect(normaliserTexte('Épicerie Fine — Crème brûlée'), 'epicerie fine — creme brulee');
+    expect(normaliserTexte('Œufs & Cœur'), 'oeufs & coeur');
+    expect(normaliserTexte('Ça 🍚 marche'), 'ca 🍚 marche');
+    expect(normaliserTexte(null), '');
+  });
+
+  test('recherche sur clé précalculée', () {
+    final produits = [
+      Produit.fromJson({'id': 1, 'nom': 'Riz basmati', 'categorie': 'Épicerie', 'fournisseur': 'Sodéco'}),
+      Produit.fromJson({'id': 2, 'nom': 'Huile', 'categorie': 'Épicerie', 'fournisseur': 'Azur'}),
+    ];
+    expect(filtrerParCle(produits, 'EPICERIE sodeco', (p) => p.cleRecherche).map((p) => p.id), [1]);
+    expect(filtrerParCle(produits, '  ', (p) => p.cleRecherche).length, 2);
+  });
+
+  test('décodage des réponses du serveur, en isolat au-delà de 48 Ko', () async {
+    final produits = jsonEncode([
+      for (var i = 0; i < 600; i++) {'id': i, 'nom': 'Produit $i', 'categorie': 'Cat', 'quantite': i, 'prixAchat': 100, 'prixVente': 150},
+    ]);
+    expect(produits.length, greaterThan(48 * 1024));
+    final d = await decoderSources({
+      Source.produits: produits,
+      Source.dashboard: '{"totalMouvements": 12, "valeurVentesTotal": 3500}',
+      Source.clients: 'pas du json',
+    });
+    expect(d.produits!.length, 600);
+    expect(d.produits![599].valeurAchat, 59900);
+    expect(d.stats!.totalMouvements, 12);
+    expect(d.clients, isNull);
+    expect(d.categories, isNull);
+  });
+
+  test('copie locale : relue pour le même compte uniquement, effacée à la demande', () async {
+    final dossier = await Directory.systemTemp.createTemp('nyvora_cache_');
+    try {
+      final cache = CacheDonnees(Directory('${dossier.path}/cache'));
+      await cache.ecrire('192.168.1.10:8000|admin', {Source.categories: '[{"id": 1, "nom": "Boissons"}]'});
+      final relue = await cache.lire('192.168.1.10:8000|admin');
+      expect(relue!.$1.categories!.single.nom, 'Boissons');
+      expect(relue.$2[Source.categories], '[{"id": 1, "nom": "Boissons"}]');
+      expect(await cache.lire('192.168.1.10:8000|caisse'), isNull);
+      await cache.ecrire('192.168.1.10:8000|caisse', {Source.alertes: '[]'});
+      expect((await cache.lire('192.168.1.10:8000|caisse'))!.$2.keys, [Source.alertes]);
+      await cache.vider();
+      expect(await cache.lire('192.168.1.10:8000|caisse'), isNull);
+    } finally {
+      await dossier.delete(recursive: true);
+    }
   });
 }

@@ -13,12 +13,27 @@ const _accents = {
   'œ': 'oe', 'æ': 'ae',
 };
 
+// Toutes ces lettres tiennent sur une seule unité de code UTF-16.
+final _accentsParCode = {for (final e in _accents.entries) e.key.codeUnitAt(0): e.value};
+
+/// Minuscules sans accents. Appelée pour chaque fiche à chaque frappe : aucun objet créé pour un texte ASCII.
 String normaliserTexte(String? s) {
-  final bas = (s ?? '').toLowerCase();
-  final b = StringBuffer();
-  for (final r in bas.runes) {
-    final c = String.fromCharCode(r);
-    b.write(_accents[c] ?? c);
+  if (s == null || s.isEmpty) return '';
+  final bas = s.toLowerCase();
+  var i = 0;
+  while (i < bas.length && bas.codeUnitAt(i) < 128) {
+    i++;
+  }
+  if (i == bas.length) return bas;
+  final b = StringBuffer(bas.substring(0, i));
+  for (; i < bas.length; i++) {
+    final c = bas.codeUnitAt(i);
+    final remplacement = c < 128 ? null : _accentsParCode[c];
+    if (remplacement != null) {
+      b.write(remplacement);
+    } else {
+      b.writeCharCode(c);
+    }
   }
   return b.toString();
 }
@@ -38,4 +53,14 @@ List<T> filtrer<T>(List<T> elements, String q, Iterable<String?> Function(T) cha
   final mots = motsDeRecherche(q);
   if (mots.isEmpty) return elements;
   return elements.where((e) => correspondTousLesMots(champs(e), mots)).toList();
+}
+
+/// Comme [filtrer], avec une clé déjà normalisée (calculée une fois au chargement des données).
+List<T> filtrerParCle<T>(List<T> elements, String q, String Function(T) cle) {
+  final mots = motsDeRecherche(q);
+  if (mots.isEmpty) return elements;
+  return elements.where((e) {
+    final k = cle(e);
+    return mots.every(k.contains);
+  }).toList();
 }

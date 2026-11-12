@@ -11,7 +11,8 @@ import 'screens/shell.dart';
 import 'state/app_state.dart';
 import 'widgets/dialogs.dart';
 
-const _dureeDemarrage = Duration(milliseconds: 2800);
+// Durée minimale de l'écran de démarrage : le temps de son animation, jamais celui du réseau.
+const _dureeDemarrage = Duration(milliseconds: 1200);
 
 final _themeClair = construireTheme(sombre: false);
 final _themeSombre = construireTheme(sombre: true);
@@ -81,6 +82,6 @@ class _Racine extends StatelessWidget {
             Phase.connexion => const EcranConnexion(key: ValueKey('connexion')),
             _ => const Coquille(key: ValueKey('application')),
           };
-    return AnimatedSwitcher(duration: const Duration(milliseconds: 450), child: ecran);
+    return AnimatedSwitcher(duration: const Duration(milliseconds: 350), child: ecran);
   }
 }
