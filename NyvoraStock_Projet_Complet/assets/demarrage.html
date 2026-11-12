@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>NyvoraStock</title>
+<!-- Affiche par les lanceurs pendant le demarrage (decor fixe : les animations ralentissaient le chargement du serveur) ; frontend.html prend ensuite le relais avec le meme visuel. -->
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B1B31,#10263F);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+  .grille{position:absolute;inset:-1px;opacity:.22;
+    background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);
+    background-size:42px 42px;mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 75%);}
+  .orbe{position:absolute;border-radius:50%;filter:blur(60px);}
+  .o1{width:420px;height:420px;left:-120px;top:-100px;background:radial-gradient(circle at 30% 30%,#2777C4,transparent 70%);opacity:.55;}
+  .o2{width:360px;height:360px;right:-100px;top:10%;background:radial-gradient(circle at 40% 40%,#3F94D9,transparent 70%);opacity:.4;}
+  .o3{width:480px;height:480px;left:10%;bottom:-220px;background:radial-gradient(circle at 50% 50%,#16324F,transparent 70%);opacity:.6;}
+  .o4{width:260px;height:260px;right:8%;bottom:-80px;background:radial-gradient(circle at 50% 50%,#1D5FA3,transparent 70%);opacity:.45;}
+  .contenu{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;animation:entree .7s cubic-bezier(.2,.8,.2,1);}
+  @keyframes entree{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .logo{width:110px;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));}
+  .logo svg{width:100%;height:100%;}
+  .nom{font-size:42px;font-weight:800;color:#fff;letter-spacing:.2px;margin-bottom:4px;}
+  .nom b{color:#3F94D9;}
+  .smart{font-size:13px;font-weight:700;letter-spacing:.3em;color:#3CD8C6;margin-bottom:18px;}
+  .accroche{min-height:26px;color:#BBD7F2;font-size:17px;font-weight:500;margin-bottom:40px;}
+  .piste{position:relative;width:320px;height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:22px;}
+  .piste i{position:absolute;top:0;bottom:0;left:0;width:35%;border-radius:6px;background:linear-gradient(90deg,#3F94D9,#2777C4);animation:glisse 1.5s ease-in-out infinite;will-change:transform;}
+  @keyframes glisse{from{transform:translateX(-100%);}to{transform:translateX(286%);}}
+  .version{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.35);font-size:11.5px;letter-spacing:.4px;z-index:2;}
+</style>
+</head>
+<body>
+  <div class="grille"></div>
+  <div class="orbe o1"></div>
+  <div class="orbe o2"></div>
+  <div class="orbe o3"></div>
+  <div class="orbe o4"></div>
+  <div class="contenu">
+    <div class="logo"><svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg></div>
+    <div class="nom">Nyvora<b>Stock</b></div>
+    <div class="smart">SMART INVENTORY</div>
+    <div class="accroche">NyvoraStock, pour gérer votre stock au quotidien</div>
+    <div class="piste"><i></i></div>
+  </div>
+  <div class="version">NyvoraStock — v1.0</div>
+</body>
+</html>

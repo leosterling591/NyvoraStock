@@ -1,0 +1,32 @@
+# Google Drive
+.tmp.driveupload/
+.tmp.drivedownload/
+desktop.ini
+
+# Secrets: never on GitHub
+secrets.env
+.email_key
+licences_generees.csv
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Backups: every archive also contains the .email_key that decrypts the stored passwords
+test data/backups*/
+
+# Archives and builds (GitHub refuses files over 100 MB)
+*.rar
+*.7z
+*.exe
+*.apk
+*.aab
+NyvoraStock_Mobile/APK/
+NyvoraStock_Projet_Complet/dist_client/
+NyvoraStock_Projet_Complet/dist_serveur/
+
+# Dependencies and caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc

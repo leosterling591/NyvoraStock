@@ -1,0 +1,812 @@
+{
+ "lang": "fr",
+ "fps": 30,
+ "bpm": 120,
+ "beatFrames": 15,
+ "transitionFrames": 20,
+ "durationInFrames": 1815,
+ "scenes": [
+  {
+   "id": "probleme",
+   "from": 0,
+   "duration": 255,
+   "voice": {
+    "src": "voice/fr/01-probleme.wav",
+    "from": 24,
+    "duration": 213
+   },
+   "cues": {
+    "c1": {
+     "frame": 23,
+     "sfx": "hit"
+    },
+    "c2": {
+     "frame": 61,
+     "sfx": "hit"
+    },
+    "c3": {
+     "frame": 101,
+     "sfx": "hit"
+    },
+    "c4": {
+     "frame": 172,
+     "sfx": "rise"
+    }
+   },
+   "words": [
+    {
+     "w": "Ruptures",
+     "f": 23
+    },
+    {
+     "w": "de",
+     "f": 34
+    },
+    {
+     "w": "stock",
+     "f": 37
+    },
+    {
+     "w": "Erreurs",
+     "f": 61
+    },
+    {
+     "w": "de",
+     "f": 73
+    },
+    {
+     "w": "saisie",
+     "f": 75
+    },
+    {
+     "w": "Fichiers",
+     "f": 101
+    },
+    {
+     "w": "Excel",
+     "f": 118
+    },
+    {
+     "w": "interminables",
+     "f": 135
+    },
+    {
+     "w": "Et",
+     "f": 172
+    },
+    {
+     "w": "si",
+     "f": 176
+    },
+    {
+     "w": "gérer",
+     "f": 180
+    },
+    {
+     "w": "votre",
+     "f": 187
+    },
+    {
+     "w": "stock",
+     "f": 195
+    },
+    {
+     "w": "devenait",
+     "f": 205
+    },
+    {
+     "w": "enfin",
+     "f": 212
+    },
+    {
+     "w": "simple",
+     "f": 220
+    }
+   ]
+  },
+  {
+   "id": "logo",
+   "from": 255,
+   "duration": 180,
+   "voice": {
+    "src": "voice/fr/02-logo.wav",
+    "from": 36,
+    "duration": 116
+   },
+   "cues": {
+    "c0": {
+     "frame": 45,
+     "sfx": "none"
+    },
+    "c1": {
+     "frame": 99,
+     "sfx": "pop"
+    },
+    "c2": {
+     "frame": 124,
+     "sfx": "pop"
+    },
+    "c3": {
+     "frame": 134,
+     "sfx": "pop"
+    }
+   },
+   "words": [
+    {
+     "w": "Voici",
+     "f": 35
+    },
+    {
+     "w": "Nyvora",
+     "f": 45
+    },
+    {
+     "w": "Stock",
+     "f": 54
+    },
+    {
+     "w": "la",
+     "f": 79
+    },
+    {
+     "w": "gestion",
+     "f": 80
+    },
+    {
+     "w": "de",
+     "f": 90
+    },
+    {
+     "w": "stock",
+     "f": 93
+    },
+    {
+     "w": "intelligente",
+     "f": 99
+    },
+    {
+     "w": "simple",
+     "f": 124
+    },
+    {
+     "w": "et",
+     "f": 133
+    },
+    {
+     "w": "rapide",
+     "f": 134
+    }
+   ]
+  },
+  {
+   "id": "temps-reel",
+   "from": 435,
+   "duration": 195,
+   "voice": {
+    "src": "voice/fr/03-temps-reel.wav",
+    "from": 12,
+    "duration": 166
+   },
+   "cues": {
+    "c1": {
+     "frame": 36,
+     "sfx": "swish"
+    },
+    "c2": {
+     "frame": 62,
+     "sfx": "pop"
+    },
+    "c3": {
+     "frame": 80,
+     "sfx": "pop"
+    },
+    "c4": {
+     "frame": 101,
+     "sfx": "pop"
+    },
+    "c5": {
+     "frame": 117,
+     "sfx": "pop"
+    },
+    "c6": {
+     "frame": 160,
+     "sfx": "none"
+    }
+   },
+   "words": [
+    {
+     "w": "Suivez",
+     "f": 11
+    },
+    {
+     "w": "chaque",
+     "f": 20
+    },
+    {
+     "w": "produit",
+     "f": 25
+    },
+    {
+     "w": "en",
+     "f": 35
+    },
+    {
+     "w": "temps",
+     "f": 36
+    },
+    {
+     "w": "réel",
+     "f": 41
+    },
+    {
+     "w": "entrées",
+     "f": 62
+    },
+    {
+     "w": "sorties",
+     "f": 80
+    },
+    {
+     "w": "catégories",
+     "f": 101
+    },
+    {
+     "w": "et",
+     "f": 115
+    },
+    {
+     "w": "fournisseurs",
+     "f": 117
+    },
+    {
+     "w": "tout",
+     "f": 142
+    },
+    {
+     "w": "est",
+     "f": 145
+    },
+    {
+     "w": "réuni",
+     "f": 148
+    },
+    {
+     "w": "au",
+     "f": 159
+    },
+    {
+     "w": "même",
+     "f": 160
+    },
+    {
+     "w": "endroit",
+     "f": 165
+    }
+   ]
+  },
+  {
+   "id": "alertes",
+   "from": 630,
+   "duration": 180,
+   "voice": {
+    "src": "voice/fr/04-alertes.wav",
+    "from": 12,
+    "duration": 131
+   },
+   "cues": {
+    "c1": {
+     "frame": 14,
+     "sfx": "ding"
+    },
+    "c2": {
+     "frame": 44,
+     "sfx": "pop"
+    },
+    "c3": {
+     "frame": 72,
+     "sfx": "swish"
+    },
+    "c4": {
+     "frame": 111,
+     "sfx": "pop"
+    }
+   },
+   "words": [
+    {
+     "w": "Les",
+     "f": 11
+    },
+    {
+     "w": "alertes",
+     "f": 14
+    },
+    {
+     "w": "vous",
+     "f": 25
+    },
+    {
+     "w": "préviennent",
+     "f": 28
+    },
+    {
+     "w": "avant",
+     "f": 38
+    },
+    {
+     "w": "la",
+     "f": 42
+    },
+    {
+     "w": "rupture",
+     "f": 44
+    },
+    {
+     "w": "et",
+     "f": 69
+    },
+    {
+     "w": "les",
+     "f": 70
+    },
+    {
+     "w": "prévisions",
+     "f": 72
+    },
+    {
+     "w": "de",
+     "f": 85
+    },
+    {
+     "w": "réapprovisionnement",
+     "f": 88
+    },
+    {
+     "w": "anticipent",
+     "f": 111
+    },
+    {
+     "w": "vos",
+     "f": 124
+    },
+    {
+     "w": "commandes",
+     "f": 126
+    }
+   ]
+  },
+  {
+   "id": "assistant-ia",
+   "from": 810,
+   "duration": 195,
+   "voice": {
+    "src": "voice/fr/05-assistant-ia.wav",
+    "from": 12,
+    "duration": 135
+   },
+   "cues": {
+    "c1": {
+     "frame": 11,
+     "sfx": "none"
+    },
+    "c2": {
+     "frame": 32,
+     "sfx": "shimmer"
+    },
+    "c3": {
+     "frame": 68,
+     "sfx": "none"
+    },
+    "c4": {
+     "frame": 112,
+     "sfx": "pop"
+    }
+   },
+   "words": [
+    {
+     "w": "Posez",
+     "f": 11
+    },
+    {
+     "w": "vos",
+     "f": 17
+    },
+    {
+     "w": "questions",
+     "f": 19
+    },
+    {
+     "w": "à",
+     "f": 31
+    },
+    {
+     "w": "l'assistant",
+     "f": 32
+    },
+    {
+     "w": "IA",
+     "f": 45
+    },
+    {
+     "w": "il",
+     "f": 64
+    },
+    {
+     "w": "analyse",
+     "f": 68
+    },
+    {
+     "w": "vos",
+     "f": 77
+    },
+    {
+     "w": "ventes",
+     "f": 80
+    },
+    {
+     "w": "et",
+     "f": 87
+    },
+    {
+     "w": "vos",
+     "f": 88
+    },
+    {
+     "w": "stocks",
+     "f": 91
+    },
+    {
+     "w": "et",
+     "f": 109
+    },
+    {
+     "w": "vous",
+     "f": 109
+    },
+    {
+     "w": "conseille",
+     "f": 112
+    },
+    {
+     "w": "en",
+     "f": 123
+    },
+    {
+     "w": "quelques",
+     "f": 124
+    },
+    {
+     "w": "secondes",
+     "f": 132
+    }
+   ]
+  },
+  {
+   "id": "documents",
+   "from": 1005,
+   "duration": 210,
+   "voice": {
+    "src": "voice/fr/06-documents.wav",
+    "from": 12,
+    "duration": 172
+   },
+   "cues": {
+    "c1": {
+     "frame": 9,
+     "sfx": "swish"
+    },
+    "c2": {
+     "frame": 50,
+     "sfx": "swish"
+    },
+    "c3": {
+     "frame": 86,
+     "sfx": "swish"
+    },
+    "c4": {
+     "frame": 119,
+     "sfx": "swish"
+    },
+    "c5": {
+     "frame": 167,
+     "sfx": "click"
+    }
+   },
+   "words": [
+    {
+     "w": "Factures",
+     "f": 9
+    },
+    {
+     "w": "proforma",
+     "f": 23
+    },
+    {
+     "w": "bordereaux",
+     "f": 50
+    },
+    {
+     "w": "de",
+     "f": 60
+    },
+    {
+     "w": "livraison",
+     "f": 62
+    },
+    {
+     "w": "certificats",
+     "f": 86
+    },
+    {
+     "w": "de",
+     "f": 100
+    },
+    {
+     "w": "garantie",
+     "f": 102
+    },
+    {
+     "w": "et",
+     "f": 116
+    },
+    {
+     "w": "rapports",
+     "f": 119
+    },
+    {
+     "w": "Excel",
+     "f": 128
+    },
+    {
+     "w": "tout",
+     "f": 150
+    },
+    {
+     "w": "est",
+     "f": 154
+    },
+    {
+     "w": "prêt",
+     "f": 157
+    },
+    {
+     "w": "en",
+     "f": 162
+    },
+    {
+     "w": "un",
+     "f": 164
+    },
+    {
+     "w": "clic",
+     "f": 167
+    }
+   ]
+  },
+  {
+   "id": "reseau",
+   "from": 1215,
+   "duration": 180,
+   "voice": {
+    "src": "voice/fr/07-reseau.wav",
+    "from": 12,
+    "duration": 141
+   },
+   "cues": {
+    "c1": {
+     "frame": 21,
+     "sfx": "pop"
+    },
+    "c2": {
+     "frame": 79,
+     "sfx": "down"
+    },
+    "c3": {
+     "frame": 110,
+     "sfx": "up"
+    }
+   },
+   "words": [
+    {
+     "w": "Toute",
+     "f": 10
+    },
+    {
+     "w": "votre",
+     "f": 15
+    },
+    {
+     "w": "équipe",
+     "f": 21
+    },
+    {
+     "w": "travaille",
+     "f": 27
+    },
+    {
+     "w": "ensemble",
+     "f": 37
+    },
+    {
+     "w": "sur",
+     "f": 48
+    },
+    {
+     "w": "le",
+     "f": 52
+    },
+    {
+     "w": "réseau",
+     "f": 54
+    },
+    {
+     "w": "même",
+     "f": 74
+    },
+    {
+     "w": "hors",
+     "f": 79
+    },
+    {
+     "w": "ligne",
+     "f": 82
+    },
+    {
+     "w": "grâce",
+     "f": 100
+    },
+    {
+     "w": "à",
+     "f": 106
+    },
+    {
+     "w": "la",
+     "f": 107
+    },
+    {
+     "w": "synchronisation",
+     "f": 110
+    },
+    {
+     "w": "automatique",
+     "f": 130
+    }
+   ]
+  },
+  {
+   "id": "securite",
+   "from": 1395,
+   "duration": 180,
+   "voice": {
+    "src": "voice/fr/08-securite.wav",
+    "from": 12,
+    "duration": 144
+   },
+   "cues": {
+    "c1": {
+     "frame": 11,
+     "sfx": "pop"
+    },
+    "c2": {
+     "frame": 46,
+     "sfx": "pop"
+    },
+    "c3": {
+     "frame": 73,
+     "sfx": "pop"
+    },
+    "c4": {
+     "frame": 119,
+     "sfx": "lock"
+    }
+   },
+   "words": [
+    {
+     "w": "Comptes",
+     "f": 11
+    },
+    {
+     "w": "protégés",
+     "f": 18
+    },
+    {
+     "w": "journal",
+     "f": 46
+    },
+    {
+     "w": "d'activités",
+     "f": 54
+    },
+    {
+     "w": "et",
+     "f": 70
+    },
+    {
+     "w": "sauvegardes",
+     "f": 73
+    },
+    {
+     "w": "automatiques",
+     "f": 85
+    },
+    {
+     "w": "vos",
+     "f": 117
+    },
+    {
+     "w": "données",
+     "f": 119
+    },
+    {
+     "w": "restent",
+     "f": 127
+    },
+    {
+     "w": "en",
+     "f": 134
+    },
+    {
+     "w": "sécurité",
+     "f": 135
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "from": 1575,
+   "duration": 240,
+   "voice": {
+    "src": "voice/fr/09-final.wav",
+    "from": 27,
+    "duration": 118
+   },
+   "cues": {
+    "c0": {
+     "frame": 26,
+     "sfx": "none"
+    },
+    "c1": {
+     "frame": 65,
+     "sfx": "none"
+    },
+    "c2": {
+     "frame": 125,
+     "sfx": "none"
+    }
+   },
+   "words": [
+    {
+     "w": "Nyvora",
+     "f": 26
+    },
+    {
+     "w": "Stock",
+     "f": 42
+    },
+    {
+     "w": "Votre",
+     "f": 65
+    },
+    {
+     "w": "stock",
+     "f": 76
+    },
+    {
+     "w": "sous",
+     "f": 97
+    },
+    {
+     "w": "contrôle",
+     "f": 101
+    },
+    {
+     "w": "au",
+     "f": 124
+    },
+    {
+     "w": "quotidien",
+     "f": 125
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# Dependances de DEVELOPPEMENT uniquement (tests, outillage).
+# Ne pas installer sur un poste client : `pip install -r requirements.txt` suffit.
+#
+# Usage : pip install -r requirements.txt -r requirements-dev.txt
+
+-r requirements.txt
+
+pytest==9.1.1
+httpx==0.28.1

@@ -1,0 +1,534 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "quantizeBeats": 1,
+ "transitionFrames": 20,
+ "voices": {
+  "fr": {
+   "name": "fr-FR-VivienneMultilingualNeural",
+   "rate": "+10%",
+   "pitch": "+0Hz"
+  },
+  "en": {
+   "name": "en-US-AvaMultilingualNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  }
+ },
+ "scenes": [
+  {
+   "id": "probleme",
+   "lead": 0.8,
+   "tail": 0.45,
+   "min": 6.5,
+   "fr": {
+    "text": "Ruptures de stock. Erreurs de saisie. Fichiers Excel interminables. Et si gérer votre stock devenait enfin simple ?",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "ruptures",
+      "sfx": "hit"
+     },
+     {
+      "id": "c2",
+      "word": "erreurs",
+      "sfx": "hit"
+     },
+     {
+      "id": "c3",
+      "word": "fichiers",
+      "sfx": "hit"
+     },
+     {
+      "id": "c4",
+      "word": "et",
+      "sfx": "rise"
+     }
+    ]
+   },
+   "en": {
+    "text": "Stockouts. Input errors. Endless spreadsheets. What if managing your inventory was finally simple?",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "stockouts",
+      "sfx": "hit"
+     },
+     {
+      "id": "c2",
+      "word": "input",
+      "sfx": "hit"
+     },
+     {
+      "id": "c3",
+      "word": "endless",
+      "sfx": "hit"
+     },
+     {
+      "id": "c4",
+      "word": "what",
+      "sfx": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logo",
+   "lead": 1.2,
+   "tail": 0.45,
+   "min": 5.5,
+   "fr": {
+    "text": "Voici Nyvora Stock : la gestion de stock intelligente, simple et rapide.",
+    "cues": [
+     {
+      "id": "c0",
+      "word": "nyvora",
+      "sfx": "none"
+     },
+     {
+      "id": "c1",
+      "word": "intelligente",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "simple",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "rapide",
+      "sfx": "pop"
+     }
+    ]
+   },
+   "en": {
+    "text": "Meet Nyvora Stock: smart inventory management, simple and fast.",
+    "cues": [
+     {
+      "id": "c0",
+      "word": "nyvora",
+      "sfx": "none"
+     },
+     {
+      "id": "c1",
+      "word": "smart",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "simple",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "fast",
+      "sfx": "pop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "temps-reel",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 6.0,
+   "fr": {
+    "text": "Suivez chaque produit en temps réel : entrées, sorties, catégories et fournisseurs, tout est réuni au même endroit.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "temps",
+      "sfx": "swish"
+     },
+     {
+      "id": "c2",
+      "word": "entrées",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "sorties",
+      "sfx": "pop"
+     },
+     {
+      "id": "c4",
+      "word": "catégories",
+      "sfx": "pop"
+     },
+     {
+      "id": "c5",
+      "word": "fournisseurs",
+      "sfx": "pop"
+     },
+     {
+      "id": "c6",
+      "word": "même",
+      "sfx": "none"
+     }
+    ]
+   },
+   "en": {
+    "text": "Track every product in real time: stock in, stock out, categories and suppliers, all in one place.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "real",
+      "sfx": "swish"
+     },
+     {
+      "id": "c2",
+      "word": "stock",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "stock",
+      "sfx": "pop"
+     },
+     {
+      "id": "c4",
+      "word": "categories",
+      "sfx": "pop"
+     },
+     {
+      "id": "c5",
+      "word": "suppliers",
+      "sfx": "pop"
+     },
+     {
+      "id": "c6",
+      "word": "one",
+      "sfx": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "alertes",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 6.0,
+   "fr": {
+    "text": "Les alertes vous préviennent avant la rupture, et les prévisions de réapprovisionnement anticipent vos commandes.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "alertes",
+      "sfx": "ding"
+     },
+     {
+      "id": "c2",
+      "word": "rupture",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "prévisions",
+      "sfx": "swish"
+     },
+     {
+      "id": "c4",
+      "word": "anticipent",
+      "sfx": "pop"
+     }
+    ]
+   },
+   "en": {
+    "text": "Smart alerts warn you before you run out, and restocking forecasts anticipate your next orders.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "alerts",
+      "sfx": "ding"
+     },
+     {
+      "id": "c2",
+      "word": "run",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "forecasts",
+      "sfx": "swish"
+     },
+     {
+      "id": "c4",
+      "word": "anticipate",
+      "sfx": "pop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "assistant-ia",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 6.5,
+   "fr": {
+    "text": "Posez vos questions à l'assistant IA : il analyse vos ventes et vos stocks, et vous conseille en quelques secondes.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "posez",
+      "sfx": "none"
+     },
+     {
+      "id": "c2",
+      "word": "assistant",
+      "sfx": "shimmer"
+     },
+     {
+      "id": "c3",
+      "word": "analyse",
+      "sfx": "none"
+     },
+     {
+      "id": "c4",
+      "word": "conseille",
+      "sfx": "pop"
+     }
+    ]
+   },
+   "en": {
+    "text": "Ask the AI assistant anything: it analyzes your sales and stock, and advises you in seconds.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "ask",
+      "sfx": "none"
+     },
+     {
+      "id": "c2",
+      "word": "assistant",
+      "sfx": "shimmer"
+     },
+     {
+      "id": "c3",
+      "word": "analyzes",
+      "sfx": "none"
+     },
+     {
+      "id": "c4",
+      "word": "advises",
+      "sfx": "pop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "documents",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 6.0,
+   "fr": {
+    "text": "Factures proforma, bordereaux de livraison, certificats de garantie et rapports Excel : tout est prêt en un clic.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "factures",
+      "sfx": "swish"
+     },
+     {
+      "id": "c2",
+      "word": "bordereaux",
+      "sfx": "swish"
+     },
+     {
+      "id": "c3",
+      "word": "certificats",
+      "sfx": "swish"
+     },
+     {
+      "id": "c4",
+      "word": "rapports",
+      "sfx": "swish"
+     },
+     {
+      "id": "c5",
+      "word": "clic",
+      "sfx": "click"
+     }
+    ]
+   },
+   "en": {
+    "text": "Proforma invoices, delivery notes, warranty certificates and Excel reports: all ready in one click.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "proforma",
+      "sfx": "swish"
+     },
+     {
+      "id": "c2",
+      "word": "delivery",
+      "sfx": "swish"
+     },
+     {
+      "id": "c3",
+      "word": "warranty",
+      "sfx": "swish"
+     },
+     {
+      "id": "c4",
+      "word": "excel",
+      "sfx": "swish"
+     },
+     {
+      "id": "c5",
+      "word": "click",
+      "sfx": "click"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reseau",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 6.0,
+   "fr": {
+    "text": "Toute votre équipe travaille ensemble sur le réseau, même hors ligne, grâce à la synchronisation automatique.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "équipe",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "hors",
+      "sfx": "down"
+     },
+     {
+      "id": "c3",
+      "word": "synchronisation",
+      "sfx": "up"
+     }
+    ]
+   },
+   "en": {
+    "text": "Your whole team works together over the network, even offline, with automatic sync.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "team",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "offline",
+      "sfx": "down"
+     },
+     {
+      "id": "c3",
+      "word": "automatic",
+      "sfx": "up"
+     }
+    ]
+   }
+  },
+  {
+   "id": "securite",
+   "lead": 0.4,
+   "tail": 0.45,
+   "min": 5.5,
+   "fr": {
+    "text": "Comptes protégés, journal d'activités et sauvegardes automatiques : vos données restent en sécurité.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "comptes",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "journal",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "sauvegardes",
+      "sfx": "pop"
+     },
+     {
+      "id": "c4",
+      "word": "données",
+      "sfx": "lock"
+     }
+    ]
+   },
+   "en": {
+    "text": "Protected accounts, an activity log and automatic backups: your data stays safe.",
+    "cues": [
+     {
+      "id": "c1",
+      "word": "protected",
+      "sfx": "pop"
+     },
+     {
+      "id": "c2",
+      "word": "activity",
+      "sfx": "pop"
+     },
+     {
+      "id": "c3",
+      "word": "backups",
+      "sfx": "pop"
+     },
+     {
+      "id": "c4",
+      "word": "data",
+      "sfx": "lock"
+     }
+    ]
+   }
+  },
+  {
+   "id": "final",
+   "lead": 0.9,
+   "tail": 2.8,
+   "min": 7.0,
+   "fr": {
+    "text": "Nyvora Stock. Votre stock, sous contrôle, au quotidien.",
+    "cues": [
+     {
+      "id": "c0",
+      "word": "nyvora",
+      "sfx": "none"
+     },
+     {
+      "id": "c1",
+      "word": "votre",
+      "sfx": "none"
+     },
+     {
+      "id": "c2",
+      "word": "quotidien",
+      "sfx": "none"
+     }
+    ]
+   },
+   "en": {
+    "text": "Nyvora Stock. Your inventory, under control, every day.",
+    "cues": [
+     {
+      "id": "c0",
+      "word": "nyvora",
+      "sfx": "none"
+     },
+     {
+      "id": "c1",
+      "word": "your",
+      "sfx": "none"
+     },
+     {
+      "id": "c2",
+      "word": "every",
+      "sfx": "none"
+     }
+    ]
+   }
+  }
+ ]
+}

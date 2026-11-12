@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NyvoraStock — Logiciel de gestion de stock pour Windows</title>
+<meta name="description" content="NyvoraStock réunit entrées, sorties, alertes, factures PDF et prévisions IA dans une seule application Windows, en réseau local et même hors-ligne. Téléchargez-le gratuitement.">
+<meta name="theme-color" content="#0B1B31">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NyvoraStock — Votre stock, maîtrisé au détail près">
+<meta property="og:description" content="Le logiciel de gestion de stock pour Windows : multi-postes, hors-ligne, alertes, factures PDF et prévisions IA.">
+<meta property="og:image" content="assets/img/og-nyvorastock.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v9H2zM14 9h4l4 3.5V15h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-6M2 20h20"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16M3 12a9 9 0 0 1 15.4-6.4L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a11 11 0 0 1 14 0M1.5 9a16 16 0 0 1 21 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 16.5V21"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1"/><path d="M4.5 8.5V20h15V8.5M10 12.5h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.6 10.4 4.6v7H3zM11.4 4.4 21 3v8.6h-9.6zM3 12.5h7.4v7L3 18.4zM11.4 12.5H21V21l-9.6-1.4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 120 100"><path d="M60 6 112 50H90L60 24 30 50H8Z" fill="#5B93DB" stroke="none"/><path d="M60 32 112 76H90L60 50 30 76H8Z" stroke="none" style="fill:var(--mark-mid,#173A63)"/><path d="M60 58 92 86H78L60 70 42 86H28Z" fill="#17B6A7" stroke="none"/></symbol>
+</svg>
+
+<a class="skip" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__mark" viewBox="0 0 120 100"><path class="pl-a" d="M60 6 112 50H90L60 24 30 50H8Z"/><path class="pl-b" d="M60 32 112 76H90L60 50 30 76H8Z"/><path class="pl-c" d="M60 58 92 86H78L60 70 42 86H28Z"/></svg>
+    <div class="preloader__name">Nyvora<span>Stock</span></div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <div class="preloader__count"><span id="preloaderCount">0</span>%</div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Navigation principale" data-i18n-attr="aria-label:a11y.nav">
+    <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
+    <a href="#apercu" data-i18n="nav.preview">Aperçu</a>
+    <a href="#reseau" data-i18n="nav.network">Réseau</a>
+    <a href="#securite" data-i18n="nav.security">Sécurité</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav__brand" href="#accueil" aria-label="NyvoraStock">
+    <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+    <span>Nyvora<b>Stock</b></span>
+  </a>
+  <div class="nav__actions">
+    <div class="lang" role="group" aria-label="Langue" data-i18n-attr="aria-label:a11y.lang">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn--dark btn--sm magnetic" href="#telecharger">
+      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="nav.download">Télécharger</span>
+    </a>
+    <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menuMobile"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu-mobile" id="menuMobile" aria-hidden="true">
+  <nav aria-label="Menu mobile">
+    <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
+    <a href="#apercu" data-i18n="nav.preview">Aperçu</a>
+    <a href="#reseau" data-i18n="nav.network">Réseau</a>
+    <a href="#securite" data-i18n="nav.security">Sécurité</a>
+    <a href="#faq">FAQ</a>
+    <a href="#telecharger" data-i18n="nav.download">Télécharger</a>
+  </nav>
+</div>
+
+<main id="contenu">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="accueil">
+  <div class="hero__pin">
+    <div class="hero__bg" aria-hidden="true"><div class="hero__glow"></div><div class="hero__rings"></div></div>
+
+    <div class="hero__text">
+      <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="hero.eyebrow">Nouvelle version 1.0 · Windows</span></p>
+      <h1 class="hero__title">
+        <span class="line"><span data-i18n="hero.l1">Votre stock,</span></span>
+        <span class="line"><span data-i18n="hero.l2">maîtrisé au</span></span>
+        <span class="line"><em data-i18n="hero.l3">détail près.</em></span>
+      </h1>
+      <p class="hero__lead" data-i18n="hero.lead">Entrées, sorties, alertes, factures et prévisions IA réunies dans une seule application — en réseau local, même sans Internet.</p>
+      <div class="hero__cta">
+        <a class="btn btn--dark magnetic" href="#telecharger" data-cursor="↓">
+          <svg class="ico" aria-hidden="true"><use href="#i-windows"/></svg><span data-i18n="hero.cta">Télécharger pour Windows</span>
+        </a>
+        <a class="link-arrow" href="#fonctionnalites"><span data-i18n="hero.cta2">Découvrir</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hero__trust">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.t1">Windows 10 &amp; 11</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.t2">Fonctionne hors-ligne</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Français / English</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__stage" id="heroStage" aria-hidden="true">
+     <div class="hero__float">
+      <div class="token" data-pos="-0.42,-0.36"><span class="token__in"><svg class="ico"><use href="#i-box"/></svg></span></div>
+      <div class="token" data-pos="0.36,-0.42"><span class="token__in"><svg class="ico"><use href="#i-truck"/></svg></span></div>
+      <div class="token" data-pos="0.44,0.3"><span class="token__in"><svg class="ico"><use href="#i-bell"/></svg></span></div>
+      <div class="token" data-pos="-0.42,0.34"><span class="token__in"><svg class="ico"><use href="#i-file"/></svg></span></div>
+      <div class="token" data-pos="-0.04,-0.5"><span class="token__in"><svg class="ico"><use href="#i-chart"/></svg></span></div>
+      <div class="token" data-pos="0.1,0.46"><span class="token__in"><svg class="ico"><use href="#i-users"/></svg></span></div>
+
+      <div class="laptop" id="laptop">
+        <div class="laptop__screen">
+          <div class="ui" id="ui">
+            <aside class="ui__side piece" data-explode="0.03,-0.04,220,8,-30,-3">
+              <div class="ui__logo"><svg aria-hidden="true"><use href="#i-mark" style="--mark-mid:#7FB2E8"/></svg><span>Nyvora<b>Stock</b></span></div>
+              <ul class="ui__menu">
+                <li class="on"><i></i><span data-i18n="ui.m1">Tableau de bord</span></li>
+                <li><i></i><span data-i18n="ui.m2">Clients</span></li>
+                <li><i></i><span data-i18n="ui.m3">Produits</span></li>
+                <li><i></i><span data-i18n="ui.m4">Catégories</span></li>
+                <li><i></i><span data-i18n="ui.m5">Fournisseurs</span></li>
+                <li><i></i><span data-i18n="ui.m6">Entrée de stock</span></li>
+                <li><i></i><span data-i18n="ui.m7">Sortie de stock</span></li>
+                <li><i></i><span data-i18n="ui.m8">Alertes</span></li>
+                <li><i></i><span data-i18n="ui.m9">Statistiques</span></li>
+                <li><i></i><span data-i18n="ui.m10">Rapports</span></li>
+              </ul>
+            </aside>
+            <div class="ui__top piece" data-explode="0.02,-0.3,160,50,0,-3">
+              <span class="ui__pill">Français ▾</span>
+              <span class="ui__switch"><i></i></span>
+              <span class="ui__round"></span><span class="ui__round"></span>
+              <span class="ui__avatar">AM</span><span class="ui__user">Aïcha Mbarga</span>
+            </div>
+            <div class="ui__main">
+              <div class="ui__head piece" data-explode="-0.02,-0.22,120,22,-8,-3">
+                <b data-i18n="ui.welcome">Bienvenue dans votre espace de gestion !</b>
+                <small>NyvoraStock · Yaoundé</small>
+              </div>
+              <div class="ui__kpis">
+                <div class="kpi kpi--navy piece" data-explode="-0.08,-0.36,280,-14,22,-7"><span data-i18n="ui.k1">Produits en stock</span><b data-count="248">0</b></div>
+                <div class="kpi kpi--blue piece" data-explode="0,-0.5,240,36,-6,6"><span data-i18n="ui.k2">Fournisseurs</span><b data-count="12">0</b></div>
+                <div class="kpi kpi--sky piece" data-explode="0.08,-0.42,300,20,-24,8"><span data-i18n="ui.k3">Valeur du stock</span><b data-count="18450000" data-suffix=" FCFA">0</b></div>
+                <div class="kpi kpi--green piece" data-explode="0.1,-0.18,220,-10,-28,-6"><span data-i18n="ui.k4">Clients enregistrés</span><b data-count="86">0</b></div>
+              </div>
+              <div class="ui__row">
+                <div class="ui__panel piece" data-explode="-0.1,0.34,210,-26,20,5">
+                  <h5 data-i18n="ui.today">Aujourd'hui</h5>
+                  <p><span data-i18n="ui.today1">Ventes potentielles (sorties)</span><b data-count="2340500" data-suffix=" FCFA">0</b></p>
+                  <p><span data-i18n="ui.today2">Mouvements enregistrés</span><b data-count="1284">0</b></p>
+                  <p><span data-i18n="ui.today3">Alertes actives</span><b class="rouge" data-count="4">0</b></p>
+                </div>
+                <div class="ui__panel piece" data-explode="0.1,0.28,320,-22,-24,-6">
+                  <h5 data-i18n="ui.sales">Ventes de la semaine</h5>
+                  <div class="ui__bars"><i style="--h:.42"></i><i style="--h:.66"></i><i style="--h:.5"></i><i style="--h:.82"></i><i style="--h:.61"></i><i style="--h:.94"></i><i style="--h:.74"></i></div>
+                </div>
+              </div>
+              <div class="ui__row">
+                <div class="ui__panel piece" data-explode="-0.06,0.5,160,-36,8,4">
+                  <h5 data-i18n="ui.alerts">Alerte stock</h5>
+                  <p><span>Toner HP 53A Noir</span><em class="tag tag--rouge" data-i18n="ui.out">Rupture</em></p>
+                  <p><span>Cartouche Canon C-EXV 49</span><em class="tag tag--rouge" data-i18n="ui.critical">Stock critique</em></p>
+                  <p><span>Câble HDMI 2 m</span><em class="tag tag--ambre" data-i18n="ui.low">Stock faible</em></p>
+                </div>
+                <div class="ui__panel piece" data-explode="0.08,0.46,250,-30,-14,-5">
+                  <h5 data-i18n="ui.restock">Prévisions de réapprovisionnement</h5>
+                  <p><span>Toner HP 53A Noir</span><b class="vert">+60</b></p>
+                  <p><span>Cartouche Canon C-EXV 49</span><b class="vert">+37</b></p>
+                  <p><span>Câble HDMI 2 m</span><b class="vert">+143</b></p>
+                </div>
+              </div>
+            </div>
+            <div class="ui__toast" id="uiToast"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="ui.toast">Sortie enregistrée — 3 × Écran 24 pouces</span></div>
+          </div>
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+     </div>
+    </div>
+
+    <p class="hero__tagline"><span data-i18n="hero.tagline">La précision dans chaque détail.</span></p>
+    <div class="hero__scroll" aria-hidden="true"><span class="mouse"></span><span data-i18n="hero.scroll">Faites défiler</span></div>
+  </div>
+</section>
+
+<!-- ============================ MARQUEE ============================ -->
+<section class="marquee" aria-label="Modules">
+  <div class="marquee__row" data-dir="1"><div class="marquee__track" data-marquee="a"></div></div>
+  <div class="marquee__row marquee__row--outline" data-dir="-1"><div class="marquee__track" data-marquee="b"></div></div>
+</section>
+
+<!-- ============================ CHIFFRES ============================ -->
+<section class="stats">
+  <div class="wrap stats__grid">
+    <div class="stat" data-reveal><b><span data-stat="1000000" data-compact>0</span><small>+</small></b><p data-i18n="stats.s1">mouvements de stock gérés sans ralentir</p></div>
+    <div class="stat" data-reveal><b><span data-stat="4">0</span><small>s</small></b><p data-i18n="stats.s2">pour synchroniser tous les postes du réseau</p></div>
+    <div class="stat" data-reveal><b><span data-stat="4">0</span></b><p data-i18n="stats.s3">documents commerciaux PDF prêts à imprimer</p></div>
+    <div class="stat" data-reveal><b><span data-stat="2">0</span></b><p data-i18n="stats.s4">langues : français et anglais</p></div>
+  </div>
+</section>
+
+<!-- ============================ FONCTIONNALITES ============================ -->
+<section class="section features" id="fonctionnalites">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span data-i18n="feat.eyebrow">Fonctionnalités</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="feat.t1">Tout votre commerce,</span></span>
+        <span class="line"><em data-i18n="feat.t2">dans une seule fenêtre.</em></span>
+      </h2>
+      <p class="section__lead" data-reveal data-i18n="feat.lead">Pensé pour les boutiques, quincailleries, pharmacies, grossistes et PME qui veulent un stock juste, tous les jours.</p>
+    </header>
+
+    <div class="bento">
+      <article class="card card--wide" data-reveal>
+        <div class="card__art art-flux" aria-hidden="true">
+          <div class="flux"><div class="flux__track">
+            <p><i class="plus">+60</i><span>Ramette papier A4 80 g</span><em data-i18n="art.in">Entrée</em></p>
+            <p><i class="moins">−12</i><span>Clé USB 64 Go</span><em data-i18n="art.out">Sortie</em></p>
+            <p><i class="plus">+10</i><span>Disque SSD 512 Go</span><em data-i18n="art.in">Entrée</em></p>
+            <p><i class="moins">−3</i><span>Écran 24 pouces Full HD</span><em data-i18n="art.out">Sortie</em></p>
+            <p><i class="moins">−8</i><span>Souris sans fil</span><em data-i18n="art.out">Sortie</em></p>
+            <p><i class="plus">+40</i><span>Classeur à levier</span><em data-i18n="art.in">Entrée</em></p>
+          </div></div>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-refresh"/></svg>
+          <h3 data-i18n="feat.c1t">Entrées &amp; sorties en temps réel</h3>
+          <p data-i18n="feat.c1p">Chaque réception ou vente met le stock à jour instantanément, sur tous les postes, avec un historique consultable en un clic.</p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art art-alertes" aria-hidden="true">
+          <svg class="cloche"><use href="#i-bell"/></svg>
+          <div class="tags">
+            <span class="tag tag--rouge" data-i18n="ui.out">Rupture</span>
+            <span class="tag tag--ambre" data-i18n="ui.low">Stock faible</span>
+            <span class="tag tag--bleu" data-i18n="art.over">Surstockage</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-bell"/></svg>
+          <h3 data-i18n="feat.c2t">Alertes intelligentes</h3>
+          <p data-i18n="feat.c2p">Rupture, stock critique, stock faible ou surstockage : NyvoraStock vous prévient avant que le problème n'arrive.</p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art art-ia" aria-hidden="true">
+          <p class="bulle bulle--moi" data-i18n="art.q">Quels produits commander cette semaine ?</p>
+          <p class="bulle bulle--ia"><span class="tape">Toner HP 53A (60), câbles HDMI (143) et cartouches C-EXV 49 (37).</span></p>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <h3 data-i18n="feat.c3t">Prévisions &amp; assistant IA</h3>
+          <p data-i18n="feat.c3p">Sachez quoi commander et quand. Posez vos questions à l'assistant IA, branché sur vos vraies données.</p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art art-docs" aria-hidden="true">
+          <div class="doc" data-i18n="art.d1">Proforma</div>
+          <div class="doc" data-i18n="art.d2">Facture</div>
+          <div class="doc" data-i18n="art.d3">Bordereau</div>
+          <div class="doc" data-i18n="art.d4">Garantie</div>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-file"/></svg>
+          <h3 data-i18n="feat.c4t">Documents PDF professionnels</h3>
+          <p data-i18n="feat.c4p">Facture proforma, facture d'achat, bordereau de livraison et certificat de garantie, à votre logo, avec RCCM et NIU.</p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art art-barres" aria-hidden="true"><i style="--h:.35"></i><i style="--h:.55"></i><i style="--h:.45"></i><i style="--h:.8"></i><i style="--h:.65"></i><i style="--h:1"></i></div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-chart"/></svg>
+          <h3 data-i18n="feat.c5t">Rapports &amp; export Excel</h3>
+          <p data-i18n="feat.c5p">Rapports hebdomadaires, mensuels et annuels, export Excel mis en forme et envoi automatique par e-mail.</p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art art-roles" aria-hidden="true">
+          <p><span class="pastille">AM</span><b>Aïcha M.</b><em data-i18n="art.admin">Administrateur</em></p>
+          <p><span class="pastille pastille--b">PN</span><b>Paul N.</b><em data-i18n="art.op">Opérateur</em></p>
+          <p><span class="pastille pastille--c">JE</span><b>Josiane E.</b><em data-i18n="art.op">Opérateur</em></p>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-users"/></svg>
+          <h3 data-i18n="feat.c6t">Comptes, rôles &amp; journal</h3>
+          <p data-i18n="feat.c6p">Administrateurs et opérateurs, validation des nouveaux comptes et journal d'activités complet.</p>
+        </div>
+      </article>
+
+      <article class="card card--wide card--dark" data-reveal>
+        <div class="card__art art-theme" aria-hidden="true">
+          <span class="mini-switch"><i class="ms-sun"><svg><use href="#i-sun"/></svg></i><i class="ms-moon"><svg><use href="#i-moon"/></svg></i><b></b></span>
+          <span class="mini-lang"><b>FR</b><b>EN</b></span>
+        </div>
+        <div class="card__body">
+          <svg class="card__ico" aria-hidden="true"><use href="#i-globe"/></svg>
+          <h3 data-i18n="feat.c7t">Clair ou sombre, français ou anglais</h3>
+          <p data-i18n="feat.c7p">Une interface moderne qui s'adapte à vos préférences. Montants en FCFA, TVA à 19,25 %, RCCM et NIU : NyvoraStock parle la langue de votre entreprise.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ APERCU (galerie horizontale) ============================ -->
+<section class="gallery" id="apercu">
+  <div class="gallery__pin">
+    <header class="gallery__head wrap">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span data-i18n="gal.eyebrow">Aperçu</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="gal.t1">Une interface claire,</span></span>
+        <span class="line"><em data-i18n="gal.t2">conçue pour aller vite.</em></span>
+      </h2>
+    </header>
+    <div class="gallery__viewport">
+      <div class="gallery__track" id="galleryTrack">
+        <figure class="shot">
+          <div class="shot__frame"><img src="assets/img/app-tableau-de-bord-clair.webp" width="2160" height="1350" loading="lazy" alt="Tableau de bord de NyvoraStock" data-i18n-attr="alt:gal.a1"></div>
+          <figcaption><b>01</b><span data-i18n="gal.c1">Tableau de bord — toute votre activité d'un coup d'œil : stock, valeur, alertes et réapprovisionnement.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame"><img src="assets/img/app-sortie-de-stock.webp" width="2160" height="1350" loading="lazy" alt="Écran Sortie de stock de NyvoraStock" data-i18n-attr="alt:gal.a2"></div>
+          <figcaption><b>02</b><span data-i18n="gal.c2">Sortie de stock — enregistrez une vente en quelques secondes, l'historique se met à jour en direct.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame"><img src="assets/img/app-alertes.webp" width="2160" height="1350" loading="lazy" alt="Écran Alertes de NyvoraStock" data-i18n-attr="alt:gal.a3"></div>
+          <figcaption><b>03</b><span data-i18n="gal.c3">Alertes — les produits à surveiller remontent automatiquement, par niveau de priorité.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame"><img src="assets/img/app-tableau-de-bord-sombre.webp" width="2160" height="1350" loading="lazy" alt="Tableau de bord de NyvoraStock en mode sombre" data-i18n-attr="alt:gal.a4"></div>
+          <figcaption><b>04</b><span data-i18n="gal.c4">Mode sombre — pour travailler confortablement du matin au soir.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CLAIR / SOMBRE ============================ -->
+<section class="section compare">
+  <div class="wrap">
+    <header class="section__head section__head--center">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span data-i18n="cmp.eyebrow">Nouveau</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="cmp.t1">Clair ou sombre ?</span></span>
+        <span class="line"><em data-i18n="cmp.t2">À vous de choisir.</em></span>
+      </h2>
+      <p class="section__lead" data-reveal data-i18n="cmp.lead">Faites glisser pour comparer. Dans l'application, un simple interrupteur suffit.</p>
+    </header>
+    <div class="compare__box" id="compare" data-reveal style="--pos:50%">
+      <img src="assets/img/app-tableau-de-bord-sombre.webp" width="2160" height="1350" loading="lazy" alt="" class="compare__img">
+      <div class="compare__top"><img src="assets/img/app-tableau-de-bord-clair.webp" width="2160" height="1350" loading="lazy" alt="" class="compare__img"></div>
+      <span class="compare__label compare__label--l" data-i18n="cmp.light">Clair</span>
+      <span class="compare__label compare__label--r" data-i18n="cmp.dark">Sombre</span>
+      <div class="compare__handle" role="slider" tabindex="0" aria-label="Comparer clair et sombre" data-i18n-attr="aria-label:cmp.aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span><svg class="ico"><use href="#i-sun"/></svg><svg class="ico"><use href="#i-moon"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESEAU ============================ -->
+<section class="section network dark" id="reseau">
+  <div class="wrap network__grid">
+    <div class="network__text">
+      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot"></span><span data-i18n="net.eyebrow">Multi-postes</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="net.t1">Un serveur.</span></span>
+        <span class="line"><em data-i18n="net.t2">Autant de postes que nécessaire.</em></span>
+      </h2>
+      <p class="section__lead" data-reveal data-i18n="net.lead">Le Poste Serveur héberge vos données. Les Postes Clients s'y connectent sur le réseau local — Wi-Fi ou câble — et restent synchronisés en temps réel.</p>
+      <ul class="checks" data-reveal>
+        <li><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="net.b1">Synchronisation automatique toutes les 4 secondes</span></li>
+        <li><svg class="ico"><use href="#i-wifi"/></svg><span data-i18n="net.b2">Coupure réseau ? Le poste continue de travailler hors-ligne</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="net.b3">Au retour du réseau, les opérations en attente sont envoyées</span></li>
+        <li><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="net.b4">Les conflits sont soumis à la validation d'un administrateur</span></li>
+      </ul>
+    </div>
+    <div class="network__demo" data-reveal>
+      <svg class="network__svg" id="networkSvg" viewBox="0 0 560 460" role="img" aria-label="Schéma du réseau NyvoraStock" data-i18n-attr="aria-label:net.aria">
+        <defs>
+          <radialGradient id="g-serveur" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3F94D9"/><stop offset="1" stop-color="#16324F"/></radialGradient>
+        </defs>
+        <g class="net-lines"></g>
+        <g class="net-packets"></g>
+        <g class="net-nodes"></g>
+      </svg>
+      <div class="network__bar">
+        <p class="network__status" id="netStatus"><i></i><span data-i18n="net.ok">Tous les postes sont synchronisés</span></p>
+        <button type="button" class="btn btn--light btn--sm" id="netToggle"><svg class="ico"><use href="#i-wifi"/></svg><span data-i18n="net.cut">Simuler une coupure</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INSTALLATION ============================ -->
+<section class="section steps" id="installation">
+  <div class="wrap steps__grid">
+    <header class="section__head steps__head">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span data-i18n="steps.eyebrow">Installation</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="steps.t1">Opérationnel</span></span>
+        <span class="line"><em data-i18n="steps.t2">en trois étapes.</em></span>
+      </h2>
+      <p class="section__lead" data-reveal data-i18n="steps.lead">Aucune configuration compliquée : téléchargez, lancez, c'est prêt.</p>
+    </header>
+    <ol class="timeline" id="timeline">
+      <li class="step">
+        <span class="step__num">1</span>
+        <div><h3 data-i18n="steps.s1t">Installez le Poste Serveur</h3><p data-i18n="steps.s1p">Sur l'ordinateur principal. Il conserve la base de données et affiche son adresse sur le réseau.</p></div>
+      </li>
+      <li class="step">
+        <span class="step__num">2</span>
+        <div><h3 data-i18n="steps.s2t">Connectez les Postes Clients</h3><p data-i18n="steps.s2p">Sur chaque autre ordinateur, saisissez l'adresse du Poste Serveur. C'est tout.</p></div>
+      </li>
+      <li class="step">
+        <span class="step__num">3</span>
+        <div><h3 data-i18n="steps.s3t">Activez votre licence</h3><p data-i18n="steps.s3p">Entrez votre clé d'activation sur le Poste Serveur et commencez à gérer votre stock immédiatement.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ SECURITE ============================ -->
+<section class="section security" id="securite">
+  <div class="wrap security__grid">
+    <div class="vault" aria-hidden="true" data-reveal>
+      <span class="vault__ring vault__ring--1"></span>
+      <span class="vault__ring vault__ring--2"></span>
+      <span class="vault__ring vault__ring--3"></span>
+      <span class="vault__core"><svg class="ico"><use href="#i-shield"/></svg></span>
+      <span class="vault__sat vault__sat--1"><svg class="ico"><use href="#i-lock"/></svg></span>
+      <span class="vault__sat vault__sat--2"><svg class="ico"><use href="#i-archive"/></svg></span>
+      <span class="vault__sat vault__sat--3"><svg class="ico"><use href="#i-key"/></svg></span>
+    </div>
+    <div>
+      <header class="section__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span data-i18n="sec.eyebrow">Sécurité</span></p>
+        <h2 class="title">
+          <span class="line"><span data-i18n="sec.t1">Vos données restent</span></span>
+          <span class="line"><em data-i18n="sec.t2">chez vous.</em></span>
+        </h2>
+      </header>
+      <div class="security__list">
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-server"/></svg><div><h3 data-i18n="sec.i1t">Stockage local</h3><p data-i18n="sec.i1p">La base de données reste sur votre Poste Serveur, jamais sur un serveur tiers.</p></div></div>
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-archive"/></svg><div><h3 data-i18n="sec.i2t">Sauvegardes automatiques</h3><p data-i18n="sec.i2p">Des sauvegardes régulières, restaurables en quelques clics.</p></div></div>
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-users"/></svg><div><h3 data-i18n="sec.i3t">Rôles &amp; permissions</h3><p data-i18n="sec.i3p">Les opérateurs n'accèdent pas aux réglages sensibles réservés aux administrateurs.</p></div></div>
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-mail"/></svg><div><h3 data-i18n="sec.i4t">Vérification par e-mail</h3><p data-i18n="sec.i4p">Un code à 6 chiffres pour créer un compte ou retrouver son mot de passe.</p></div></div>
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-clock"/></svg><div><h3 data-i18n="sec.i5t">Journal d'activités</h3><p data-i18n="sec.i5p">Chaque action importante est tracée : qui, quoi, quand.</p></div></div>
+        <div class="sec-item" data-reveal><svg class="ico"><use href="#i-key"/></svg><div><h3 data-i18n="sec.i6t">Licence par installation</h3><p data-i18n="sec.i6p">Chaque installation est activée par une clé qui lui est propre.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TELECHARGEMENT ============================ -->
+<section class="section download dark" id="telecharger">
+  <div class="download__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section__head section__head--center">
+      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot"></span><span data-i18n="dl.eyebrow">Téléchargement</span></p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="dl.t1">Téléchargez</span></span>
+        <span class="line"><em>NyvoraStock.</em></span>
+      </h2>
+      <p class="section__lead" data-reveal data-i18n="dl.lead">Choisissez la version adaptée à chaque ordinateur. Pas d'installation complexe : téléchargez, lancez, c'est prêt.</p>
+      <p class="download__os" id="osNotice" hidden><svg class="ico"><use href="#i-windows"/></svg><span data-i18n="dl.os">Vous n'êtes pas sur Windows : téléchargez NyvoraStock depuis un PC Windows 10 ou 11.</span></p>
+    </header>
+
+    <div class="download__grid">
+      <article class="dl-card" data-reveal>
+        <div class="dl-card__inner">
+          <span class="dl-card__tag" data-i18n="dl.s.tag">Ordinateur principal</span>
+          <svg class="dl-card__ico" aria-hidden="true"><use href="#i-server"/></svg>
+          <h3 data-i18n="dl.s.title">Poste Serveur</h3>
+          <p data-i18n="dl.s.desc">À installer sur un seul PC : il héberge la base de données et la partage avec les autres postes du réseau.</p>
+          <a class="btn btn--light btn--block magnetic" data-download="serveur" href="telechargements/NyvoraStock-Serveur.exe" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dl.s.btn">Télécharger le Poste Serveur</span>
+          </a>
+          <p class="dl-card__meta"><span>Windows 10 / 11 · 64 bits</span><span data-size="serveur">53,6 Mo</span><span>v<span data-version>1.0</span></span></p>
+        </div>
+      </article>
+      <article class="dl-card dl-card--alt" data-reveal>
+        <div class="dl-card__inner">
+          <span class="dl-card__tag" data-i18n="dl.c.tag">Autres ordinateurs</span>
+          <svg class="dl-card__ico" aria-hidden="true"><use href="#i-monitor"/></svg>
+          <h3 data-i18n="dl.c.title">Poste Client</h3>
+          <p data-i18n="dl.c.desc">À installer sur chaque ordinateur supplémentaire : caisse, magasin, bureau… Il fonctionne aussi hors-ligne.</p>
+          <a class="btn btn--light btn--block magnetic" data-download="client" href="telechargements/NyvoraStock-Client.exe" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dl.c.btn">Télécharger le Poste Client</span>
+          </a>
+          <p class="dl-card__meta"><span>Windows 10 / 11 · 64 bits</span><span data-size="client">53,6 Mo</span><span>v<span data-version>1.0</span></span></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="licence" data-reveal>
+      <svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>
+      <p><b data-i18n="dl.lic.t">Licence d'activation</b> <span data-i18n="dl.lic.p">Une clé de licence est nécessaire pour activer NyvoraStock sur le Poste Serveur.</span> <span id="licenceSansContact" data-i18n="dl.lic.none">Contactez votre revendeur NyvoraStock pour l'obtenir.</span></p>
+      <div class="licence__actions" id="licenceContact" hidden>
+        <a class="btn btn--ghost btn--sm" id="contactEmail" hidden><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="dl.lic.mail">Écrire un e-mail</span></a>
+        <a class="btn btn--ghost btn--sm" id="contactWhatsapp" target="_blank" rel="noopener" hidden><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section faq" id="faq">
+  <div class="wrap faq__grid">
+    <header class="section__head">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>FAQ</p>
+      <h2 class="title">
+        <span class="line"><span data-i18n="faq.t1">Vos questions,</span></span>
+        <span class="line"><em data-i18n="faq.t2">nos réponses.</em></span>
+      </h2>
+    </header>
+    <div class="faq__list">
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q1">NyvoraStock a-t-il besoin d'Internet ?</span><i></i></summary><p data-i18n="faq.r1">Non. Tout fonctionne sur votre réseau local. Internet sert uniquement aux e-mails automatiques et aux fonctions d'intelligence artificielle, si vous les activez.</p></details>
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q2">Quelle différence entre Poste Serveur et Poste Client ?</span><i></i></summary><p data-i18n="faq.r2">Le Poste Serveur conserve la base de données : il doit rester allumé pendant que les autres travaillent. Les Postes Clients s'y connectent et gardent une copie locale pour continuer à travailler hors-ligne.</p></details>
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q3">Combien d'ordinateurs puis-je connecter ?</span><i></i></summary><p data-i18n="faq.r3">Autant que nécessaire, tant qu'ils sont sur le même réseau local que le Poste Serveur.</p></details>
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q4">Que se passe-t-il en cas de coupure réseau ?</span><i></i></summary><p data-i18n="faq.r4">Le Poste Client continue de fonctionner sur sa copie locale. Ses opérations sont mises en file d'attente, puis envoyées automatiquement au Poste Serveur dès le retour de la connexion.</p></details>
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q5">Windows affiche un avertissement au premier lancement, est-ce normal ?</span><i></i></summary><p data-i18n="faq.r5">Oui : Windows SmartScreen signale les applications qu'il ne connaît pas encore. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</p></details>
+      <details name="faq" data-reveal><summary><span data-i18n="faq.q6">Comment obtenir une licence ?</span><i></i></summary><p data-i18n="faq.r6">Contactez-nous ou votre revendeur : vous recevrez une clé d'activation à saisir au premier lancement du Poste Serveur.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ APPEL FINAL ============================ -->
+<section class="final">
+  <div class="wrap final__inner">
+    <h2 class="title title--xl">
+      <span class="line"><span data-i18n="end.t1">Prêt à maîtriser</span></span>
+      <span class="line"><em data-i18n="end.t2">votre stock ?</em></span>
+    </h2>
+    <a class="btn btn--dark btn--lg magnetic" href="#telecharger" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="end.cta">Télécharger maintenant</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer dark">
+  <div class="wrap footer__grid">
+    <div>
+      <a class="nav__brand nav__brand--light" href="#accueil"><svg class="mark" aria-hidden="true"><use href="#i-mark" style="--mark-mid:#7FB2E8"/></svg><span>Nyvora<b>Stock</b></span></a>
+      <p class="footer__tag" data-i18n="foot.tag">Le logiciel de gestion de stock pensé pour les entreprises d'Afrique centrale.</p>
+    </div>
+    <nav aria-label="Produit" data-i18n-attr="aria-label:foot.product">
+      <h4 data-i18n="foot.product">Produit</h4>
+      <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
+      <a href="#apercu" data-i18n="nav.preview">Aperçu</a>
+      <a href="#reseau" data-i18n="nav.network">Réseau</a>
+      <a href="#securite" data-i18n="nav.security">Sécurité</a>
+    </nav>
+    <nav aria-label="Aide" data-i18n-attr="aria-label:foot.help">
+      <h4 data-i18n="foot.help">Aide</h4>
+      <a href="#installation" data-i18n="steps.eyebrow">Installation</a>
+      <a href="#faq">FAQ</a>
+      <a href="#telecharger" data-i18n="nav.download">Télécharger</a>
+    </nav>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© <span id="annee">2026</span> NyvoraStock. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
+    <span>Version <span data-version>1.0</span> · Windows 10 / 11</span>
+  </div>
+  <div class="footer__giant" aria-hidden="true">NyvoraStock</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitre" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-close aria-label="Fermer" data-i18n-attr="aria-label:modal.close"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="modal__icon"><svg class="ico"><use href="#i-download"/></svg></div>
+    <h3 id="modalTitre" data-i18n="modal.title">Votre téléchargement a commencé</h3>
+    <p class="modal__sub" id="modalSub"></p>
+    <ol class="modal__steps">
+      <li data-i18n="modal.s1">Ouvrez le fichier téléchargé depuis votre dossier Téléchargements.</li>
+      <li data-i18n="modal.s2">Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</li>
+      <li id="modalEtape3"></li>
+    </ol>
+    <div class="modal__actions">
+      <button class="btn btn--dark" type="button" data-close><span data-i18n="modal.ok">Compris</span></button>
+      <a class="link-arrow" id="modalRelance" href="#"><span data-i18n="modal.retry">Le téléchargement n'a pas démarré ?</span></a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

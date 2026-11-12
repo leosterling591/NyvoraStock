@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NyvoraStock — Gestion de stock</title>
+<script>
+// Applique le thème mémorisé avant le premier rendu, pour éviter un flash du mauvais thème.
+(function(){
+  try{
+    var t = localStorage.getItem("gestock_theme");
+    document.documentElement.setAttribute("data-theme", t==="sombre" ? "dark" : "light");
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/nyvorastock.css">
+</head>
+<body>
+<div id="splashScreen" class="splash-screen">
+  <div class="login-bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="login-orb o1"></div>
+    <div class="login-orb o2"></div>
+    <div class="login-orb o3"></div>
+    <div class="login-orb o4"></div>
+    <div class="login-particles" id="splashParticles"></div>
+  </div>
+  <div class="splash-content">
+    <div class="splash-logo"><svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg></div>
+    <div class="splash-name">Nyvora<b>Stock</b></div>
+    <div class="splash-smart">SMART INVENTORY</div>
+    <div class="splash-tagline" id="splashTagline">NyvoraStock, pour gérer votre stock au quotidien</div>
+    <div class="splash-progress-track"><div class="splash-progress-bar" id="splashProgressBar"></div></div>
+  </div>
+  <div class="splash-version">NyvoraStock — v1.0</div>
+</div>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="login-orb o1"></div>
+    <div class="login-orb o2"></div>
+    <div class="login-orb o3"></div>
+    <div class="login-orb o4"></div>
+    <div class="login-particles" id="loginParticles"></div>
+  </div>
+  <div class="login-card" id="loginCard"></div>
+</div>
+
+<div id="licenceScreen" class="licence-screen hidden">
+  <div class="licence-window" id="licenceCard"></div>
+</div>
+
+<div class="app hidden" id="appRoot">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebarEl">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#7FB2E8"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg></div>
+      <div class="name">Nyvora<span class="ns-stock">Stock</span></div>
+    </div>
+    <nav class="menu" id="menu"></nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="menu-toggle" id="menuToggle" title="Menu"></div>
+      <select id="langSelect"><option value="fr">Français</option><option value="en">English</option></select>
+      <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" title="Passer en mode sombre">
+        <span class="ts-icon ts-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span>
+        <span class="ts-icon ts-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></svg></span>
+        <span class="ts-knob" aria-hidden="true"></span>
+      </button>
+      <div class="icon-btn" id="btn-actualiser" role="button" tabindex="0" title="Actualiser les données"></div>
+      <div class="icon-btn" id="btn-quick-search" title="Recherche rapide (Ctrl+K)"></div>
+      <div class="icon-btn" id="btn-mail" title="Centre Email"></div>
+      <div class="icon-btn" id="btn-notif" title="Notifications" style="position:relative;">
+        <span id="notif-count" class="notif-count hidden">0</span>
+      </div>
+      <div id="notif-dropdown" class="notif-dropdown hidden"></div>
+      <div class="user-chip" id="user-chip-btn">
+        <div class="av" id="user-chip-av">AD</div>
+        <div class="label" id="user-chip-label">admin ▾</div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="confirmRoot"></div>
+<div id="langSwitchOverlay" class="lang-switch-overlay"></div>
+<div id="toastRoot"></div>
+
+<!-- Génération de fichiers Excel (.xlsx) natifs, avec mise en forme (couleurs, gras, largeurs de colonnes).
+     async (comme JSZip) : servi par internet et utile seulement à l'export, il ne doit pas retarder l'ouverture. -->
+<script async src="https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<!-- JSZip : xlsx-js-style (comme la librairie SheetJS communautaire dont elle dérive)
+     ne sait pas ÉCRIRE le gel des volets (freeze panes) — la propriété ws['!views']
+     est silencieusement ignorée par son moteur d'export. JSZip permet de rouvrir le
+     fichier .xlsx généré (qui est un simple zip) juste après coup pour y injecter le
+     <pane .../> manquant dans le XML de chaque feuille, sans toucher au reste du
+     fichier (styles, données). Nouvelle dépendance strictement nécessaire pour
+     satisfaire l'exigence de gel de la ligne d'en-tête. -->
+<script async src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<!-- ============================================================
+     JavaScript de l'application — un fichier par domaine.
+
+     Scripts CLASSIQUES volontairement (pas type="module") : ils
+     partagent la meme portee globale qu'avant le decoupage, et le
+     fichier reste ouvrable en double-clic (file://), ce que les
+     modules ES interdiraient.
+     L'ORDRE CI-DESSOUS EST SIGNIFICATIF.
+     ============================================================ -->
+<script src="assets/js/01-icones.js"></script>
+<script src="assets/js/02-recherche-texte.js"></script>
+<script src="assets/js/03-api-client.js"></script>
+<script src="assets/js/04-etat-application.js"></script>
+<script src="assets/js/05-notifications.js"></script>
+<script src="assets/js/06-selection-multiple.js"></script>
+<script src="assets/js/07-formatage.js"></script>
+<script src="assets/js/08-navigation.js"></script>
+<script src="assets/js/09-interface-commune.js"></script>
+<script src="assets/js/10-vues-stock.js"></script>
+<script src="assets/js/11-mouvements.js"></script>
+<script src="assets/js/12-recherche-globale.js"></script>
+<script src="assets/js/13-alertes-previsions.js"></script>
+<script src="assets/js/14-assistant-ia.js"></script>
+<script src="assets/js/15-statistiques.js"></script>
+<script src="assets/js/16-rapports.js"></script>
+<script src="assets/js/17-export-excel.js"></script>
+<script src="assets/js/18-journal-sauvegardes.js"></script>
+<script src="assets/js/19-parametres.js"></script>
+<script src="assets/js/20-email.js"></script>
+<script src="assets/js/21-documents.js"></script>
+<script src="assets/js/22-mise-en-page.js"></script>
+<script src="assets/js/23-editeur-document.js"></script>
+<script src="assets/js/24-comptes.js"></script>
+<script src="assets/js/25-clients.js"></script>
+<script src="assets/js/26-rendu.js"></script>
+<script src="assets/js/27-recherche-rapide.js"></script>
+<script src="assets/js/28-synchronisation-temps-reel.js"></script>
+<script src="assets/js/29-ecran-licence.js"></script>
+<script src="assets/js/30-authentification.js"></script>
+<script src="assets/js/31-initialisation.js"></script>
+<script src="assets/js/32-i18n.js"></script>
+<script src="assets/js/33-splash.js"></script>
+
+<!-- ============================================================
+     SYNCHRONISATION HORS-LIGNE — widget autonome (Poste Client)
+     ============================================================
+     Ne s'affiche QUE sur un Poste Client (voir /api/horsligne/etat,
+     qui repond {actif:false} sur le Poste Serveur et ne fait donc
+     jamais apparaitre ce bandeau la-bas). Volontairement independant
+     du reste de l'interface (pas de dependance aux fonctions/etat de
+     l'appli principale) pour ne rien risquer de casser ailleurs. -->
+<div id="hl-bandeau" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:99999;
+     font-family:inherit; font-size:13px; padding:8px 16px; text-align:center; cursor:pointer;
+     color:#fff; transition:background-color .3s;">
+  <span id="hl-texte"></span>
+</div>
+<div id="hl-modal-fond" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:100000;
+     align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:10px; max-width:640px; width:92%; max-height:80vh; overflow:auto;
+       padding:20px; font-family:inherit;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; font-size:16px;">Synchronisation hors-ligne — conflits à valider</h3>
+      <button id="hl-fermer" style="border:none; background:none; font-size:20px; cursor:pointer; line-height:1;">×</button>
+    </div>
+    <p style="color:#555; font-size:13px; margin-top:0;">
+      Ces actions ont été faites sur ce poste pendant qu'il ne pouvait pas joindre le Poste Serveur,
+      et n'ont pas pu être appliquées telles quelles au retour de connexion (voir le motif sous chacune).
+      Choisissez « Ignorer » pour garder la version actuelle du Serveur, ou corrigez le problème puis
+      « Réessayer ».
+    </p>
+    <div id="hl-liste-conflits"></div>
+  </div>
+</div>
+<script src="assets/js/90-hors-ligne-widget.js"></script>
+
+<!-- ============================================================
+     VALIDATION DE RECONNEXION — bandeau d'alerte (Administrateur)
+     ============================================================
+     Contrepartie, cote Poste Serveur, du bandeau ci-dessus : quand un
+     Poste Client se reconnecte avec des modifications faites hors-ligne,
+     il ne les renvoie plus tout seul (voir SYNCHRONISATION_HORS_LIGNE.md,
+     section "Validation de reconnexion"). Une notification apparait dans le
+     centre de notifications, ET ce bandeau dédié signale qu'il y a quelque
+     chose à traiter -- mais ne fait plus qu'un seul clic : il ouvre
+     directement Gestion des comptes, qui est desormais le SEUL endroit ou
+     Accepter/Rejeter, avec le detail complet de chaque modification (et
+     non plus seulement un resume), voir view_comptes() et
+     syncValidationCard() plus haut. Ne s'affiche qu'aux administrateurs
+     connectés (seule machine a accumuler des demandes dans sa base : en
+     pratique le Poste Serveur, puisque c'est lui que les postes clients
+     interrogent -- voir /api/horsligne/demandes-validation). Volontairement
+     independant du reste de l'interface, comme le bandeau ci-dessus. -->
+<div id="vr-bandeau" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:99998;
+     font-family:inherit; font-size:13px; padding:8px 16px; text-align:center; cursor:pointer;
+     color:#fff; background-color:#2a6fc4; transition:background-color .3s;">
+  <span id="vr-texte"></span>
+</div>
+<script src="assets/js/91-complements.js"></script>
+</body>
+</html>
+
+

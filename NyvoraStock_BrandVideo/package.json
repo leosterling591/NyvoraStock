@@ -1,0 +1,31 @@
+{
+  "name": "nyvorastock-brand-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NyvoraStock brand video (Remotion + three.js)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:fr": "remotion render NyvoraStock-FR out/NyvoraStock_Brand_FR.mp4",
+    "render:en": "remotion render NyvoraStock-EN out/NyvoraStock_Brand_EN.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.2.0",
+    "@remotion/cli": "4.0.533",
+    "@remotion/google-fonts": "4.0.533",
+    "@remotion/media": "4.0.533",
+    "@remotion/noise": "4.0.533",
+    "@remotion/paths": "4.0.533",
+    "@remotion/three": "4.0.533",
+    "@remotion/transitions": "4.0.533",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.533",
+    "three": "0.178.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/three": "0.178.1",
+    "typescript": "5.9.3"
+  }
+}
