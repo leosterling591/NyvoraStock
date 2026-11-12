@@ -1,0 +1,55 @@
+{
+ "duree_voix": 34.38,
+ "phrases": [
+  {
+   "debut": 0.03,
+   "fin": 2.08,
+   "texte": "Every day, your business moves."
+  },
+  {
+   "debut": 2.37,
+   "fin": 4.5,
+   "texte": "Products come in, products go out."
+  },
+  {
+   "debut": 4.78,
+   "fin": 12.54,
+   "texte": "But one stockout, one endless inventory, numbers scattered across notebooks... and your whole business slows down."
+  },
+  {
+   "debut": 12.78,
+   "fin": 14.85,
+   "texte": "You just want a simple solution."
+  },
+  {
+   "debut": 15.01,
+   "fin": 16.65,
+   "texte": "Meet Nyvora Stock."
+  },
+  {
+   "debut": 16.92,
+   "fin": 22.41,
+   "texte": "Your stock, your sales, your clients and your alerts, together in one live dashboard."
+  },
+  {
+   "debut": 22.7,
+   "fin": 27.6,
+   "texte": "Record an entry or a sale, and every screen updates instantly, even offline."
+  },
+  {
+   "debut": 27.9,
+   "fin": 30.97,
+   "texte": "And before you run out, Nyvora Stock warns you."
+  },
+  {
+   "debut": 31.15,
+   "fin": 32.36,
+   "texte": "Nyvora Stock."
+  },
+  {
+   "debut": 32.48,
+   "fin": 34.21,
+   "texte": "Your stock, under control."
+  }
+ ]
+}

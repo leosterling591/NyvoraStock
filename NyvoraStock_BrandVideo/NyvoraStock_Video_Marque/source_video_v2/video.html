@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NyvoraStock - brand video v2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#060A12}
+body{font-family:'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden}
+#vfond,#vlabel,#vtabs,#vregle,#vsub{display:none}
+.v #vfond,.v #vlabel,.v #vtabs,.v #vregle,.v #vsub{display:block}
+#vcarte{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.v #vcarte{left:40px;top:640px;width:1000px;height:563px;border-radius:30px;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 80px rgba(62,149,234,.35)}
+#film{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#fff;transform-origin:0 0}
+.v #film{transform:scale(.520834)}
+.sc{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.abs{position:absolute}
+.blob{position:absolute;border-radius:50%}
+.tw{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:500;color:#172B55;letter-spacing:-1.8px;line-height:1.15}
+.tw.g{left:auto;transform:none}
+.tw .ghost{visibility:hidden}
+.tw .live{position:absolute;left:0;top:0;white-space:nowrap}
+.tw .cur{display:inline-block;width:.055em;height:.92em;margin-left:.07em;background:#3E6FD8;vertical-align:-.12em;border-radius:3px}
+.bleu{color:#3E95EA}
+.pill{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;background:#fff;color:#172B55;font-size:34px;font-weight:600;box-shadow:0 18px 50px rgba(23,43,85,.16),0 0 0 1px rgba(23,43,85,.06);white-space:nowrap}
+.pill i{display:block;width:16px;height:16px;border-radius:50%}
+.carte{position:absolute;border-radius:22px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 30px 70px rgba(23,43,85,.22),0 0 0 1px rgba(23,43,85,.06)}
+.crop{position:absolute;border-radius:18px;background-repeat:no-repeat;background-color:#fff;box-shadow:0 30px 70px rgba(23,43,85,.2),0 0 0 1px rgba(23,43,85,.07)}
+.obj{position:absolute;filter:drop-shadow(0 26px 30px rgba(23,43,85,.22))}
+.note{position:absolute;width:250px;padding:22px 24px;background:#FFF3A8;color:#5A4A12;font-family:'Segoe Print','Ink Free',cursive;font-size:30px;line-height:1.25;box-shadow:0 18px 40px rgba(90,74,18,.25);border-radius:4px}
+.tab{position:absolute;top:0;width:232px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500}
+.ecran{position:absolute;overflow:hidden;border-radius:8px;background-size:cover;background-position:top center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="vfond" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#05080F 0%,#081228 26%,#0F2A55 40%,#1A4E8E 55%,#3F86CF 66%,#9CC7F0 77%,#E4EFFB 88%,#F4F8FE 100%)">
+    <div id="vglow" class="blob" style="left:40px;top:560px;width:1000px;height:760px;background:radial-gradient(ellipse at center,rgba(31,199,182,.45) 0%,rgba(62,149,234,.25) 40%,rgba(62,149,234,0) 70%)"></div>
+  </div>
+  <div id="vlabel" class="abs" style="left:0;width:1080px;top:568px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:12px;font-size:34px;font-weight:700;color:#fff;letter-spacing:-.5px">
+      <svg viewBox="0 0 120 100" width="44" height="37"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#fff"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#C9DCF7"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#7FE3D6"/></svg>
+      NyvoraStock</div>
+  </div>
+
+  <div id="vcarte">
+   <div id="film">
+    <!-- fond blanc + brume de couleur (base commune des scenes claires) -->
+    <div id="brume" class="abs" style="inset:0">
+      <div id="bm1" class="blob" style="width:1100px;height:700px;background:radial-gradient(ellipse at center,rgba(111,168,240,.62) 0%,rgba(111,168,240,0) 68%)"></div>
+      <div id="bm2" class="blob" style="width:1000px;height:640px;background:radial-gradient(ellipse at center,rgba(31,199,182,.42) 0%,rgba(31,199,182,0) 68%)"></div>
+      <div id="bm3" class="blob" style="width:1200px;height:720px;background:radial-gradient(ellipse at center,rgba(140,158,255,.5) 0%,rgba(140,158,255,0) 68%)"></div>
+      <div id="bm4" class="blob" style="width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(170,205,255,.55) 0%,rgba(170,205,255,0) 68%)"></div>
+    </div>
+    <div id="fwm" class="abs" style="left:44px;top:34px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#9AAAC4;opacity:0">
+      <svg viewBox="0 0 120 100" width="34" height="28"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#AFC3E3"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#8FA3C0"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#9ED9D1"/></svg>NyvoraStock</div>
+
+    <!-- 0 : logo d'ouverture -->
+    <div id="sc0" class="sc">
+      <div id="sc0bg" class="abs" style="inset:-60px;background:linear-gradient(135deg,#3B78D8 0%,#2E97D6 48%,#18B4A6 100%)"></div>
+      <div class="blob" style="left:560px;top:140px;width:800px;height:800px;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 65%)"></div>
+      <img id="o0a" class="obj" src="../assets_ia/obj_carton.png" style="left:230px;top:150px;width:320px">
+      <img id="o0b" class="obj" src="../assets_ia/obj_scanner.png" style="left:1450px;top:560px;width:230px">
+      <img id="o0c" class="obj" src="../assets_ia/obj_pieces.png" style="left:1440px;top:110px;width:250px">
+      <img id="o0d" class="obj" src="../assets_ia/obj_graphique.png" style="left:270px;top:640px;width:280px">
+      <div id="sc0logo" class="abs" style="left:0;right:0;top:330px;text-align:center">
+        <svg viewBox="0 0 120 100" width="200" height="167" style="overflow:visible"><path id="k1" d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#fff"/><path id="k2" d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#D6E6FF"/><path id="k3" d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#B8F4EC"/></svg>
+        <div id="sc0mot" style="margin-top:18px;font-size:124px;font-weight:700;letter-spacing:-3px;color:#fff;line-height:1">NyvoraStock</div>
+        <div id="sc0tag" style="margin-top:22px;font-size:30px;font-weight:600;letter-spacing:14px;color:rgba(255,255,255,.85)">SMART INVENTORY</div>
+      </div>
+      <div id="rond" class="blob" style="left:960px;top:540px;width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff"></div>
+    </div>
+
+    <!-- 1-2 : accroche -->
+    <div id="sc1" class="sc">
+      <img id="o1a" class="obj" src="../assets_ia/obj_graphique.png" style="left:1480px;top:150px;width:170px">
+      <img id="o1b" class="obj" src="../assets_ia/obj_pieces.png" style="left:300px;top:640px;width:150px">
+      <div class="tw" id="tw1" style="top:455px;font-size:96px"><span class="ghost">Every day, your business moves.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw" id="tw2" style="top:455px;font-size:96px"><span class="ghost">Products come in, products go out.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <img id="o2box" class="obj" src="../assets_ia/obj_carton.png" style="left:0;top:660px;width:230px">
+      <img id="o2scan" class="obj" src="../assets_ia/obj_scanner.png" style="left:1520px;top:640px;width:170px">
+      <div id="pin" class="pill" style="left:470px;top:300px"><i style="background:#17B6A7"></i>IN&nbsp;&nbsp;+24</div>
+      <div id="pout" class="pill" style="left:1250px;top:300px"><i style="background:#E5484D"></i>OUT&nbsp;&nbsp;−12</div>
+    </div>
+
+    <!-- 3 : probleme -->
+    <div id="sc3" class="sc">
+      <div id="p3" class="carte" style="left:110px;top:250px;width:820px;height:461px;background-image:url(../assets_ia/photo_probleme.webp)"></div>
+      <div id="b3" class="pill" style="left:700px;top:208px;background:#FFE9EA;color:#C62F35;font-size:30px"><i style="background:#E5484D"></i>Out of stock</div>
+      <div id="n31" class="note" style="left:70px;top:760px">Rice 25 kg :<br>12 ... or 15 ?</div>
+      <div id="n32" class="note" style="left:380px;top:800px">Oil 5 L :<br>?? left</div>
+      <div id="n33" class="note" style="left:680px;top:760px">Sugar :<br>40 or 45 ?</div>
+      <div id="n34" class="note" style="left:40px;top:140px;width:220px">Stock count<br>again ?!</div>
+      <div class="tw g" id="tw3a" style="left:1010px;top:420px;font-size:84px"><span class="ghost">One stockout.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw g" id="tw3b" style="left:1010px;top:420px;font-size:84px"><span class="ghost">Endless inventory.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw g" id="tw3c" style="left:1010px;top:420px;font-size:84px"><span class="ghost">Numbers everywhere.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw g" id="tw3d" style="left:1010px;top:420px;font-size:84px"><span class="ghost">Business slows down…</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div id="lb3" class="abs" style="left:1014px;top:560px;width:640px">
+        <div style="display:flex;align-items:center;gap:18px;font-size:28px;color:#6B7A94">
+          <svg id="spin" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#D5DDEA" stroke-width="5"/><path d="M17 4 A13 13 0 0 1 30 17" fill="none" stroke="#3E6FD8" stroke-width="5" stroke-linecap="round"/></svg>Loading your numbers…</div>
+        <div style="margin-top:18px;height:14px;border-radius:7px;background:#E6ECF5;overflow:hidden"><div id="lb3f" style="height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#3E6FD8,#17B6A7)"></div></div>
+      </div>
+    </div>
+
+    <!-- 4 : collage "simple solution" -->
+    <div id="sc4" class="sc">
+      <div id="c41" class="carte" style="left:70px;top:70px;width:560px;height:315px;background-image:url(../assets_ia/photo_solution.webp)"></div>
+      <div id="c43" class="carte" style="left:1330px;top:70px;width:520px;height:292px;background-image:url(../visuels/02-tableau-de-bord.png);background-position:top left"></div>
+      <div id="c42" class="carte" style="left:1370px;top:700px;width:480px;height:270px;background-image:url(../assets_ia/photo_equipe.webp)"></div>
+      <div id="c44" class="crop" style="left:90px;top:720px;width:480px;height:184px;background-image:url(../visuels/03-produits.png);background-size:1110px 624.4px;background-position:-167.2px -123.6px"></div>
+      <img id="c45" class="obj" src="../assets_ia/obj_cloche.png" style="left:760px;top:80px;width:170px">
+      <img id="c46" class="obj" src="../assets_ia/obj_graphique.png" style="left:1020px;top:790px;width:180px">
+      <img id="c47" class="obj" src="../assets_ia/obj_pieces.png" style="left:640px;top:820px;width:140px">
+      <img id="c48" class="obj" src="../assets_ia/obj_carton.png" style="left:1680px;top:420px;width:150px">
+      <img id="c49" class="obj" src="../assets_ia/obj_scanner.png" style="left:110px;top:430px;width:130px">
+      <div class="tw" id="tw4" style="top:478px;font-size:84px"><span class="ghost">You just want a simple solution.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+    </div>
+
+    <!-- 5 : Meet NyvoraStock -->
+    <div id="sc5" class="sc">
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 80% at 50% 45%,#F4F9FF 0%,#DDEBFF 55%,#CDEFEA 100%)"></div>
+      <svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible">
+        <circle id="r1" cx="0" cy="0" r="46" fill="#5B93DB" opacity="0"/>
+        <circle id="r2" cx="0" cy="0" r="46" fill="#173A63" opacity="0"/>
+        <circle id="r3" cx="0" cy="0" r="46" fill="#17B6A7" opacity="0"/>
+      </svg>
+      <div id="sc5grp" class="abs" style="left:0;right:0;top:420px;display:flex;align-items:center;justify-content:center;gap:34px">
+        <svg id="sc5logo" viewBox="0 0 120 100" width="190" height="158" style="overflow:visible;opacity:0"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg>
+        <div class="tw g" id="tw5" style="position:relative;left:auto;top:auto;font-size:132px;font-weight:700;letter-spacing:-3.5px"><span class="ghost">Nyvora<span>Stock</span></span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      </div>
+    </div>
+
+    <!-- 6 : tableau de bord -->
+    <div id="sc6" class="sc">
+      <div class="tw" id="tw6" style="top:62px;font-size:66px"><span class="ghost">Everything in one live dashboard.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div id="mon" class="abs" style="left:410px;top:210px;width:1100px;height:790px;transform-origin:50% 45%">
+        <div class="abs" style="left:0;top:0;width:1100px;height:650px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF,#EEF2F8);box-shadow:0 40px 90px rgba(23,43,85,.25),0 0 0 1px rgba(23,43,85,.08)">
+          <div class="ecran" style="left:22px;top:22px;width:1056px;height:594px;background-image:url(../visuels/02-tableau-de-bord.png)"></div>
+          <div id="live" class="pill" style="right:44px;top:44px;padding:10px 20px;font-size:24px;gap:10px;background:#172B55;color:#fff"><i id="livedot" style="background:#FF4D5E"></i>LIVE</div>
+        </div>
+        <div class="abs" style="left:490px;top:650px;width:120px;height:90px;background:linear-gradient(90deg,#D9E0EA,#F3F6FA,#D9E0EA)"></div>
+        <div class="abs" style="left:380px;top:736px;width:340px;height:22px;border-radius:12px;background:linear-gradient(180deg,#F3F6FA,#CBD4E1);box-shadow:0 18px 30px rgba(23,43,85,.2)"></div>
+      </div>
+      <div id="q1" class="pill" style="left:150px;top:300px"><i style="background:#5B93DB"></i>Your stock</div>
+      <div id="q2" class="pill" style="left:1530px;top:300px"><i style="background:#17B6A7"></i>Your sales</div>
+      <div id="q3" class="pill" style="left:160px;top:700px"><i style="background:#8C9EFF"></i>Your clients</div>
+      <div id="q4" class="pill" style="left:1540px;top:700px"><i style="background:#E5484D"></i>Your alerts</div>
+    </div>
+
+    <!-- 7 : mouvements + synchro -->
+    <div id="sc7" class="sc">
+      <div class="tw" id="tw7a" style="top:62px;font-size:66px"><span class="ghost">Record an entry or a sale.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw" id="tw7b" style="top:62px;font-size:66px"><span class="ghost">Every screen updates instantly.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div id="p7" class="carte" style="left:120px;top:240px;width:800px;height:450px;background-image:url(../assets_ia/photo_entrepot.webp)"></div>
+      <div id="f7" class="crop" style="left:1010px;top:240px;width:720px;height:396px;background-image:url(../visuels/05-entree-stock.png);background-size:1746.3px 982.3px;background-position:-263px -149.1px"></div>
+      <svg id="souris" class="abs" width="44" height="54" viewBox="0 0 22 27" style="left:0;top:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))"><path d="M2 1 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 15.8 L18.5 15.5 Z" fill="#172B55" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div id="onde" class="blob" style="left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border:4px solid #17B6A7;opacity:0"></div>
+      <div id="plus24" class="pill" style="left:1290px;top:560px;background:#E7FAF7;color:#0F7F73"><i style="background:#17B6A7"></i>+24 saved</div>
+      <div id="devs" class="abs" style="inset:0">
+        <div id="d1" class="abs" style="left:130px;top:330px;width:500px;height:420px"></div>
+        <div id="d2" class="abs" style="left:710px;top:300px;width:500px;height:420px"></div>
+        <div id="d3" class="abs" style="left:1290px;top:330px;width:500px;height:420px"></div>
+        <svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible">
+          <circle id="ring1" cx="960" cy="440" r="60" fill="none" stroke="#17B6A7" stroke-width="4" opacity="0"/>
+          <circle id="ring2" cx="960" cy="440" r="60" fill="none" stroke="#5B93DB" stroke-width="4" opacity="0"/>
+        </svg>
+      </div>
+      <div id="offl" class="pill" style="left:1430px;top:250px;background:#FFF4E0;color:#B06B00;font-size:28px"><i style="background:#F5A524"></i>Offline</div>
+      <div id="sync" class="pill" style="left:1400px;top:250px;background:#E7FAF7;color:#0F7F73;font-size:28px"><i style="background:#17B6A7"></i>Synced ✓</div>
+      <div id="even" class="pill" style="left:810px;top:860px;font-size:32px"><i style="background:#17B6A7"></i>Even offline ✓</div>
+    </div>
+
+    <!-- 8 : alertes -->
+    <div id="sc8" class="sc">
+      <div class="tw g" id="tw8a" style="left:180px;top:110px;font-size:74px"><span class="ghost">Before you run out,</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div class="tw g" id="tw8b" style="left:180px;top:205px;font-size:74px"><span class="ghost">Nyvora<span>Stock</span> warns you.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div id="a8" class="crop" style="left:500px;top:620px;width:900px;height:263px;background-image:url(../visuels/06-alertes.png);background-size:1917.3px 1078.5px;background-position:-288.7px -215.8px"></div>
+      <img id="cloche" class="obj" src="../assets_ia/obj_cloche.png" style="left:1440px;top:250px;width:250px;transform-origin:50% 10%">
+      <div id="toast" class="abs" style="left:560px;top:420px;width:820px;height:128px;border-radius:22px;background:#fff;box-shadow:0 30px 70px rgba(23,43,85,.25),0 0 0 1px rgba(23,43,85,.06);display:flex;align-items:center;gap:26px;padding:0 34px;overflow:hidden">
+        <div class="abs" style="left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,#E5484D,#F5A524)"></div>
+        <div style="flex:none;width:66px;height:66px;border-radius:18px;background:#FFE9EA;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2.5 15a2.5 2.5 0 0 0 5 0" fill="#E5484D"/></svg></div>
+        <div><div style="font-size:30px;font-weight:700;color:#172B55">Low stock alert</div>
+          <div style="margin-top:4px;font-size:26px;color:#5B6B86">Blender 1.5 L — 6 left (min 8) · Reorder 54</div></div>
+      </div>
+    </div>
+
+    <!-- 9 : NyvoraStock| -->
+    <div id="sc9" class="sc">
+      <div class="tw" id="tw9" style="top:430px;font-size:158px;font-weight:600;letter-spacing:-4px"><span class="ghost">Nyvora<span>Stock</span></span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+    </div>
+
+    <!-- 10 : fin sur les nuages -->
+    <div id="sc10" class="sc">
+      <div id="ciel" class="abs" style="inset:0;background-image:url(../assets_ia/ciel_fin.webp);background-size:cover;background-position:center"></div>
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 70%)"></div>
+      <img id="f1" class="obj" src="../assets_ia/obj_carton.png" style="left:220px;top:620px;width:220px">
+      <img id="f2" class="obj" src="../assets_ia/obj_cloche.png" style="left:1500px;top:170px;width:200px">
+      <img id="f3" class="obj" src="../assets_ia/obj_pieces.png" style="left:300px;top:150px;width:170px">
+      <img id="f4" class="obj" src="../assets_ia/obj_graphique.png" style="left:1480px;top:640px;width:210px">
+      <div id="finlogo" class="abs" style="left:0;right:0;top:250px;text-align:center">
+        <svg viewBox="0 0 120 100" width="170" height="142" style="overflow:visible"><path id="e1" d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path id="e2" d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63"/><path id="e3" d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg>
+        <div id="finmot" style="margin-top:14px;font-size:118px;font-weight:700;letter-spacing:-3px;color:#172B55;line-height:1">Nyvora<span class="bleu">Stock</span></div>
+      </div>
+      <div class="tw" id="tw10" style="top:640px;font-size:60px;font-weight:500;color:#172B55"><span class="ghost">Your stock, under control.</span><span class="live"><span class="typed"></span><span class="cur"></span></span></div>
+      <div id="cta" class="pill" style="left:50%;top:770px;transform:translateX(-50%);font-size:30px;padding:18px 34px"><i style="background:#17B6A7"></i>Smart inventory for growing businesses</div>
+      <div id="blanc" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="vtabs" class="abs" style="left:58px;top:1250px;width:964px;height:76px">
+    <div class="tab" id="tb0" style="left:0">Intro</div>
+    <div class="tab" id="tb1" style="left:244px">Problem</div>
+    <div class="tab" id="tb2" style="left:488px">Solution</div>
+    <div class="tab" id="tb3" style="left:732px">Call to Action</div>
+    <div id="tete" class="abs" style="top:-12px;width:4px;height:100px;margin-left:-2px;border-radius:2px;background:linear-gradient(180deg,#7FE3D6,#5B93DB);box-shadow:0 0 14px #5FD3F0,0 0 30px rgba(62,149,234,.8)">
+      <div style="position:absolute;left:-7px;top:-4px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #7FE3D6"></div>
+    </div>
+  </div>
+  <div id="vregle" class="abs" style="left:60px;top:1372px;width:960px;height:24px"></div>
+  <div id="vsub" class="abs" style="left:70px;top:1475px;width:940px;text-align:center;font-size:46px;font-weight:600;line-height:1.3;letter-spacing:-.5px;color:#0F2747"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const ei = x => x * x * x;
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const win = (t, a, b, fi, fo) => (t <= a || t >= b) ? 0 : Math.min(fi ? cl((t - a) / fi) : 1, fo ? cl((b - t) / fo) : 1);
+const MODE = new URLSearchParams(location.search).get('mode') === 'v' ? 'v' : 'h';
+document.body.classList.add(MODE);
+const stage = $('stage');
+stage.style.width = MODE === 'v' ? '1080px' : '1920px';
+stage.style.height = MODE === 'v' ? '1920px' : '1080px';
+
+// voix off (secondes dans le fichier voix) -> temps du film (la voix demarre a V0)
+const V0 = 2.0, vt = x => x + V0, T_END = 40.0;
+const P = [[0.03, 2.08], [2.37, 4.50], [4.78, 12.54], [12.78, 14.85], [15.01, 16.65], [16.92, 22.41], [22.70, 27.60], [27.90, 30.97], [31.15, 32.36], [32.48, 34.21]].map(([a, b]) => [vt(a), vt(b)]);
+const CHAP = [[0, P[2][0] - .2], [P[2][0] - .2, P[4][0] - .1], [P[4][0] - .1, P[8][0] - .15], [P[8][0] - .15, T_END]];
+const SOUS_TITRES = ["Every day, your business moves.", "Products come in, products go out.",
+  "But one stockout, one endless inventory, numbers scattered across notebooks… and your whole business slows down.",
+  "You just want a simple solution.", "Meet NyvoraStock.", "Your stock, your sales, your clients and your alerts, together in one live dashboard.",
+  "Record an entry or a sale, and every screen updates instantly, even offline.", "And before you run out, NyvoraStock warns you.",
+  "NyvoraStock.", "Your stock, under control."];
+
+const TW = [
+  {id: 'tw1', a: vt(.05), b: vt(1.7), d: 4.2},
+  {id: 'tw2', a: vt(2.42), b: vt(4.1), d: null},
+  {id: 'tw3a', a: vt(4.8), b: vt(5.55), d: vt(5.97)},
+  {id: 'tw3b', a: vt(6.27), b: vt(7.35), d: vt(7.98)},
+  {id: 'tw3c', a: vt(8.3), b: vt(9.6), d: vt(10.36)},
+  {id: 'tw3d', a: vt(10.52), b: vt(11.9), d: null},
+  {id: 'tw4', a: vt(12.82), b: vt(14.4), d: null},
+  {id: 'tw5', a: vt(15.5), b: vt(16.3), d: null, split: [6, 11]},
+  {id: 'tw6', a: vt(20.45), b: vt(21.95), d: null},
+  {id: 'tw7a', a: vt(22.74), b: vt(24.05), d: vt(24.5)},
+  {id: 'tw7b', a: vt(24.72), b: vt(26.4), d: null},
+  {id: 'tw8a', a: vt(27.93), b: vt(28.95), d: null},
+  {id: 'tw8b', a: vt(29.38), b: vt(30.7), d: null, split: [6, 11]},
+  {id: 'tw9', a: vt(31.2), b: vt(31.95), d: null, split: [6, 11]},
+  {id: 'tw10', a: vt(32.52), b: vt(33.95), d: null},
+];
+TW.forEach(it => { it.el = $(it.id); it.txt = it.el.querySelector('.ghost').textContent; });
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const colore = (txt, [a, b]) => esc(txt.slice(0, a)) + `<span class="bleu">${esc(txt.slice(a, b))}</span>` + esc(txt.slice(b));
+
+function tape(it, t) {
+  const n = it.txt.length;
+  let k = t < it.a ? 0 : t < it.b ? Math.floor(n * (t - it.a) / (it.b - it.a)) : n;
+  if (it.d != null && t >= it.d) k = Math.max(0, Math.round(n * (1 - (t - it.d) / .2)));
+  const typed = it.el.querySelector('.typed');
+  if (it.split) typed.innerHTML = colore(it.txt.slice(0, k), it.split);
+  else typed.textContent = it.txt.slice(0, k);
+  const tapeEnCours = t >= it.a && t < it.b;
+  const actif = t >= it.a - .45 && (it.d == null || t < it.d + .2);
+  it.el.querySelector('.cur').style.opacity = actif ? (tapeEnCours ? 1 : ((t * 1.7) % 1 < .55 ? 1 : 0)) : 0;
+}
+TW.forEach(it => { if (it.split) it.el.querySelector('.ghost').innerHTML = colore(it.txt, it.split); });
+
+// entree / sortie "fluide" d'une scene : leger zoom + flou
+function flux(id, t, a, b, fi = .45, fo = .4) {
+  const e = $(id), o = win(t, a, b, fi, fo);
+  e.style.opacity = o;
+  if (o === 0) return false;
+  const pin = eo(pr(t, a, a + fi)), pout = ei(pr(t, b - fo, b));
+  e.style.transform = `scale(${lerp(1.04, 1, pin) * lerp(1, .97, pout)})`;
+  e.style.filter = (pin < 1 || pout > 0) ? `blur(${(1 - pin) * 7 + pout * 7}px)` : 'none';
+  return true;
+}
+function pop(id, t, s, d = .55, dy = 30, sc0 = .6) {
+  const p = pr(t, s, s + d), e = $(id);
+  e.style.opacity = cl(p * 2.5);
+  return {p, e, tr: `translateY(${(1 - eo(p)) * dy}px) scale(${lerp(sc0, 1, eb(p))})`};
+}
+const flotte = (t, ph, amp = 10) => `translateY(${Math.sin(t * 1.3 + ph) * amp}px) rotate(${Math.sin(t * .9 + ph) * 3}deg)`;
+
+// appareils de la scene 7 (construits en JS : 3 fois le meme ordinateur)
+['d1', 'd2', 'd3'].forEach(id => {
+  $(id).innerHTML = `<div class="abs" style="left:40px;top:0;width:420px;height:262px;border-radius:16px;background:#1C2433;box-shadow:0 30px 60px rgba(23,43,85,.25)">
+      <div class="ecran" style="left:10px;top:10px;width:400px;height:225px;background-image:url(../visuels/02-tableau-de-bord.png)"></div></div>
+    <div class="abs" style="left:0;top:262px;width:500px;height:18px;border-radius:0 0 18px 18px;background:linear-gradient(#DCE3EC,#AEB9C8)"></div>
+    <div class="pill" style="left:92px;top:305px;font-size:26px;padding:12px 22px"><i style="background:#5B93DB"></i>Rice 25 kg&nbsp;·&nbsp;<b class="val">140</b></div>`;
+});
+{ let h = ''; for (let i = 0; i <= 48; i++) h += `<div class="abs" style="left:${i * 20}px;top:${i % 4 ? 6 : 0}px;width:2px;height:${i % 4 ? 16 : 24}px;background:rgba(150,172,212,.55)"></div>`; $('vregle').innerHTML = h; }
+
+function render(t) {
+  // brume (fond clair) + filigrane
+  const clair = Math.max(win(t, 2.4, 14.95, .7, .3), win(t, 14.5, 17.1, .3, .3), win(t, 18.7, 33.4, .4, .3), win(t, 32.9, 34.7, .3, .4));
+  $('brume').style.opacity = clair;
+  [['bm1', -120, 640, .31, 0], ['bm2', 700, 700, .27, 1.7], ['bm3', 1150, 620, .23, 3.1], ['bm4', 380, 760, .35, 4.4]].forEach(([id, x, y, w, ph]) => {
+    $(id).style.transform = `translate(${x + Math.sin(t * w + ph) * 220}px,${y + Math.cos(t * w * .8 + ph) * 50}px)`;
+  });
+  $('fwm').style.opacity = .85 * Math.max(win(t, 2.3, 16.9, .5, .3), win(t, 18.9, 33.3, .5, .3));
+
+  // 0. logo d'ouverture puis revelation circulaire du blanc
+  if (t < 2.6) {
+    $('sc0').style.opacity = t < 2.45 ? 1 : 0;
+    $('sc0bg').style.transform = `scale(${lerp(1.08, 1, eo(pr(t, 0, 1.6)))})`;
+    ['k1', 'k2', 'k3'].forEach((id, i) => {
+      const p = pr(t, .12 + .14 * i, .7 + .14 * i);
+      $(id).style.opacity = cl(p * 2.5);
+      $(id).style.transform = `translateY(${(1 - eb(p)) * 30}px)`;
+    });
+    { const p = eo(pr(t, .55, 1.2)), m = $('sc0mot');
+      m.style.opacity = p; m.style.clipPath = `inset(-20% ${(1 - p) * 100}% -20% 0)`;
+      const q = eo(pr(t, .95, 1.6)); $('sc0tag').style.opacity = q; $('sc0tag').style.letterSpacing = `${lerp(30, 14, q)}px`; }
+    [['o0a', .2, -1, -1, 0], ['o0b', .32, 1, 1, 1], ['o0c', .44, 1, -1, 2], ['o0d', .56, -1, 1, 3]].forEach(([id, s, dx, dy, ph]) => {
+      const p = eo(pr(t, s, s + .8)), e = $(id);
+      e.style.opacity = cl(p * 2);
+      e.style.transform = `translate(${(1 - p) * dx * 260}px,${(1 - p) * dy * 180}px) ${flotte(t, ph, 12)} scale(${lerp(.7, 1, eb(pr(t, s, s + .8)))})`;
+    });
+    $('sc0logo').style.transform = `scale(${1 + .05 * pr(t, 1.2, 2.4)})`;
+    const r = eio(pr(t, 1.85, 2.45)) * 1250;
+    $('rond').style.width = $('rond').style.height = `${Math.max(10, r * 2)}px`;
+    $('rond').style.margin = `${-Math.max(5, r)}px 0 0 ${-Math.max(5, r)}px`;
+    $('rond').style.opacity = t > 1.85 ? 1 : 0;
+  } else $('sc0').style.opacity = 0;
+
+  // 1-2. accroche
+  if (flux('sc1', t, 1.95, 6.95, .3, .4)) {
+    tape(TW[0], t); tape(TW[1], t);
+    $('tw1').style.opacity = t < 4.45 ? 1 : 0;
+    $('tw2').style.opacity = t >= 4.35 ? 1 : 0;
+    ['o1a', 'o1b'].forEach((id, i) => { const p = eo(pr(t, 2.5 + i * .25, 3.3 + i * .25)), e = $(id); e.style.opacity = p * (1 - pr(t, 4.2, 4.6)); e.style.transform = `${flotte(t, i * 2, 14)} scale(${lerp(.6, 1, p)})`; });
+    { const e = $('o2box'), pin = eo(pr(t, 4.5, 5.1)), pout = ei(pr(t, 5.9, 6.6));
+      e.style.opacity = pr(t, 4.45, 4.6);
+      e.style.transform = `translate(${lerp(-320, 330, pin) + pout * 1500}px,${Math.sin(t * 2.2) * 8}px) rotate(${lerp(-18, 0, pin) + pout * 20}deg)`; }
+    { const e = $('o2scan'), p = eo(pr(t, 4.7, 5.3)); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * 300}px) ${flotte(t, 1, 12)}`; }
+    { const a = pop('pin', t, vt(3.05)), b = pop('pout', t, vt(3.95));
+      a.e.style.transform = a.tr; b.e.style.transform = b.tr;
+      a.e.style.opacity = cl(a.p * 2.5) * (1 - pr(t, 6.4, 6.8)); b.e.style.opacity = cl(b.p * 2.5) * (1 - pr(t, 6.5, 6.85)); }
+  }
+
+  // 3. probleme
+  if (flux('sc3', t, 6.6, 14.95, .45, .4)) {
+    { const p = eo(pr(t, 6.6, 7.4)), e = $('p3'); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * -260}px) rotate(${lerp(-6, -2, p)}deg) scale(${1 + .04 * pr(t, 7.4, 14.9)})`; }
+    { const a = pop('b3', t, vt(5.0)); a.e.style.transform = `${a.tr} rotate(3deg)`; }
+    [['n31', vt(8.35), -8], ['n32', vt(8.7), 5], ['n33', vt(9.05), -4], ['n34', vt(9.4), 7]].forEach(([id, s, rot], i) => {
+      const a = pop(id, t, s, .5, 40, .4); a.e.style.transform = `${a.tr} rotate(${rot + Math.sin(t * 2 + i) * 1.5}deg)`;
+    });
+    [2, 3, 4, 5].forEach(i => tape(TW[i], t));
+    const s = $('tw3d');
+    const ralenti = pr(t, vt(11.9), vt(12.5));
+    s.style.letterSpacing = `${-1.8 + ralenti * 5}px`;
+    s.style.filter = `blur(${ralenti * 1.4}px)`;
+    s.style.opacity = 1 - ralenti * .25;
+    { const p = pr(t, vt(10.9), vt(11.3)), e = $('lb3'); e.style.opacity = p; e.style.transform = `translateY(${(1 - eo(p)) * 20}px)`;
+      $('lb3f').style.width = `${37 * eo(pr(t, vt(10.95), vt(12.5)))}%`;
+      $('spin').style.transform = `rotate(${(t - vt(10.9)) * lerp(360, 60, pr(t, vt(11), vt(12.5)))}deg)`; }
+  }
+
+  // 4. collage
+  if (flux('sc4', t, 14.55, 17.25, .25, .35)) {
+    tape(TW[6], t);
+    const push = 1 + .06 * pr(t, 15.3, 16.85), sortie = ei(pr(t, 16.8, 17.25));
+    [['c41', 14.6], ['c43', 14.7], ['c42', 14.8], ['c44', 14.9], ['c45', 14.95], ['c46', 15.05], ['c47', 15.1], ['c48', 15.15], ['c49', 15.2]].forEach(([id, s], i) => {
+      const e = $(id);
+      const cx = parseFloat(e.style.left) + parseFloat(e.style.width) / 2 - 960, cy = parseFloat(e.style.top) + (e.offsetHeight || 200) / 2 - 540;
+      const p = eo(pr(t, s, s + .7)), f = lerp(1.9, 1, p) * push + sortie * .9;
+      e.style.opacity = cl(p * 2) * (1 - sortie);
+      e.style.transform = `translate(${cx * (f - 1)}px,${cy * (f - 1)}px) ${e.tagName === 'IMG' ? flotte(t, i, 10) : `rotate(${(i % 2 ? 1 : -1) * 2}deg)`}`;
+    });
+    $('tw4').style.opacity = 1 - sortie;
+  }
+
+  // 5. Meet NyvoraStock : ronds -> logo
+  if (flux('sc5', t, 16.95, 19.0, .3, .35)) {
+    const cx = 960 - 395, cy = 499;   // centre du logo dans le groupe (logo 190 px a gauche du mot)
+    [['r1', -120], ['r2', 0], ['r3', 120]].forEach(([id, dx], i) => {
+      const pin = pr(t, 17.0 + i * .08, 17.45 + i * .08), m = eio(pr(t, 17.5, 17.95)), e = $(id);
+      e.setAttribute('cx', 960 + dx * (1 - m) + (cx - 960) * m);
+      e.setAttribute('cy', cy + Math.sin(t * 6 + i) * 8 * (1 - m));
+      e.setAttribute('r', 46 * Math.max(.001, eb(pin)) * (1 - .7 * m));
+      e.style.opacity = cl(pin * 3) * (1 - m);
+    });
+    { const m = eo(pr(t, 17.6, 18.1)), l = $('sc5logo'); l.style.opacity = m; l.style.transform = `scale(${lerp(.5, 1, eb(m))}) rotate(${(1 - m) * -12}deg)`; }
+    tape(TW[7], t);
+    $('sc5grp').style.transform = `scale(${1 + .04 * pr(t, 18.0, 19.0)})`;
+  }
+
+  // 6. tableau de bord
+  if (flux('sc6', t, 18.75, 24.85, .4, .35)) {
+    tape(TW[8], t);
+    const pin = eo(pr(t, 18.8, 19.6)), push = .1 * eio(pr(t, 22.4, 24.8)), m = $('mon');
+    m.style.opacity = cl(pin * 1.5);
+    m.style.transform = `translateY(${(1 - pin) * 220}px) scale(${lerp(.9, 1, pin) + push})`;
+    { const a = pop('live', t, vt(20.9), .45, 0, .5); a.e.style.transform = a.tr; $('livedot').style.opacity = (t * 2) % 1 < .6 ? 1 : .25; }
+    const conv = eio(pr(t, 23.85, 24.45));
+    [['q1', vt(16.95)], ['q2', vt(17.85)], ['q3', vt(18.75)], ['q4', vt(19.55)]].forEach(([id, s], i) => {
+      const a = pop(id, t, s, .5, 36, .5), e = a.e;
+      const dx = 960 - (parseFloat(e.style.left) + 140), dy = 520 - (parseFloat(e.style.top) + 40);
+      e.style.opacity = cl(a.p * 2.5) * (1 - conv);
+      e.style.transform = `translate(${dx * conv}px,${dy * conv + Math.sin(t * 1.4 + i) * 8}px) ${a.tr} scale(${1 - .6 * conv})`;
+    });
+  }
+
+  // 7. saisie puis synchronisation
+  if (flux('sc7', t, 24.55, 29.95, .4, .35)) {
+    tape(TW[9], t); tape(TW[10], t);
+    const sortA = eio(pr(t, 26.45, 26.85));
+    { const p = eo(pr(t, 24.6, 25.3)), e = $('p7'); e.style.opacity = p * (1 - sortA); e.style.transform = `translateX(${(1 - p) * -200 - sortA * 700}px) rotate(-2deg)`; }
+    { const p = eo(pr(t, 24.8, 25.5)), e = $('f7'); e.style.opacity = p * (1 - sortA); e.style.transform = `translateX(${(1 - p) * 220 - sortA * 700}px)`; }
+    { const p = eio(pr(t, 25.35, 25.9)), s = $('souris');
+      s.style.opacity = pr(t, 25.3, 25.45) * (1 - sortA);
+      s.style.transform = `translate(${lerp(1700, 1362, p)}px,${lerp(900, 592, p)}px) scale(${t > 25.9 && t < 26.05 ? .85 : 1})`;
+      const o = pr(t, 25.95, 26.45), w = $('onde');
+      w.style.transform = `translate(1362px,592px) scale(${1 + o * 3})`; w.style.opacity = (t > 25.95 ? 1 - o : 0) * (1 - sortA); }
+    { const a = pop('plus24', t, 26.0, .5, 40, .5); a.e.style.opacity = cl(a.p * 2.5) * (1 - sortA); a.e.style.transform = `${a.tr} translateY(${-pr(t, 26.1, 26.5) * 40}px)`; }
+    const inB = eo(pr(t, 26.55, 27.15));
+    $('devs').style.opacity = inB;
+    ['d1', 'd2', 'd3'].forEach((id, i) => {
+      const e = $(id); e.style.transform = `translateX(${(1 - eo(pr(t, 26.55 + i * .1, 27.2 + i * .1))) * 500}px) translateY(${Math.sin(t * 1.2 + i) * 6}px)`;
+      const maj = t > 27.35 + i * .06, v = e.querySelector('.val');
+      v.textContent = maj ? '164' : '140';
+      v.style.color = maj ? '#0F9F8F' : '#172B55';
+      e.querySelector('.pill').style.boxShadow = maj && t < 27.9 + i * .06 ? '0 0 0 5px rgba(23,182,167,.35),0 18px 50px rgba(23,43,85,.16)' : '';
+    });
+    [['ring1', 27.25], ['ring2', 27.45]].forEach(([id, s]) => { const f = pr(t, s, s + .8), e = $(id); e.setAttribute('r', 60 + f * 520); e.style.opacity = t > s ? (1 - f) * .8 : 0; });
+    $('offl').style.opacity = pr(t, 27.2, 27.45) * (1 - pr(t, 28.75, 28.9));
+    { const a = pop('sync', t, 28.85, .45, 0, .6); a.e.style.transform = a.tr; }
+    { const a = pop('even', t, vt(26.95), .5, 30, .6); a.e.style.transform = a.tr; }
+  }
+
+  // 8. alertes
+  if (flux('sc8', t, 29.75, 33.25, .4, .35)) {
+    tape(TW[11], t); tape(TW[12], t);
+    { const p = eo(pr(t, 29.8, 30.4)), e = $('a8'); e.style.opacity = p * .95; e.style.transform = `translateY(${(1 - p) * 120}px)`; }
+    { const p = pr(t, 29.95, 30.45), e = $('cloche'), son = pr(t, 30.4, 31.6);
+      e.style.opacity = cl(p * 3);
+      e.style.transform = `translateY(${(1 - eb(p)) * -300}px) rotate(${Math.sin((t - 30.4) * 26) * 16 * (1 - son) * (t > 30.4 ? 1 : 0)}deg)`; }
+    { const p = eo(pr(t, 30.55, 31.05)), e = $('toast'), g = pr(t, vt(29.4), vt(29.9)) * (1 - pr(t, vt(30.4), vt(31)));
+      e.style.opacity = p;
+      e.style.transform = `translateX(${(1 - p) * 500}px) scale(${1 + .03 * g})`;
+      e.style.boxShadow = `0 30px 70px rgba(23,43,85,.25),0 0 0 ${1 + 5 * g}px rgba(229,72,77,${.08 + .3 * g})`; }
+  }
+
+  // 9. NyvoraStock|
+  if (flux('sc9', t, 32.95, 34.65, .3, .35)) { tape(TW[13], t); $('tw9').style.transform = `translateX(-50%) scale(${1 + .04 * pr(t, 33.2, 34.6)})`; }
+
+  // 10. fin sur les nuages
+  if (flux('sc10', t, 34.35, 41, .5, 0)) {
+    $('ciel').style.transform = `scale(${lerp(1.12, 1, eo(pr(t, 34.35, 40)))})`;
+    ['e1', 'e2', 'e3'].forEach((id, i) => { const p = pr(t, 34.45 + i * .13, 35.05 + i * .13); $(id).style.opacity = cl(p * 2.5); $(id).style.transform = `translateY(${(1 - eb(p)) * 30}px)`; });
+    { const p = eo(pr(t, 34.8, 35.4)), m = $('finmot'); m.style.opacity = p; m.style.clipPath = `inset(-20% ${(1 - p) * 100}% -20% 0)`; }
+    tape(TW[14], t);
+    [['f1', 36.0, -1], ['f2', 36.12, 1], ['f3', 36.24, -1], ['f4', 36.36, 1]].forEach(([id, s, dx], i) => {
+      const p = eo(pr(t, s, s + .8)), e = $(id); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * dx * 260}px) ${flotte(t, i, 12)} scale(${lerp(.6, 1, eb(pr(t, s, s + .8)))})`;
+    });
+    { const p = pr(t, 36.9, 37.4); $('cta').style.opacity = cl(p * 2); $('cta').style.transform = `translateX(-50%) translateY(${(1 - eo(p)) * 24}px) scale(${lerp(.8, 1, eb(p))})`; }
+    $('blanc').style.opacity = eio(pr(t, 39.55, 40));
+  }
+
+  // onglets de chapitres (format vertical)
+  if (MODE === 'v') {
+    let c = CHAP.findIndex(([a, b]) => t >= a && t < b); if (c < 0) c = 3;
+    for (let i = 0; i < 4; i++) {
+      const e = $('tb' + i), act = i === c;
+      e.style.background = act ? '#0B0F16' : '#FFFFFF';
+      e.style.color = act ? '#FFFFFF' : '#0B0F16';
+      e.style.boxShadow = act ? '0 12px 30px rgba(11,15,22,.35)' : '0 8px 24px rgba(23,43,85,.12)';
+    }
+    const [a, b] = CHAP[c];
+    $('tete').style.left = `${c * 244 + 10 + 212 * pr(t, a, b)}px`;
+    $('vglow').style.opacity = .8 + .2 * Math.sin(t * 1.5);
+    const s = SOUS_TITRES.findIndex((_, i) => t >= P[i][0] - .1 && t < P[i][1] + .35), st = $('vsub');
+    if (s >= 0) {
+      if (st.dataset.i !== String(s)) { st.textContent = SOUS_TITRES[s]; st.dataset.i = s; }
+      st.style.opacity = win(t, P[s][0] - .1, P[s][1] + .35, .15, .2);
+      st.style.transform = `translateY(${(1 - eo(pr(t, P[s][0] - .1, P[s][0] + .15))) * 14}px)`;
+    } else st.style.opacity = 0;
+  }
+}
+
+// evenements sonores (lus par le script de mixage) : frappes, whooshs, pops, clochette
+function sfx() {
+  const clics = [];
+  TW.forEach(it => { const n = it.txt.length; for (let i = 0; i < n; i++) if (it.txt[i] !== ' ') clics.push(+(it.a + (i + 1) / n * (it.b - it.a)).toFixed(3)); });
+  return {clics, whoosh: [1.9, 6.6, 14.55, 16.95, 18.75, 24.55, 26.5, 29.75, 32.95, 34.35],
+    pops: [.25, .4, .55, .7, vt(3.05), vt(3.95), vt(5.0), vt(8.35), vt(8.7), vt(9.05), vt(9.4), 14.65, 14.95, 15.2, 17.05, 17.15, 17.25,
+      vt(16.95), vt(17.85), vt(18.75), vt(19.55), vt(20.9), 26.0, 27.35, 28.85, vt(26.95), 30.6, 36.05, 36.3, 36.95],
+    cloche: [30.4], impact: [.12, 17.62, 34.5]};
+}
+
+document.fonts.ready.then(async () => {
+  const urls = new Set();
+  document.querySelectorAll('img').forEach(i => urls.add(i.src));
+  document.querySelectorAll('*').forEach(el => { const m = getComputedStyle(el).backgroundImage.match(/url\("?(.*?)"?\)/); if (m) urls.add(m[1]); });
+  await Promise.all([...urls].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); }));
+  render(0);
+  window.pret = true;
+});
+</script>
+</body>
+</html>

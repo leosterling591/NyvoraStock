@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NyvoraStock - video de marque</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#081528}
+body{position:relative;font-family:'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;opacity:0}
+.blob{position:absolute;left:0;top:0;border-radius:50%}
+.grille{position:absolute;inset:0;background-image:linear-gradient(rgba(91,147,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(91,147,219,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%)}
+.centre-col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mot{margin-top:34px;font-size:120px;font-weight:700;letter-spacing:-2.5px;line-height:1.05}
+.tag{margin-top:22px;padding-left:14px;font-size:30px;font-weight:600;letter-spacing:14px;color:#1FC7B6}
+.chip{position:absolute;left:110px;top:84px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:600;letter-spacing:4px;color:#9FC2EA;text-transform:uppercase}
+.chip b{color:#1FC7B6;font-weight:700}
+.chip i{display:block;width:34px;height:3px;background:#1FC7B6;border-radius:2px}
+.h1{font-size:70px;font-weight:700;letter-spacing:-1.4px;line-height:1.1}
+.h2{margin-top:14px;font-size:48px;font-weight:700;letter-spacing:-.8px;line-height:1.12}
+.grad{background:linear-gradient(90deg,#6FA8F0 0%,#1FC7B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:28px;line-height:1.45;color:#B9CCE6}
+.puces{margin-top:40px}
+.puce{display:flex;align-items:center;gap:18px;margin-top:20px;font-size:29px;color:#EAF2FF}
+.puce i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(31,199,182,.16);border:2px solid #1FC7B6;font-style:normal;font-size:19px;font-weight:700;color:#1FC7B6}
+.carte{position:absolute;border-radius:16px;background-repeat:no-repeat;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
+.verre{position:absolute;background:rgba(8,21,40,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pills{display:flex;gap:14px;margin-top:22px}
+.pills span{font-size:22px;font-weight:600;color:#DFF7F4;background:rgba(31,199,182,.14);border:1px solid rgba(31,199,182,.55);border-radius:999px;padding:9px 20px}
+.q{position:absolute;left:180px;padding-left:36px;border-left:6px solid #1FC7B6;font-size:64px;font-weight:600;line-height:1.12;letter-spacing:-.8px;color:#EAF2FF}
+.q span{color:#7FB2EE}
+</style>
+</head>
+<body>
+
+<div id="fond" style="position:absolute;inset:0;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 42%,#173F6E 0%,#0F2747 45%,#081528 100%)"></div>
+  <div id="blobA" class="blob" style="width:900px;height:900px;background:radial-gradient(circle,rgba(31,199,182,.26) 0%,rgba(31,199,182,0) 68%)"></div>
+  <div id="blobB" class="blob" style="width:1100px;height:1100px;background:radial-gradient(circle,rgba(62,123,214,.30) 0%,rgba(62,123,214,0) 68%)"></div>
+  <div class="grille"></div>
+</div>
+
+<!-- 1. Logo -->
+<div id="s1" class="scene">
+  <div id="s1g" class="centre-col">
+    <svg viewBox="0 0 120 100" width="240" height="200" style="overflow:visible">
+      <path id="c1" d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/>
+      <path id="c2" d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63" stroke="#3C6DA6" stroke-width="1.2"/>
+      <path id="c3" d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/>
+    </svg>
+    <div id="s1mot" class="mot">Nyvora<span style="color:#3E95EA">Stock</span></div>
+    <div id="s1tag" class="tag">SMART INVENTORY</div>
+  </div>
+</div>
+
+<!-- 2. Accroche -->
+<div id="s2" class="scene">
+  <div class="q" id="q1" style="top:384px">Ruptures de stock <span>imprévues ?</span></div>
+  <div class="q" id="q2" style="top:504px">Inventaires <span>interminables ?</span></div>
+  <div class="q" id="q3" style="top:624px">Chiffres éparpillés <span>dans des cahiers ?</span></div>
+  <div id="s2fin" class="centre-col">
+    <div class="h1" style="font-size:108px;letter-spacing:-2.5px">Passez à <span class="grad">NyvoraStock.</span></div>
+    <div class="sub" style="margin-top:26px;font-size:32px">La gestion de stock simple, rapide et fiable.</div>
+  </div>
+</div>
+
+<!-- 3. Ordinateur -->
+<div id="s3" class="scene">
+  <div id="s3titre" style="position:absolute;left:0;right:0;top:92px;text-align:center">
+    <div class="h1" style="font-size:66px">Tout votre stock. <span class="grad">En temps réel.</span></div>
+    <div class="sub" style="margin-top:12px">Un tableau de bord clair, pensé pour les commerces et les PME.</div>
+  </div>
+  <div id="s3pc" style="position:absolute;inset:0;transform-origin:960px 609.5px">
+    <div id="s3pc3d" style="position:absolute;inset:0;perspective:1800px">
+      <div style="position:absolute;left:392px;top:282px;width:1136px;height:655px;background:#0B0F16;border:2px solid #2A3547;border-radius:26px 26px 6px 6px;box-shadow:0 60px 120px rgba(0,0,0,.55)">
+        <img src="../visuels/02-tableau-de-bord.png" style="position:absolute;left:16px;top:16px;width:1100px;height:619px;border-radius:6px">
+      </div>
+      <div style="position:absolute;left:282px;top:937px;width:1356px;height:30px;background:linear-gradient(#C9D2DE,#8E9AAB);border-radius:0 0 34px 34px;box-shadow:0 30px 60px rgba(0,0,0,.5)">
+        <div style="width:240px;height:12px;margin:0 auto;background:#7D8899;border-radius:0 0 12px 12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Tableau de bord -->
+<div id="s4" class="scene">
+  <div id="s4cam" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:100% 22%">
+    <img src="../visuels/02-tableau-de-bord.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+    <div id="s4kpi" class="carte" style="left:1098.6px;top:163.2px;width:387.6px;height:95.5px;border-radius:13px;box-shadow:none;background-image:url(../visuels/02-tableau-de-bord.png);background-size:1920px 1080px;background-position:-1098.6px -163.2px"></div>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,21,40,0) 55%,rgba(8,21,40,.6) 100%)"></div>
+  <div id="s4panneau" class="verre" style="left:96px;bottom:84px;width:1010px;padding:32px 40px 34px">
+    <div class="chip" style="position:static"><i></i><b>01</b>&nbsp;Tableau de bord</div>
+    <div class="h2">Vos chiffres clés, <span class="grad">en un coup d'œil.</span></div>
+    <div class="pills"><span id="p41">Valeur du stock en FCFA</span><span id="p42">Ventes du jour</span><span id="p43">Bénéfice potentiel</span></div>
+  </div>
+</div>
+
+<!-- 5. Produits & mouvements -->
+<div id="s5" class="scene">
+  <div class="chip" id="s5chip"><i></i><b>02</b>&nbsp;Produits &amp; mouvements</div>
+  <div style="position:absolute;left:110px;top:300px;width:740px">
+    <div id="s5h" class="h1">Entrées &amp; sorties<br><span class="grad">en quelques clics.</span></div>
+    <div class="puces">
+      <div class="puce" id="s5b1"><i>✓</i>Stock mis à jour instantanément</div>
+      <div class="puce" id="s5b2"><i>✓</i>Seuils min / max par produit</div>
+      <div class="puce" id="s5b3"><i>✓</i>Historique complet en FCFA</div>
+    </div>
+  </div>
+  <div class="carte" id="s5a" style="left:900px;top:170px;width:900px;height:345px;background-color:#fff;background-image:url(../visuels/03-produits.png);background-size:2081.4px 1170.8px;background-position:-313.5px -231.8px"></div>
+  <div class="carte" id="s5b" style="left:1040px;top:455px;width:720px;height:396px;background-color:#fff;background-image:url(../visuels/05-entree-stock.png);background-size:1746.3px 982.3px;background-position:-263px -149.1px"></div>
+</div>
+
+<!-- 6. Alertes & previsions -->
+<div id="s6" class="scene">
+  <div class="chip" id="s6chip"><i></i><b>03</b>&nbsp;Alertes &amp; prévisions</div>
+  <div class="carte" id="s6a" style="left:110px;top:250px;width:900px;height:274px;background-color:#fff;background-image:url(../visuels/06-alertes.png);background-size:2002.7px 1126.5px;background-position:-301.6px -225.4px"></div>
+  <div class="carte" id="s6b" style="left:170px;top:585px;width:900px;height:132px;background-color:#F0F4F9;background-image:url(../visuels/07-previsions.png);background-size:1638.2px 921.5px;background-position:-246.7px -75.6px"></div>
+  <div style="position:absolute;left:1150px;top:290px;width:700px">
+    <div id="s6h" class="h1">Anticipez<br><span class="grad">les ruptures.</span></div>
+    <div class="puces">
+      <div class="puce" id="s6b1"><i>✓</i>Alertes stock faible et surstockage</div>
+      <div class="puce" id="s6b2"><i>✓</i>Quantités à commander calculées</div>
+      <div class="puce" id="s6b3"><i>✓</i>Notifications en temps réel</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. Statistiques -->
+<div id="s7" class="scene">
+  <div class="chip" id="s7chip"><i></i><b>04</b>&nbsp;Statistiques</div>
+  <div id="s7titre" style="position:absolute;left:110px;top:150px;width:1700px">
+    <div class="h1" style="font-size:62px">Des chiffres clairs <span class="grad">pour décider vite.</span></div>
+    <div class="sub" style="margin-top:10px">Top produits, clients et catégories, mis à jour en temps réel.</div>
+  </div>
+  <div class="carte" id="s7t1" style="left:110px;top:330px;width:554.4px;height:101px;border-radius:14px;background-image:url(../visuels/04-statistiques.png);background-size:2037.6px 1146.2px;background-position:-306.9px -173.2px"></div>
+  <div class="carte" id="s7t2" style="left:682px;top:330px;width:555.3px;height:101px;border-radius:14px;background-image:url(../visuels/04-statistiques.png);background-size:2037.6px 1146.2px;background-position:-878.8px -173.2px"></div>
+  <div class="carte" id="s7t3" style="left:1255.3px;top:330px;width:554.6px;height:101px;border-radius:14px;background-image:url(../visuels/04-statistiques.png);background-size:2037.6px 1146.2px;background-position:-1452.2px -173.2px"></div>
+  <div class="carte" id="s7b" style="left:110px;top:458px;width:1700px;height:420px;background-color:#0B1222;background-image:url(../visuels/04-statistiques.png);background-size:2037.6px 1146.2px;background-position:-306.9px -297.4px"></div>
+</div>
+
+<!-- 8. Multi-postes -->
+<div id="s8" class="scene">
+  <div class="chip" id="s8chip"><i></i><b>05</b>&nbsp;Multi-postes</div>
+  <div style="position:absolute;left:110px;top:330px;width:760px">
+    <div id="s8h" class="h1">Plusieurs postes.<br><span class="grad">Une seule base.</span></div>
+    <div id="s8sub" class="sub" style="margin-top:28px;width:680px">Tous vos postes synchronisés en temps réel, même en cas de coupure réseau.</div>
+  </div>
+  <svg width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible">
+    <circle id="halo" cx="1400" cy="560" r="88" fill="none" stroke="#1FC7B6" stroke-width="3" opacity="0"/>
+    <g stroke-width="3.5" stroke-linecap="round">
+      <line id="l1" data-len="" x1="1400" y1="560" x2="1110" y2="330" stroke="#3E7BD6"/>
+      <line id="l2" data-len="" x1="1400" y1="560" x2="1715" y2="350" stroke="#3E7BD6"/>
+      <line id="l3" data-len="" x1="1400" y1="560" x2="1720" y2="790" stroke="#3E7BD6"/>
+      <line id="l4d" x1="1400" y1="560" x2="1100" y2="800" stroke="#F5A524" stroke-dasharray="12 14" opacity="0"/>
+      <line id="l4" data-len="" x1="1400" y1="560" x2="1100" y2="800" stroke="#3E7BD6"/>
+    </g>
+    <g fill="#1FC7B6" stroke="rgba(31,199,182,.35)" stroke-width="8">
+      <circle id="d00" r="7" opacity="0"/><circle id="d01" r="7" opacity="0"/>
+      <circle id="d10" r="7" opacity="0"/><circle id="d11" r="7" opacity="0"/>
+      <circle id="d20" r="7" opacity="0"/><circle id="d21" r="7" opacity="0"/>
+      <circle id="d30" r="7" opacity="0"/><circle id="d31" r="7" opacity="0"/>
+    </g>
+    <g id="srv" opacity="0">
+      <circle r="88" fill="#10325A" stroke="#1FC7B6" stroke-width="3"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="3.2" stroke-linejoin="round">
+        <rect x="-30" y="-34" width="60" height="18" rx="4"/><rect x="-30" y="-9" width="60" height="18" rx="4"/><rect x="-30" y="16" width="60" height="18" rx="4"/>
+      </g>
+      <g fill="#1FC7B6"><circle cx="18" cy="-25" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="18" cy="25" r="3"/></g>
+      <text y="132" text-anchor="middle" font-size="26" font-weight="700" fill="#EAF2FF">Poste Serveur</text>
+    </g>
+    <g id="n1" opacity="0">
+      <circle r="62" fill="#0F2747" stroke="#5B93DB" stroke-width="2.5"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-18" width="48" height="31" rx="4"/><path d="M-33 21 H33"/></g>
+      <text y="102" text-anchor="middle" font-size="24" font-weight="600" fill="#DCE8F8">Caisse</text>
+    </g>
+    <g id="n2" opacity="0">
+      <circle r="62" fill="#0F2747" stroke="#5B93DB" stroke-width="2.5"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-18" width="48" height="31" rx="4"/><path d="M-33 21 H33"/></g>
+      <text y="102" text-anchor="middle" font-size="24" font-weight="600" fill="#DCE8F8">Magasin</text>
+    </g>
+    <g id="n3" opacity="0">
+      <circle r="62" fill="#0F2747" stroke="#5B93DB" stroke-width="2.5"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-18" width="48" height="31" rx="4"/><path d="M-33 21 H33"/></g>
+      <text y="102" text-anchor="middle" font-size="24" font-weight="600" fill="#DCE8F8">Bureau</text>
+    </g>
+    <g id="n4" opacity="0">
+      <circle r="62" fill="#0F2747" stroke="#5B93DB" stroke-width="2.5"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-18" width="48" height="31" rx="4"/><path d="M-33 21 H33"/></g>
+      <text y="102" text-anchor="middle" font-size="24" font-weight="600" fill="#DCE8F8">Portable</text>
+      <g id="offline" opacity="0" transform="translate(0 -98)"><rect x="-78" y="-20" width="156" height="40" rx="20" fill="rgba(245,165,36,.16)" stroke="#F5A524" stroke-width="2"/><text y="8" text-anchor="middle" font-size="21" font-weight="700" fill="#F7B955">Hors ligne</text></g>
+      <g id="online" opacity="0" transform="translate(0 -98)"><rect x="-90" y="-20" width="180" height="40" rx="20" fill="rgba(31,199,182,.16)" stroke="#1FC7B6" stroke-width="2"/><text y="8" text-anchor="middle" font-size="21" font-weight="700" fill="#5FE0D2">Synchronisé ✓</text></g>
+    </g>
+  </svg>
+</div>
+
+<!-- 9. Carte de fin -->
+<div id="s9" class="scene">
+  <div class="centre-col">
+    <svg viewBox="0 0 120 100" width="220" height="183" style="overflow:visible">
+      <path id="e1" d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/>
+      <path id="e2" d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63" stroke="#3C6DA6" stroke-width="1.2"/>
+      <path id="e3" d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/>
+    </svg>
+    <div id="s9mot" class="mot" style="margin-top:30px;font-size:112px">Nyvora<span style="color:#3E95EA">Stock</span></div>
+    <div id="s9tag" class="tag">SMART INVENTORY</div>
+    <div id="s9slogan" style="margin-top:56px;font-size:48px;font-weight:500;color:#EAF2FF">Votre stock, sous contrôle.</div>
+    <div id="s9liste" style="margin-top:22px;font-size:25px;letter-spacing:1px;color:#9FB6D6">Stock · Ventes · Clients · Alertes · Multi-postes</div>
+  </div>
+</div>
+
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%)"></div>
+<div id="wm" style="position:absolute;right:64px;bottom:46px;display:flex;align-items:center;gap:12px;opacity:0">
+  <svg viewBox="0 0 120 100" width="46" height="38"><path d="M60 6 L112 50 L90 50 L60 24 L30 50 L8 50 Z" fill="#5B93DB"/><path d="M60 32 L112 76 L90 76 L60 50 L30 76 L8 76 Z" fill="#173A63" stroke="#3C6DA6" stroke-width="2"/><path d="M60 58 L92 86 L78 86 L60 70 L42 86 L28 86 Z" fill="#17B6A7"/></svg>
+  <span style="font-size:27px;font-weight:700;letter-spacing:-.4px">Nyvora<span style="color:#3E95EA">Stock</span></span>
+</div>
+<div id="noir" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const win = (t, a, b, fi, fo) => (t <= a || t >= b) ? 0 : Math.min(fi ? cl((t - a) / fi) : 1, fo ? cl((b - t) / fo) : 1);
+
+function rev(id, t, s, d = .7, dy = 36, dx = 0) {
+  const p = eo(pr(t, s, s + d)), e = $(id);
+  e.style.opacity = p;
+  e.style.transform = `translate(${(1 - p) * dx}px,${(1 - p) * dy}px)`;
+}
+function chevrons(ids, t, s0) {
+  ids.forEach((id, i) => {
+    const p = pr(t, s0 + .22 * i, s0 + .22 * i + .75), e = $(id);
+    e.style.opacity = cl(p * 2.2);
+    e.style.transform = `translateY(${(1 - eb(p)) * 34}px)`;
+  });
+}
+function motLogo(idMot, idTag, t, s) {
+  const p = eo(pr(t, s, s + .8)), m = $(idMot);
+  m.style.opacity = p;
+  m.style.clipPath = `inset(-20% ${(1 - p) * 100}% -20% 0)`;
+  m.style.transform = `translateY(${(1 - p) * 14}px)`;
+  const q = eo(pr(t, s + .6, s + 1.5)), g = $(idTag);
+  g.style.opacity = q;
+  g.style.letterSpacing = `${lerp(34, 14, q)}px`;
+}
+
+// [debut, fin, fondu entree, fondu sortie] de chaque scene (secondes)
+const SCENES = {s1: [0, 4.4, 0, .4], s2: [4.1, 8.95, .35, .4], s3: [8.55, 13.8, .35, .15], s4: [13.5, 18.35, .15, .4],
+  s5: [17.95, 22.75, .4, .4], s6: [22.35, 26.95, .4, .4], s7: [26.55, 30.95, .4, .4], s8: [30.55, 34.95, .4, .4], s9: [34.55, 41, .4, 0]};
+const NOEUDS = {srv: [1400, 560], n1: [1110, 330], n2: [1715, 350], n3: [1720, 790], n4: [1100, 800]};
+
+function render(t) {
+  for (const [id, [a, b, fi, fo]] of Object.entries(SCENES)) $(id).style.opacity = win(t, a, b, fi, fo);
+  $('blobA').style.transform = `translate(${-160 + Math.sin(t * .23) * 170}px,${330 + Math.cos(t * .19) * 120}px)`;
+  $('blobB').style.transform = `translate(${1050 + Math.cos(t * .17) * 180}px,${-330 + Math.sin(t * .21) * 140}px)`;
+  $('wm').style.opacity = .9 * Math.max(win(t, 9.8, 12.8, .4, .3), win(t, 18.3, 26.95, .4, .4), win(t, 30.9, 34.95, .4, .4));
+  $('noir').style.opacity = eio(pr(t, 39, 40));
+
+  // 1. Logo
+  chevrons(['c1', 'c2', 'c3'], t, .25);
+  motLogo('s1mot', 's1tag', t, 1.25);
+  $('s1g').style.transform = `scale(${1 + .06 * eio(pr(t, 3.2, 4.4))})`;
+
+  // 2. Accroche
+  [['q1', 4.45], ['q2', 5.1], ['q3', 5.75]].forEach(([id, s]) => {
+    const p = eo(pr(t, s, s + .6)), o = eio(pr(t, 6.85, 7.35)), e = $(id);
+    e.style.opacity = p * (1 - o);
+    e.style.transform = `translate(${(1 - p) * -50}px,${-o * 40}px)`;
+  });
+  { const p = eo(pr(t, 7.3, 8.05)), f = $('s2fin');
+    f.style.opacity = p;
+    f.style.transform = `scale(${lerp(.92, 1, p) + .025 * pr(t, 8.05, 8.95)})`; }
+
+  // 3. Ordinateur puis zoom dans l'ecran
+  { const pin = eo(pr(t, 8.6, 10.1)), pc = $('s3pc3d');
+    pc.style.opacity = cl(pr(t, 8.6, 9.2));
+    pc.style.transform = `translateY(${(1 - pin) * 170}px) rotateX(${(1 - pin) * 16}deg)`;
+    const push = .03 * pr(t, 10.1, 12.9), z = eio(pr(t, 12.9, 13.65));
+    $('s3pc').style.transform = `translateY(${-69.5 * z}px) scale(${lerp(1 + push, 1.7455, z)})`;
+    const ph = eo(pr(t, 8.95, 9.7)), ho = pr(t, 12.5, 12.9), h = $('s3titre');
+    h.style.opacity = ph * (1 - ho);
+    h.style.transform = `translateY(${(1 - ph) * 30 - ho * 30}px)`; }
+
+  // 4. Tableau de bord
+  $('s4cam').style.transform = `scale(${1 + .17 * eio(pr(t, 13.65, 18.35))})`; // a 1.17 la barre laterale sort du cadre, tout le contenu reste visible
+  { const p = eo(pr(t, 15, 15.6)), k = $('s4kpi');
+    k.style.transform = `translateY(${-8 * p}px) scale(${1 + .12 * p})`;
+    k.style.boxShadow = `0 ${24 * p}px ${60 * p}px rgba(0,0,0,${.45 * p}),0 0 0 ${3 * p}px rgba(31,199,182,${.9 * p}),0 0 ${44 * p}px rgba(31,199,182,${.5 * p})`; }
+  rev('s4panneau', t, 14.1, .8, 40);
+  [['p41', 14.75], ['p42', 15.1], ['p43', 15.45]].forEach(([id, s]) => rev(id, t, s, .5, 16));
+
+  // 5. Produits & mouvements
+  rev('s5chip', t, 18.15, .6, 0, -30);
+  rev('s5h', t, 18.3, .8, 40);
+  [['s5b1', 18.95], ['s5b2', 19.25], ['s5b3', 19.55]].forEach(([id, s]) => rev(id, t, s, .55, 0, -30));
+  { const pa = eo(pr(t, 18.25, 19.2)), pb = eo(pr(t, 18.6, 19.55));
+    $('s5a').style.opacity = pa;
+    $('s5a').style.transform = `translate(${(1 - pa) * 150}px,${Math.sin(t * .9) * 5}px)`;
+    $('s5b').style.opacity = pb;
+    $('s5b').style.transform = `translate(${(1 - pb) * 170}px,${Math.sin(t * .9 + 1.4) * 6}px)`; }
+
+  // 6. Alertes & previsions
+  rev('s6chip', t, 22.75, .6, 0, -30);
+  { const pa = eo(pr(t, 22.7, 23.6)), pb = eo(pr(t, 23.05, 23.95));
+    $('s6a').style.opacity = pa;
+    $('s6a').style.transform = `translate(${(1 - pa) * -150}px,${Math.sin(t * .9) * 5}px)`;
+    $('s6b').style.opacity = pb;
+    $('s6b').style.transform = `translate(${(1 - pb) * -170}px,${Math.sin(t * .9 + 1.4) * 6}px)`; }
+  rev('s6h', t, 22.95, .8, 40);
+  [['s6b1', 23.6], ['s6b2', 23.9], ['s6b3', 24.2]].forEach(([id, s]) => rev(id, t, s, .55, 0, 30));
+
+  // 7. Statistiques (le graphique se revele de bas en haut : les barres "poussent")
+  rev('s7chip', t, 26.95, .6, 0, -30);
+  rev('s7titre', t, 27.05, .8, 30);
+  [['s7t1', 27.4], ['s7t2', 27.55], ['s7t3', 27.7]].forEach(([id, s]) => rev(id, t, s, .6, 40));
+  { const p = eio(pr(t, 27.9, 29)), c = $('s7b');
+    c.style.opacity = cl(pr(t, 27.8, 28.1));
+    c.style.clipPath = `inset(${(1 - p) * 100}% 0 0 0 round 16px)`; }
+
+  // 8. Multi-postes
+  rev('s8chip', t, 30.95, .6, 0, -30);
+  rev('s8h', t, 31.05, .8, 40);
+  rev('s8sub', t, 31.5, .7, 24);
+  { const [sx, sy] = NOEUDS.srv;
+    [['srv', 31.2], ['n1', 31.55], ['n2', 31.7], ['n3', 31.85], ['n4', 32]].forEach(([id, s]) => {
+      const p = pr(t, s, s + .6), g = $(id), [x, y] = NOEUDS[id];
+      g.style.opacity = cl(p * 2);
+      g.setAttribute('transform', `translate(${x} ${y}) scale(${Math.max(.001, eb(p))})`);
+    });
+    [['l1', 31.5], ['l2', 31.65], ['l3', 31.8]].forEach(([id, s]) => { const e = $(id); e.style.strokeDashoffset = e.dataset.len * (1 - eio(pr(t, s, s + .7))); });
+    $('l4d').style.opacity = pr(t, 32.1, 32.4) * (1 - pr(t, 33, 33.3));
+    { const e = $('l4'); e.style.strokeDashoffset = e.dataset.len * (1 - eio(pr(t, 33, 33.6))); }
+    $('offline').style.opacity = pr(t, 32.15, 32.45) * (1 - pr(t, 33, 33.2));
+    $('online').style.opacity = pr(t, 33.1, 33.4);
+    [['n1', 32.2], ['n2', 32.3], ['n3', 32.4], ['n4', 33.6]].forEach(([id, s], i) => {
+      const [x, y] = NOEUDS[id], on = pr(t, s, s + .3);
+      for (let k = 0; k < 2; k++) {
+        const f = (((t - s) * .75 + k * .5) % 1 + 1) % 1, ff = k === 0 ? f : 1 - f, d = $(`d${i}${k}`);
+        d.setAttribute('cx', lerp(sx, x, ff));
+        d.setAttribute('cy', lerp(sy, y, ff));
+        d.style.opacity = on * Math.sin(Math.PI * f);
+      }
+    });
+    const f = (((t - 31.6) * .6) % 1 + 1) % 1, h = $('halo');
+    h.setAttribute('r', 88 + 40 * f);
+    h.style.opacity = t > 31.6 ? (1 - f) * .6 : 0; }
+
+  // 9. Carte de fin
+  chevrons(['e1', 'e2', 'e3'], t, 34.75);
+  motLogo('s9mot', 's9tag', t, 35.6);
+  rev('s9slogan', t, 36.7, .8, 24);
+  rev('s9liste', t, 37.2, .8, 18);
+}
+
+document.querySelectorAll('line[data-len]').forEach(l => {
+  const len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
+  l.dataset.len = len;
+  l.style.strokeDasharray = len;
+  l.style.strokeDashoffset = len;
+});
+
+window.pret = false;
+(async () => {
+  const urls = new Set([...document.querySelectorAll('img')].map(i => i.src));
+  document.querySelectorAll('.carte').forEach(c => {
+    const m = getComputedStyle(c).backgroundImage.match(/url\("?(.*?)"?\)/);
+    if (m) urls.add(m[1]);
+  });
+  await Promise.all([...urls].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); }));
+  await document.fonts.ready;
+  render(0);
+  window.pret = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Chloe     duree  9.8 s | parole  9.7 s | 18 pauses | hauteur mediane  250 Hz | crete  -1.7 dBFS
+Elena     duree  9.8 s | parole  9.7 s | 11 pauses | hauteur mediane  216 Hz | crete  -1.1 dBFS
+Isabella  duree 11.0 s | parole 10.8 s | 19 pauses | hauteur mediane  158 Hz | crete  -2.4 dBFS

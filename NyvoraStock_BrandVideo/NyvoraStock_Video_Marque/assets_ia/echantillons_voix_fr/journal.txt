@@ -1,0 +1,5 @@
+couts : 0.05 credits | 0.05 credits | 0.05 credits
+Elodie : ECHEC Error: Voice preset is not available for Qwen Audio
+Celine : ECHEC Error: Voice preset is not available for Qwen Audio
+Giselle : ECHEC Error: Voice preset is not available for Qwen Audio
+solde : fotso.gildas@ictuniversity.edu.cm — free plan, 1.37 credits

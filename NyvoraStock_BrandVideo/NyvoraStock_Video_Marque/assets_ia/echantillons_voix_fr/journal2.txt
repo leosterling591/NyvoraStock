@@ -1,0 +1,13 @@
+Kiki : refusee (Error: Voice preset is not available for Qwen Audio)
+Amanda : refusee (Error: Voice preset is not available for Qwen Audio)
+Karen : refusee (Error: Voice preset is not available for Qwen Audio)
+Linda : refusee (Error: Voice preset is not available for Qwen Audio)
+Lucy : refusee (Error: Voice preset is not available for Qwen Audio)
+Liza : refusee (Error: Voice preset is not available for Qwen Audio)
+Olena : refusee (Error: Voice preset is not available for Qwen Audio)
+Anika : refusee (Error: Voice preset is not available for Qwen Audio)
+Isabella : OK -> echantillon_Isabella
+Chloe : OK -> echantillon_Chloe
+Elena : OK -> echantillon_Elena
+compatibles : Isabella, Chloe, Elena
+solde : fotso.gildas@ictuniversity.edu.cm — free plan, 1.22 credits

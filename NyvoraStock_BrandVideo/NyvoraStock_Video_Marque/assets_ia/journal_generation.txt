@@ -1,0 +1,33 @@
+voix_off : ok (wav) job=004c0c8d-9ac3-439b-b740-c446adc9283d
+musique : ECHEC -> [
+  {
+    "created_at": "2026-09-25T06:39:02.269787Z",
+    "display_name": "Sonilo Music",
+    "id": "39e4049d-45c6-4890-be2e-bfe57b5b81fb",
+    "job_type": "sonilo_music",
+    "min_result_url": null,
+    "params": {
+      "duration": 50,
+      "prompt": "Modern upbeat tech brand commercial music, light electronic pop, soft plucks and warm pads, gentle driving beat, optimistic and clean, no vocals, builds up and resolves with a clear ending"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Jn4fRorDdRAiMzGPc0mzT0QaSM/hf_20260925_063902_39e4049d-45c6-4890-be2e-bfe57b5b81fb.m4
+obj_carton : ECHEC -> Error: {"error_type":"job_minimum_basic_plan_required"}
+obj_scanner : ECHEC -> Error: {"error_type":"job_minimum_basic_plan_required"}
+obj_graphique : ECHEC -> Error: {"error_type":"job_minimum_basic_plan_required"}
+obj_cloche : ECHEC -> Error: {"error_type":"job_minimum_basic_plan_required"}
+obj_pieces : ECHEC -> Error: {"error_type":"job_minimum_basic_plan_required"}
+photo_probleme : ok (webp) job=34432065-7f5b-44ba-a6ef-b52d4fe3d7aa
+photo_solution : ok (webp) job=b6aa3c05-c2aa-4a42-95c7-15d085832a09
+photo_entrepot : ok (webp) job=992bf900-05fa-4843-82b1-530b9e35b7d0
+photo_equipe : ok (webp) job=08fd5ed4-c8ae-4624-a6ea-1c8b1111a236
+solde : fotso.gildas@ictuniversity.edu.cm — free plan, 4.27 credits
+musique : recuperee (m4a)
+obj_carton : ok (z_image, webp)
+obj_scanner : ok (z_image, webp)
+obj_graphique : ok (z_image, webp)
+obj_cloche : ok (z_image, webp)
+obj_pieces : ok (z_image, webp)
+solde : fotso.gildas@ictuniversity.edu.cm — free plan, 3.52 credits
+voix_off_fr : ok (wav) voix=Hélène (fr)
+voix_off_fr : ok (mp3) voix=Elena
+voix_off_fr : resultat complet recupere (wav) voix=Elena

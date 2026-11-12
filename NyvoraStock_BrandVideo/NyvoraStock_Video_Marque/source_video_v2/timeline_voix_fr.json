@@ -1,0 +1,190 @@
+{
+ "duree_voix": 38.32,
+ "phrases": [
+  {
+   "debut": 0.02,
+   "fin": 2.37,
+   "texte": "Chaque jour, votre commerce bouge.",
+   "propositions": [
+    {
+     "debut": 0.02,
+     "fin": 0.67,
+     "texte": "Chaque jour,"
+    },
+    {
+     "debut": 0.96,
+     "fin": 2.37,
+     "texte": "votre commerce bouge."
+    }
+   ]
+  },
+  {
+   "debut": 2.75,
+   "fin": 5.19,
+   "texte": "Des produits entrent, d'autres sortent.",
+   "propositions": [
+    {
+     "debut": 2.75,
+     "fin": 3.92,
+     "texte": "Des produits entrent,"
+    },
+    {
+     "debut": 4.27,
+     "fin": 5.19,
+     "texte": "d'autres sortent."
+    }
+   ]
+  },
+  {
+   "debut": 5.51,
+   "fin": 13.34,
+   "texte": "Mais une rupture de stock, un inventaire interminable, des chiffres éparpillés dans des cahiers... et c'est tout votre commerce qui ralentit.",
+   "propositions": [
+    {
+     "debut": 5.51,
+     "fin": 6.79,
+     "texte": "Mais une rupture de stock,"
+    },
+    {
+     "debut": 7.04,
+     "fin": 8.49,
+     "texte": "un inventaire interminable,"
+    },
+    {
+     "debut": 8.78,
+     "fin": 10.8,
+     "texte": "des chiffres éparpillés dans des cahiers..."
+    },
+    {
+     "debut": 11.2,
+     "fin": 13.34,
+     "texte": "et c'est tout votre commerce qui ralentit."
+    }
+   ]
+  },
+  {
+   "debut": 13.96,
+   "fin": 16.0,
+   "texte": "Vous voulez juste une solution simple.",
+   "propositions": [
+    {
+     "debut": 13.96,
+     "fin": 16.0,
+     "texte": "Vous voulez juste une solution simple."
+    }
+   ]
+  },
+  {
+   "debut": 16.45,
+   "fin": 18.0,
+   "texte": "Découvrez Nyvora Stock.",
+   "propositions": [
+    {
+     "debut": 16.45,
+     "fin": 18.0,
+     "texte": "Découvrez Nyvora Stock."
+    }
+   ]
+  },
+  {
+   "debut": 18.35,
+   "fin": 25.08,
+   "texte": "Votre stock, vos ventes, vos clients et vos alertes, réunis dans un seul tableau de bord, en temps réel.",
+   "propositions": [
+    {
+     "debut": 18.35,
+     "fin": 19.13,
+     "texte": "Votre stock,"
+    },
+    {
+     "debut": 19.3,
+     "fin": 19.91,
+     "texte": "vos ventes,"
+    },
+    {
+     "debut": 20.16,
+     "fin": 21.71,
+     "texte": "vos clients et vos alertes,"
+    },
+    {
+     "debut": 22.0,
+     "fin": 23.95,
+     "texte": "réunis dans un seul tableau de bord,"
+    },
+    {
+     "debut": 24.28,
+     "fin": 25.08,
+     "texte": "en temps réel."
+    }
+   ]
+  },
+  {
+   "debut": 25.33,
+   "fin": 31.01,
+   "texte": "Enregistrez une entrée ou une vente, et tous vos écrans se mettent à jour instantanément, même hors ligne.",
+   "propositions": [
+    {
+     "debut": 25.33,
+     "fin": 27.22,
+     "texte": "Enregistrez une entrée ou une vente,"
+    },
+    {
+     "debut": 27.56,
+     "fin": 29.88,
+     "texte": "et tous vos écrans se mettent à jour instantanément,"
+    },
+    {
+     "debut": 30.25,
+     "fin": 31.01,
+     "texte": "même hors ligne."
+    }
+   ]
+  },
+  {
+   "debut": 32.08,
+   "fin": 34.28,
+   "texte": "Et avant la rupture, vous êtes alerté.",
+   "propositions": [
+    {
+     "debut": 32.08,
+     "fin": 33.16,
+     "texte": "Et avant la rupture,"
+    },
+    {
+     "debut": 33.46,
+     "fin": 34.28,
+     "texte": "vous êtes alerté."
+    }
+   ]
+  },
+  {
+   "debut": 35.33,
+   "fin": 36.21,
+   "texte": "Nyvora Stock.",
+   "propositions": [
+    {
+     "debut": 35.33,
+     "fin": 36.21,
+     "texte": "Nyvora Stock."
+    }
+   ]
+  },
+  {
+   "debut": 36.43,
+   "fin": 38.11,
+   "texte": "Votre stock, sous contrôle.",
+   "propositions": [
+    {
+     "debut": 36.43,
+     "fin": 37.19,
+     "texte": "Votre stock,"
+    },
+    {
+     "debut": 37.4,
+     "fin": 38.11,
+     "texte": "sous contrôle."
+    }
+   ]
+  }
+ ]
+}
